@@ -7,6 +7,10 @@ import {collectCombatAnimations} from './combatAnimation';
 import {createTypingState} from './proportionalRules';
 import {submitTypingBossWords} from './api';
 import {ROT_ACTIONS,RotAttack} from './rotRules';
+import RotcapSprites from './RotcapSprites';
+import {ProjectileMotion} from './ProjectileMotion';
+import {selectDragonCombatAnimation} from './useDragonCombatAnimation';
+import {TypingBossProjectile} from './types';
 declare const test:any,expect:any,jest:any,beforeEach:any;
 jest.mock('./api');
 beforeEach(()=>{(submitTypingBossWords as any).mockImplementation(async(_id:any,_auth:any,words:any[])=>({nextWord:words[words.length-1][0]+1}));});
@@ -49,4 +53,32 @@ test('Lady of Rot has separate critical hurt and held defeat rows',()=>{
   view.rerender(<DragonCombatSprite bossId="ladyOfRot" width={300} glow="teal" pose={{state:'defeated',id:'down',at:0,duration:0}}/>);
   expect(screen.getByTestId('rot-sprite').getAttribute('data-row')).toBe('11');
   expect((document.querySelector('.rot-frames') as HTMLElement).style.backgroundPositionX).toBe('100%');
+});
+
+test('Rotcap hit reactions select their atlas rows without displaying a health bar',()=>{
+  const now=Date.now();
+  render(<RotcapSprites summons={(['basic','power','critical'] as const).map((tier,slot)=>({slot,hp:10,maxHp:20,alive:true,changedAt:now-2000,hurt:{tier,at:now,id:tier}}))}
+    origin={{x:80,y:52}} clock={{current:0}}/>);
+  expect(screen.queryByRole('progressbar')).toBeNull();
+  for(const [slot,tier] of ['basic','power','critical'].entries()) {
+    const sprite=screen.getByRole('img',{name:`Rotcap ${slot+1}`});
+    expect(sprite.getAttribute('data-rotcap-pose')).toBe(tier);
+    expect((sprite.querySelector('i') as HTMLElement).style.backgroundPositionY).toBe(`${slot*50}%`);
+  }
+});
+
+test('carryover damage is shown at Lady of Rot and plays her hit pose during an attack',()=>{
+  const now=Date.now();
+  const shot:TypingBossProjectile={id:'overflow',source:'hero',target:'boss',kind:'damage',bossId:'ladyOfRot',moveLabel:'Quick attack',moveId:'weak',
+    amount:7,rotcapAbsorbed:3,rotcapGuardSlot:0,result:'hit',startedAt:now-700,impactAt:now,resolvedAt:now};
+  render(<ProjectileMotion projectile={shot} from={{x:40,y:68}} to={{x:65,y:62}} hitPoint={{x:80,y:55}}
+    art={null} serverOffset={0} showRotcapImpact/>);
+  expect(screen.getByTestId('rotcap-damage').style.left).toBe('65%');
+  expect(screen.getByText('−700').style.left).toBe('80%');
+  const cast:TypingBossProjectile={...shot,id:'cast',source:'boss',target:'hero',kind:'boss',bossAttack:'claw',rotcapAbsorbed:undefined,rotcapGuardSlot:undefined,
+    startedAt:now-100,impactAt:now+1000,result:'pending',resolvedAt:null,amount:null};
+  const events=collectCombatAnimations([cast,shot]).get('boss')!;
+  expect(selectDragonCombatAnimation(events,undefined,now).state).toBe('hit');
+  const shielded=collectCombatAnimations([cast,{...shot,amount:0}]).get('boss')!;
+  expect(selectDragonCombatAnimation(shielded,undefined,now).state).toBe('weakAttack');
 });

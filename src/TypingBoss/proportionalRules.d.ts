@@ -18,7 +18,7 @@ export function dodgeChance(state: TypingBossTypingState): number;
 export function effectiveDodgeChance(state: Partial<TypingBossTypingState>): number;
 export function initializeBalanced(state: TypingBossTypingState): TypingBossTypingState;
 export function proportionalPlayerPoint(index: number, rosterSize: number): { x: number; y: number };
-export function finishWord(state: TypingBossTypingState, text: string, count: number, sum: number, squares: number, transitionMs?: number, gaps?: number[] | null, mistakes?:number): { correct: boolean; color: string | null;summonSlot?:number;base?:number };
+export function finishWord(state: TypingBossTypingState, text: string, count: number, sum: number, squares: number, transitionMs?: number, gaps?: number[] | null, mistakes?:number): { correct: boolean; color: string | null;summonSlot?:number;base?:number;rotcapBlock?:number };
 export function releaseAttack(state: TypingBossTypingState, random?: () => number): { base: number; power: number; multiplier: number; critical: boolean; consistency: number; moveId: string; orangeBonus: number; greenBonus: number; greenStacks: number; criticalChance: number; blueShield: number; meanIntervalMs: number; intervalStdDevMs: number; gold?: number; powerBonus?: number; balanced?: boolean; earnedPower?: number; healingPower?: number; supportPower?: number; guardPower?: number; orangePower?: number; criticalPower?: number; criticalBonus?: number };
 
 export function goldWordExtension(state: Pick<TypingBossTypingState,"ability">): number;

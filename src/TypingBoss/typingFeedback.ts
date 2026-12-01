@@ -30,8 +30,13 @@ export type WordReward = { id: number; word: string; label: string; color: strin
 export function wordReward(before: TypingBossTypingState, after: TypingBossTypingState, word: string, correct: boolean, color: string | null): WordReward {
   const base = { id: before.nextWord, word, correct };
   if((before.sleepTurns || 0)>0)return {...base,label:typingWord(before).summonSlot!==undefined?'Zombie strikes':'Letters stored · keep typing',color:'#2dd4bf',bonus:false};
-  if(typingWord(before).summonSlot!==undefined)return {...base,label:correct?'Zombie attacks!':'Summon word missed',color:'#71952c',bonus:false};
+  const issued = typingWord(before);
+  if(issued.summonSlot!==undefined)return {...base,label:correct?(before.ability==='rot'?'Rotcap claws!':'Zombie attacks!'):'Summon word missed',color:'#71952c',bonus:false};
   if (!correct) return { ...base, label: "Entered · no bonus", color: "#94a3b8", bonus: false };
+  if(before.ability==='rot' && color==='blue') {
+    const trigger=!before.balanced || before.balancedRandomColors || issued.trigger;
+    return {...base,label:trigger?'Rotcap summoned!':'Perfect word',color:'#7dd3fc',bonus:Boolean(trigger)};
+  }
   if (color === "gold") return { ...base, label: "Special charged!", color: "#fde047", bonus: true };
   if (before.balanced) {
     if(!before.balancedRandomColors && (color==='blue' || color==='green')) {

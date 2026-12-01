@@ -2,12 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { TypingBossProjectile } from "./types";
 import "./continuousBattle.css";
 import { combatFeedback, COMBAT_COLORS } from "./combatFeedback";
+import { combatNumber } from './combatNumbers';
 
-export function ProjectileMotion({ projectile, from, to, art, serverOffset, labelOffset = 0, showName = false, hitPoint, targetOffscreen = false }: {
+export function ProjectileMotion({ projectile, from, to, art, serverOffset, labelOffset = 0, showName = false, hitPoint, targetOffscreen = false, showFlight = true, showRotcapImpact = false }: {
   projectile: TypingBossProjectile; from: { x: number; y: number }; to: { x: number; y: number };
   art: { src: string; size: number; glow: string } | null; serverOffset: number; labelOffset?: number; showName?: boolean;
   hitPoint?: { x: number; y: number };
   targetOffscreen?: boolean;
+  showFlight?: boolean;
+  showRotcapImpact?: boolean;
 }) {
   const flight = useRef<HTMLDivElement>(null);
   const fireGradient = React.useId().replace(/:/g, "");
@@ -40,8 +43,12 @@ export function ProjectileMotion({ projectile, from, to, art, serverOffset, labe
   }, [nextWake]);
 
   const dodged = projectile.evadeType === "dodge" || projectile.evadeType === "prone" || projectile.evadeType === 'secondWind';
-  const { color, label } = combatFeedback(projectile);
+  const feedback = combatFeedback(projectile);
   const amount = projectile.amount || 0;
+  const rotcapDamage = projectile.rotcapAbsorbed || 0;
+  const rotcapOnly = rotcapDamage>0 && amount===0;
+  const {color,label} = rotcapOnly ? {color:'#a3e635',label:'ROTCAP BLOCK'} : feedback;
+  const damagePoint=hitPoint || to;
   const crit = projectile.critical && amount > 0 && !["miss", "evade"].includes(projectile.result);
   const hitAge = projectile.resolvedAt ? Math.max(0, now - projectile.resolvedAt) : 0;
   const angle = Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;
@@ -58,7 +65,7 @@ export function ProjectileMotion({ projectile, from, to, art, serverOffset, labe
       <line x1={`${from.x}%`} y1={`${from.y}%`} x2={`${to.x}%`} y2={`${to.y}%`} stroke="#5eead444" strokeWidth="42" strokeLinecap="round"/>
       <line x1={`${from.x}%`} y1={`${from.y}%`} x2={`${to.x}%`} y2={`${to.y}%`} stroke="#b1ffe7" strokeWidth="6" strokeDasharray="2 17" strokeLinecap="round"/>
     </svg>}
-    {!melee && !water && !goldenShield && <div ref={flight} className="boss-projectile" style={{ visibility: flying && launched ? "visible" : "hidden", transform: `translate(${to.x}%, ${to.y}%)` }} aria-hidden="true">
+    {showFlight && !melee && !water && !goldenShield && <div ref={flight} className="boss-projectile" style={{ visibility: flying && launched ? "visible" : "hidden", transform: `translate(${to.x}%, ${to.y}%)` }} aria-hidden="true">
       <div className="boss-projectile-art">
         {projectile.kind === "boss" && !rot && <div className="dragon-fire-trail" style={{ transform: `rotate(${angle}deg)` }}><i /><b /></div>}
         {rot?<div className="rot-spore-orb" data-testid="rot-spore-projectile"/>:art ? <img src={art.src} alt="" draggable={false} style={{ width: art.size, height: art.size, objectFit: "contain", imageRendering: "pixelated", transform: `rotate(${angle}deg) scale(${projectile.moveId === "strong" ? 1.2 : 1})`, filter: `drop-shadow(0 0 7px ${art.glow})` }} /> : <div style={{ width: 20, height: 20, background: color, borderRadius: "50%" }} />}
@@ -87,8 +94,13 @@ export function ProjectileMotion({ projectile, from, to, art, serverOffset, labe
         <path d="M4 66Q50 58 93 11M13 72Q61 62 96 24M3 52Q45 47 76 15" fill="none" stroke="#fde68a" strokeWidth="4" strokeLinecap="round" />
       </svg>}
     </div>}
-    {visibleHit && crit && hitAge < 600 && <div aria-hidden="true" data-testid="critical-impact-flash" className="boss-crit-impact" style={{ left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` }}><i /><b /></div>}
-    {visibleHit && <div className={`boss-impact${projectile.promoted?" boss-impact-promoted":""}${crit ? " boss-impact-crit" : ""}`} style={{ left: `${(hitPoint || to).x}%`, top: `${(hitPoint || to).y + labelOffset}%`, zIndex: 10, color, animationDelay: `-${hitAge}ms` }}>
+    {visibleHit && showRotcapImpact && rotcapDamage>0 && <div className="boss-impact" data-testid="rotcap-damage"
+      style={{left:`${to.x}%`,top:`${to.y+3}%`,zIndex:10,color:'#bef264',animationDelay:`-${hitAge}ms`}}>−{combatNumber(rotcapDamage)}</div>}
+    {visibleHit && showRotcapImpact && rotcapDamage>0 && amount>0 && hitAge<420 && <svg className="rotcap-overflow" aria-hidden="true" style={{animationDelay:`-${hitAge}ms`}}>
+      <line x1={`${to.x}%`} y1={`${to.y}%`} x2={`${damagePoint.x}%`} y2={`${damagePoint.y}%`}/>
+    </svg>}
+    {visibleHit && crit && hitAge < 600 && <div aria-hidden="true" data-testid="critical-impact-flash" className="boss-crit-impact" style={{ left: `${rotcapDamage>0?damagePoint.x:to.x}%`, top: `${rotcapDamage>0?damagePoint.y:to.y}%`, animationDelay: `-${hitAge}ms` }}><i /><b /></div>}
+    {visibleHit && !(showRotcapImpact && rotcapOnly) && <div className={`boss-impact${projectile.promoted?" boss-impact-promoted":""}${crit ? " boss-impact-crit" : ""}`} style={{ left: `${damagePoint.x}%`, top: `${damagePoint.y + labelOffset}%`, zIndex: 10, color, animationDelay: `-${hitAge}ms` }}>
       {crit && <span className="boss-crit-label">CRIT!</span>}
       {showName && projectile.kind === "damage" && `${projectile.sourceName || "Player"} `}{label}{projectile.moveId === "strong" && !dodged && " ★"}
       {targetOffscreen && <span className="boss-impact-recipient">→ {projectile.targetName || "Ally"}</span>}

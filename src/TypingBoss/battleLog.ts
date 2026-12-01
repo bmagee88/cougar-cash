@@ -24,7 +24,9 @@ function projectileEntries(projectile: TypingBossProjectile, session: TypingBoss
   if (projectile.kind === "buff") return [{ ...entry, category: projectile.moveId === "goldShield" ? "Shield" : "Buff",
     message: projectile.moveId === "goldShield" ? `${source} gave ${target} a ${amount} HP shield.` : `${source} buffed ${target}.` }];
   const entries: BattleLogEntry[] = [];
-  if ((projectile.amount || 0) > 0 || !projectile.blockedAmount) entries.push({ ...entry, category: "Damage",
+  if (projectile.rotcapAbsorbed) entries.push({...entry,id:`${entry.id}:rotcap`,category:"Damage",
+    message:`${source} dealt ${combatNumber(projectile.rotcapAbsorbed)} damage to Rotcap ${(projectile.rotcapGuardSlot ?? 0)+1}.`});
+  if ((projectile.amount || 0) > 0 || (!projectile.blockedAmount && !projectile.rotcapAbsorbed)) entries.push({ ...entry, category: "Damage",
     message: `${source} dealt ${amount} damage to ${target}.` });
   if (projectile.blockedAmount) entries.push({ ...entry, id: `${entry.id}:shield`, category: "Shield",
     message: `${target} blocked ${combatNumber(projectile.blockedAmount)} damage from ${source}.` });

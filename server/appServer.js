@@ -1398,6 +1398,8 @@ function getTypingBossProjectileSnapshot(projectile) {
     bossId: projectile.bossId || null,
     ...(projectile.promoted?{promoted:true}:{}),
     ...(projectile.summonSlot!==undefined?{summonSlot:projectile.summonSlot}:{}),
+    ...(projectile.rotcapGuardSlot!==undefined?{rotcapGuardSlot:projectile.rotcapGuardSlot}:{}),
+    ...(projectile.rotcapAbsorbed>0?{rotcapAbsorbed:projectile.rotcapAbsorbed}:{}),
     moveLabel: projectile.moveLabel,
     ...(["heal", "resurrect", "buff"].includes(projectile.kind) ? { targetName: projectile.targetName } : {}),
     ...(projectile.bossAttack ? { bossAttack: projectile.bossAttack } : {}),

@@ -5,6 +5,7 @@ const krakenCombat=require('./krakenCombat');
 const wyrmCombat=require('./wyrmCombat');
 const rotCombat=require('./rotCombat');
 const {ROT_ACTIONS}=require('../src/TypingBoss/rotRules');
+const {ROTCAP_CLAW_IMPACT_MS,ROTCAP_SPAWN_MS}=require('../src/TypingBoss/rotcapRules');
 const {WYRM_ACTIONS}=require('../src/TypingBoss/wyrmRules');
 const {KRAKEN_ANIMATIONS}=require('../src/TypingBoss/krakenAnimationRules');
 const crypto = require("node:crypto");
@@ -13,7 +14,7 @@ const {changePlayerHealth,resetTeamHealth,activePlayers} = require('./typingBoss
 const {damageMultiplier,teamStartingHp,SECOND_WIND_DAMAGE} = require('../src/TypingBoss/battleRules');
 const { isDeepStrictEqual } = require('node:util');
 const integrity = require('./typingBossIntegrity');
-const {summonZombie,loseSummon,prepareSummonWords,livingSummons,weightedTargetIndex}=require('./typingBossSummons');
+const {summonZombie,loseSummon,prepareSummonWords,weightedTargetIndex}=require('./typingBossSummons');
 const { requestDragonAttack, recordDragonHurt, clearDragonCombat } = require("./dragonCombat");
 const { DRAGON_FLAME, dragonAttackDuration } = require("../src/TypingBoss/dragonHurtRules");
 const { createTypingState, typingWord, attackWordLimit, requiresWordSpace, finishWord, releaseAttack, typingAttackProgress, wordsForGrades, effectiveDodgeChance, dodgeChance, proportionalPlayerPoint, initializeBalanced } = require("../src/TypingBoss/proportionalRules");
@@ -89,7 +90,7 @@ function resolveGoldSupport(session, actor, power, now, callbacks) {
 
 function launchAttack(session, actor, attack, callbacks) {
   if(session.countdownEndsAt>Date.now())return false;
-  if (actor === session.typingHost) {
+  if (actor === session.typingHost && attack.summonSlot===undefined) {
     return requestDragonAttack(session, () => launchAttackNow(session, actor, { ...attack }, callbacks), callbacks);
   }
   return launchAttackNow(session, actor, attack, callbacks);
@@ -103,7 +104,11 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   if(!host && (session.players.get(actor.code)!==actor || actor.timedOut))return false;
   if(!host && attack.sleepWake) {broadcast(session);return 0;}
   const summoned=attack.summonSlot!==undefined;
-  if(summoned && !livingSummons(actor).some(summon=>summon.slot===attack.summonSlot))return false;
+  const rotcap=host && summoned && session.boss.id==='ladyOfRot';
+  const summonOwner=rotcap?session.boss:actor;
+  const summons=rotcap?session.boss.rotcaps:actor.summons;
+  const attacker=summoned && summons?.find(summon=>summon.alive && summon.slot===attack.summonSlot);
+  if(summoned && !attacker)return false;
   if(!host && !summoned && session.teamMode && actor.classId==='necromancer' && attack.gold) {
     summonZombie(actor,now);
     attack={...attack,gold:0,moveId:'special',moveLabel:'Raise Zombie'};
@@ -159,13 +164,13 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   if(!host && !summoned)attack=promotedAttack(actor,attack);
   const ramp=damageMultiplier(session.countdownEndsAt,now);
   const windScale=!host && !summoned && actor.secondWindWordsRemaining>0 ? (session.teamMode ? .8 : SECOND_WIND_DAMAGE) : 1;
-  const damageScale=ramp*windScale*(host?require('./bossForms').multiplier(session.boss):1);
+  const damageScale=rotcap?1:ramp*windScale*(host?require('./bossForms').multiplier(session.boss):1);
   attack={...attack,power:attack.power*damageScale,multiplier:attack.multiplier*damageScale,damageMultiplier:ramp,secondWindMultiplier:windScale};
   for(const key of ['earnedPower','orangePower','criticalPower'])if(typeof attack[key]==='number')attack[key]*=damageScale;
   if (attack.balanced && attack.power <= 0 && !(host && ((session.boss.id==='ladyOfRot' && attack.gold) || (session.boss.id==='giantSandWyrm' && (attack.gold || session.boss.wyrmBurrowed))))) return;
-  if(host)session.boss.turnsTaken=(session.boss.turnsTaken || 0)+1;
+  if(host && !rotcap)session.boss.turnsTaken=(session.boss.turnsTaken || 0)+1;
   const attackNumber = (host ? session.boss.turnsTaken : actor.turnsTaken) || 0;
-  const bossAttack = host ? chooseBossAttack(session, random, attack) : null;
+  const bossAttack = rotcap ? rotCombat.planClaw(session,random) : host ? chooseBossAttack(session, random, attack) : null;
   const targets = bossAttack ? bossAttack.targets : [session.boss];
   const wyrm=host && session.boss.id==='giantSandWyrm';
   if(wyrm)wyrmCombat.beginAction(session,bossAttack.kind,targets,{schedule,broadcast},now);
@@ -178,17 +183,19 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   const rot=host && session.boss.id==='ladyOfRot';
   if(kraken && attack.gold)krakenCombat.curse(session,targets,{schedule,broadcast,random},now);
   const breath = bossAttack?.kind === "flamethrower";
-  const windup = kraken ? attack.gold ? KRAKEN_ANIMATIONS.special.duration : 0 : breath ? DRAGON_FLAME.windup : 0;
-  const travel = rot ? ROT_ACTIONS[bossAttack.kind].impact : wyrm ? WYRM_ACTIONS[bossAttack.kind].impact : kraken ? KRAKEN_ANIMATIONS[bossAttack.kind].impact : breath ? DRAGON_FLAME.flight : 700;
+  const windup = rotcap ? Math.max(0,attacker.changedAt+ROTCAP_SPAWN_MS-now) : kraken ? attack.gold ? KRAKEN_ANIMATIONS.special.duration : 0 : breath ? DRAGON_FLAME.windup : 0;
+  const travel = rotcap ? ROTCAP_CLAW_IMPACT_MS : rot ? ROT_ACTIONS[bossAttack.kind].impact : wyrm ? WYRM_ACTIONS[bossAttack.kind].impact : kraken ? KRAKEN_ANIMATIONS[bossAttack.kind].impact : breath ? DRAGON_FLAME.flight : 700;
   const share = attack.power / targets.length;
+  const guardSlot = !host && share>0 && session.boss.id==='ladyOfRot' ? rotCombat.reserveGuard(session) : undefined;
   const volley = targets.map(target => ({
     id: crypto.randomBytes(8).toString("hex"),
     ...(actor.promoted && !host && !summoned?{promoted:true}:{}),
     ...(summoned?{summonSlot:attack.summonSlot}:{}),
+    ...(guardSlot!==undefined?{rotcapGuardSlot:guardSlot}:{}),
     source: host ? "boss" : actor.code, sourceName: host ? session.boss.name : actor.name,
     target: host ? target.code : "boss", kind: host ? "boss" : "damage",
     bossId: session.boss.id, moveId: attack.moveId,
-    moveLabel: bossAttack ? (ROT_ACTIONS[bossAttack.kind]?.label || WYRM_ACTIONS[bossAttack.kind]?.label || BOSS_ATTACK_LABELS[bossAttack.kind]) : summoned?'Zombie strike':attack.moveLabel || (actor.promoted?"Promoted strike":attack.multiplier >= 2 ? "Power attack" : "Quick attack"),
+    moveLabel: rotcap ? 'Rotcap Claw' : bossAttack ? (ROT_ACTIONS[bossAttack.kind]?.label || WYRM_ACTIONS[bossAttack.kind]?.label || BOSS_ATTACK_LABELS[bossAttack.kind]) : summoned?'Zombie strike':attack.moveLabel || (actor.promoted?"Promoted strike":attack.multiplier >= 2 ? "Power attack" : "Quick attack"),
     ...(bossAttack ? { bossAttack: bossAttack.kind } : {}),
     ...(attack.balanced ? { balanced: true } : {}),
     multiplier: round(attack.multiplier), startedAt: now + windup, impactAt: now + windup + travel,
@@ -196,7 +203,10 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
     resolvedAt: null, amount: share,
     willHit: true, ...(attack.critical ? { critical: true } : {}),
   }));
-  if(summoned)actor.summons=actor.summons.map(summon=>summon.slot===attack.summonSlot?{...summon,attackAt:now,attackId:volley[0].id}:summon);
+  if(summoned) {
+    const key=rotcap?'rotcaps':'summons';
+    summonOwner[key]=summons.map(summon=>summon.slot===attack.summonSlot?{...summon,attackAt:now+(rotcap?windup:0),attackId:volley[0].id}:summon);
+  }
   session.projectiles.push(...volley);
   if(!host && wyrmCombat.invulnerable(session,now)) {
     for(const shot of volley)Object.assign(shot,{impactAt:now,resolvedAt:now,amount:0,willHit:false});
@@ -206,7 +216,13 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
     if (finishTimedBattle(session)) { broadcast(session); return; }
     // A finished fight cancels in-flight damage.
     if (session.status !== "active") return;
-    if(!host && (session.players.get(actor.code)!==actor || actor.timedOut))return;
+    if(!host && (session.players.get(actor.code)!==actor || actor.timedOut)) {
+      if(guardSlot!==undefined) {
+        for(const shot of volley)Object.assign(shot,{amount:0,willHit:false,resolvedAt:Date.now()});
+        broadcast(session);
+      }
+      return;
+    }
     let volleyDamage = 0, volleyBlocked = 0, landed = false;
     const knockedOut=[];
     for (const projectile of volley) {
@@ -232,7 +248,10 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
         Object.assign(projectile,{willHit:false,evadeType:'prone',amount:0,resolvedAt:Date.now()});
         continue;
       }
-      if (damage > 0) {
+      // Spend the first Rotcap's HP once. The rest lands on Lady of Rot.
+      const intercepted = !host && target.id==='ladyOfRot' && damage>0 ? rotCombat.intercept(target,projectile,damage) : 0;
+      damage -= intercepted;
+      if (damage > 0 && !intercepted) {
         const chance = effectiveDodgeChance(defense);
         if (defense.dodgeExtraRolls) defense.dodgeExtraRolls = 0;
         if (chance > 0 && random() < chance) {
@@ -249,7 +268,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
           if (blocked) projectile.blockedAmount = blocked;
         }
       }
-      if (target.hp > 0) {
+      if (target.hp > 0 && !intercepted) {
         const incoming = damage;
         damage *= 1 - defense.shield;
         defense.shield = 0;
@@ -283,11 +302,11 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
 
       if (!host) recordDragonHurt(session, projectile);
       defense.totalTaken += actual;
-      if (!host) actor.totalDamage += actual;
+      if (!host) actor.totalDamage += actual+intercepted;
       if (!host && !summoned && (!actor.strongestAttack || attack.power > actor.strongestAttack.power ||
-        (attack.power === actor.strongestAttack.power && actual > actor.strongestAttack.actualDamage))) {
-        actor.strongestAttack = { ...attack, actualDamage: actual,
-          blockedDamage: Math.max(0, attack.power - damage),
+        (attack.power === actor.strongestAttack.power && actual+intercepted > actor.strongestAttack.actualDamage))) {
+        actor.strongestAttack = { ...attack, actualDamage: actual+intercepted,
+          blockedDamage: Math.max(0, attack.power - damage - intercepted),
           attackNumber, landedAt: projectile.resolvedAt };
       }
     }
@@ -295,7 +314,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
       session.boss.totalDamage=(session.boss.totalDamage || 0)+volleyDamage;
       const previous=session.boss.strongestAttack;
       // A group attack is one volley, not one strongest-attack candidate per target.
-      if(landed && (!previous || attack.power>previous.power || (attack.power===previous.power && volleyDamage>previous.actualDamage))) {
+      if(!rotcap && landed && (!previous || attack.power>previous.power || (attack.power===previous.power && volleyDamage>previous.actualDamage))) {
         session.boss.strongestAttack={...attack,actualDamage:volleyDamage,blockedDamage:volleyBlocked,
           attackNumber,landedAt:Date.now()};
       }
@@ -376,9 +395,13 @@ function submitWords(session, auth, records, callbacks) {
   for (const [, text, count, sum, squares, transitionMs, gaps,proof] of fresh) {
     const before = abilityKeys.map(key => state[key] ?? 0);
     const result = finishWord(state, text, count, sum, squares, transitionMs === null ? undefined : transitionMs, gaps,proof?.mistakes || 0);
-    if(auth.role==='player' && result.summonSlot!==undefined && result.correct) {
+    if(result.summonSlot!==undefined && result.correct) {
       launchAttack(session,actor,{summonSlot:result.summonSlot,base:result.base,power:result.base,multiplier:1,critical:false,moveId:'weak'},callbacks);
       combatChanged=true;
+    }
+    if(auth.role==='host' && session.boss.id==='ladyOfRot' && result.rotcapBlock>0) {
+      const blockHp = state.balanced ? result.rotcapBlock : result.rotcapBlock*session.boss.maxHp;
+      if(rotCombat.summonRotcap(session.boss,blockHp))combatChanged=true;
     }
     if (abilityKeys.some((key,index) => (state[key] ?? 0) !== before[index])) combatChanged = true;
     if(auth.role==='player' && !(state.sleepTurns>0) && state.balanced && state.ability==='cleric' && state.balancedHealingDeposit>0) {
@@ -396,6 +419,7 @@ function submitWords(session, auth, records, callbacks) {
       combatChanged = true;
       const attack = releaseAttack(state, callbacks.random);
       if (auth.role === "player") actor.turnsTaken += 1;
+      if(auth.role==='host' && session.boss.id==='ladyOfRot')rotCombat.prepareRotcapWords(session);
       launchAttack(session, actor, attack, callbacks);
       if(auth.role==='player' && state.summonPrefix)prepareSummonWords(session,actor);
       (auth.role === "host" ? session.boss : actor).attackProgress = 0;

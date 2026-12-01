@@ -37,7 +37,7 @@ function blockingUntil(session, now) {
 }
 
 function playAttack(session, run, now, callbacks) {
-  if (session.boss.hurt?.tier === 'basic') session.boss.hurt = null;
+  if (session.boss.hurt?.tier === 'basic' && !session.boss.hurt.rotcapOverflow) session.boss.hurt = null;
   const result = run();
   const duration = typeof result === 'number' ? result : result?.duration || 0;
   if (session.dragonCombat) session.dragonCombat.attackUntil = now + duration;
@@ -104,6 +104,7 @@ function recordDragonHurt(session, hit) {
   const tier = dragonHurtTier(hit);
   if (!tier || session.boss.hp <= 0 || session.status !== 'active') return false;
   const now = hit.resolvedAt, previous = session.boss.hurt;
+  const rotcapOverflow = session.boss.id==='ladyOfRot' && hit.rotcapAbsorbed>0;
   if (flameUntil(session, now) > now) {
     if (tier === 'basic') return false;
     const state = combatState(session);
@@ -116,8 +117,8 @@ function recordDragonHurt(session, hit) {
   }
   // Equal hits don't restart a reaction or keep a large classroom in a stun loop.
   if (previous && previous.until > now && DRAGON_HURT[previous.tier].rank >= DRAGON_HURT[tier].rank) return false;
-  if (tier === 'basic' && (session.dragonCombat?.attackUntil || 0) > now) return false;
-  session.boss.hurt = { id: hit.id, tier, at: now, until: now + DRAGON_HURT[tier].duration };
+  if (tier === 'basic' && !rotcapOverflow && (session.dragonCombat?.attackUntil || 0) > now) return false;
+  session.boss.hurt = { id: hit.id, tier, at: now, until: now + DRAGON_HURT[tier].duration, ...(rotcapOverflow?{rotcapOverflow:true}:{}) };
   return true;
 }
 
