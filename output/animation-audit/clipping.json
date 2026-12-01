@@ -1,5 +1,5 @@
 {
-  "frames": 769,
+  "frames": 1057,
   "problems": [],
   "results": [
     {
@@ -21030,6 +21030,5766 @@
         "top": 44,
         "right": 103,
         "bottom": 114
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9930,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9605,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 92,
+        "top": 125,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10122,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 92,
+        "top": 120,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10168,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 95,
+        "top": 118,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9672,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 94,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9730,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 86,
+        "top": 135,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9646,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9670,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 83,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9785,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 93,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9796,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 61,
+        "top": 124,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9184,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 91,
+        "top": 134,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9648,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 87,
+        "top": 130,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9748,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10357,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 93,
+        "top": 112,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10868,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 62,
+        "top": 127,
+        "right": 233,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10926,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 32,
+        "top": 152,
+        "right": 225,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10492,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 23,
+        "top": 146,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10319,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 74,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9743,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10745,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 69,
+        "top": 140,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10819,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 51,
+        "top": 149,
+        "right": 234,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14213,
+      "edge": 0,
+      "margin": 11,
+      "bounds": {
+        "left": 11,
+        "top": 138,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14250,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 19,
+        "top": 140,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11050,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 63,
+        "top": 126,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9820,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10508,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 53,
+        "top": 147,
+        "right": 226,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 8308,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 38,
+        "top": 166,
+        "right": 225,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 6809,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 20,
+        "top": 160,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 5413,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 17,
+        "top": 171,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 5323,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 35,
+        "top": 172,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10354,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 79,
+        "top": 125,
+        "right": 231,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 6773,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 65,
+        "top": 168,
+        "right": 236,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9241,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 46,
+        "top": 145,
+        "right": 225,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11110,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 38,
+        "top": 133,
+        "right": 222,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12949,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 25,
+        "top": 117,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12364,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 41,
+        "top": 117,
+        "right": 228,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9910,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10892,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 80,
+        "top": 119,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11253,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 57,
+        "top": 106,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12426,
+      "edge": 0,
+      "margin": 15,
+      "bounds": {
+        "left": 48,
+        "top": 63,
+        "right": 240,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10126,
+      "edge": 0,
+      "margin": 10,
+      "bounds": {
+        "left": 82,
+        "top": 88,
+        "right": 245,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12629,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 40,
+        "top": 117,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9781,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10036,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 73,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11803,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 41,
+        "top": 124,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12113,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 27,
+        "top": 97,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10500,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 43,
+        "top": 131,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10020,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 84,
+        "top": 127,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10011,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9526,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 63,
+        "top": 133,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9692,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 66,
+        "top": 133,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10011,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 61,
+        "top": 133,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9777,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 72,
+        "top": 127,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10008,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 86,
+        "top": 126,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10017,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10520,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 45,
+        "top": 117,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10216,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 81,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11293,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 83,
+        "top": 114,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10195,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 75,
+        "top": 112,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10008,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 89,
+        "top": 126,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9922,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 88,
+        "top": 126,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10520,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 51,
+        "top": 120,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10202,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 83,
+        "top": 122,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15786,
+      "edge": 0,
+      "margin": 14,
+      "bounds": {
+        "left": 14,
+        "top": 88,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10704,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 50,
+        "top": 113,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10241,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 87,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 8916,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 83,
+        "top": 144,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9332,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 53,
+        "top": 152,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 8481,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 48,
+        "top": 166,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 7885,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 38,
+        "top": 179,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 7655,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 33,
+        "top": 183,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 7033,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 33,
+        "top": 187,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12391,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 121,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12491,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 55,
+        "top": 121,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12399,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 115,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12139,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 50,
+        "top": 115,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12141,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 45,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12200,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 48,
+        "top": 122,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11924,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 121,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12173,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 41,
+        "top": 130,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12950,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 33,
+        "top": 124,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13328,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 34,
+        "top": 118,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12361,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 35,
+        "top": 123,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11863,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 53,
+        "top": 124,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12285,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 121,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12564,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 44,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13377,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 19,
+        "top": 131,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14278,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 19,
+        "top": 119,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13629,
+      "edge": 0,
+      "margin": 14,
+      "bounds": {
+        "left": 14,
+        "top": 119,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12440,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12055,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 121,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13118,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 32,
+        "top": 123,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13904,
+      "edge": 0,
+      "margin": 11,
+      "bounds": {
+        "left": 11,
+        "top": 126,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14738,
+      "edge": 0,
+      "margin": 12,
+      "bounds": {
+        "left": 12,
+        "top": 124,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13493,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 26,
+        "top": 124,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12091,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 53,
+        "top": 121,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12259,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 54,
+        "top": 120,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12280,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 42,
+        "top": 129,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11834,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 24,
+        "top": 140,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 8771,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 25,
+        "top": 162,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 5990,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 29,
+        "top": 167,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 4229,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 35,
+        "top": 184,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 4241,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 52,
+        "top": 177,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9566,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 33,
+        "top": 149,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11499,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 30,
+        "top": 134,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12517,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 31,
+        "top": 127,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12471,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 43,
+        "top": 122,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11786,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 46,
+        "top": 130,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11974,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 54,
+        "top": 120,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12096,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 51,
+        "top": 119,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13289,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 54,
+        "top": 102,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13964,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 33,
+        "top": 94,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12707,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 44,
+        "top": 117,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11823,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11692,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 54,
+        "top": 120,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12510,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 44,
+        "top": 124,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13033,
+      "edge": 0,
+      "margin": 14,
+      "bounds": {
+        "left": 26,
+        "top": 119,
+        "right": 241,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14927,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 18,
+        "top": 106,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13274,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 20,
+        "top": 115,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11917,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 44,
+        "top": 123,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12159,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 120,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11496,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 62,
+        "top": 119,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12495,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 58,
+        "top": 107,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12802,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 52,
+        "top": 103,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11969,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 55,
+        "top": 127,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11563,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 57,
+        "top": 124,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12018,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 120,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12986,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 46,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12421,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 43,
+        "top": 106,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12615,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 41,
+        "top": 111,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12297,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 25,
+        "top": 120,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12031,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 50,
+        "top": 119,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12041,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 120,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12902,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 47,
+        "top": 115,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12885,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 46,
+        "top": 106,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11999,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 43,
+        "top": 119,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11813,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 28,
+        "top": 124,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11711,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 53,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9449,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 52,
+        "top": 149,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9192,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 45,
+        "top": 151,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9413,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 31,
+        "top": 161,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 8286,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 24,
+        "top": 176,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 7270,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 23,
+        "top": 188,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 6518,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 24,
+        "top": 191,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11652,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11769,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 73,
+        "top": 126,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11939,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 73,
+        "top": 125,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12000,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 74,
+        "top": 125,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11519,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 76,
+        "top": 127,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11567,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 72,
+        "top": 127,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12070,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12653,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 63,
+        "top": 125,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13415,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 57,
+        "top": 117,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13391,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 55,
+        "top": 123,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12463,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 61,
+        "top": 128,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12214,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 74,
+        "top": 125,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11871,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12711,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 56,
+        "top": 119,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13282,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 44,
+        "top": 121,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13723,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 29,
+        "top": 122,
+        "right": 233,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13407,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 40,
+        "top": 120,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11611,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 80,
+        "top": 125,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12083,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12616,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 57,
+        "top": 129,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13469,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 36,
+        "top": 134,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13820,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 22,
+        "top": 135,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13060,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 30,
+        "top": 135,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11206,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 78,
+        "top": 132,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12165,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12188,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 57,
+        "top": 126,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13679,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 32,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15391,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 16,
+        "top": 120,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15724,
+      "edge": 0,
+      "margin": 11,
+      "bounds": {
+        "left": 11,
+        "top": 116,
+        "right": 223,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12347,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 125,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10802,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 83,
+        "top": 130,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11025,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 76,
+        "top": 127,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11371,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 68,
+        "top": 129,
+        "right": 231,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11712,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 62,
+        "top": 129,
+        "right": 238,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12542,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 39,
+        "top": 127,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10544,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 69,
+        "top": 130,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11768,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12319,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 59,
+        "top": 125,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15498,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 38,
+        "top": 120,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 18319,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 18,
+        "top": 113,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14261,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 30,
+        "top": 120,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11531,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 78,
+        "top": 128,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11751,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11718,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 78,
+        "top": 126,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11712,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 80,
+        "top": 128,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11329,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 74,
+        "top": 131,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11477,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 74,
+        "top": 128,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12100,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11963,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12859,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 65,
+        "top": 122,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11761,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 70,
+        "top": 128,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11740,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 70,
+        "top": 130,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11803,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 69,
+        "top": 128,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11856,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 73,
+        "top": 127,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11991,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13015,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 66,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13733,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 45,
+        "top": 118,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13002,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 39,
+        "top": 123,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12190,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 63,
+        "top": 127,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11811,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 73,
+        "top": 127,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12066,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 77,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15161,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 53,
+        "top": 116,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 16065,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 29,
+        "top": 113,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15637,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 20,
+        "top": 111,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12403,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 57,
+        "top": 127,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12203,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 71,
+        "top": 125,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10387,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 84,
+        "top": 134,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9906,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 70,
+        "top": 142,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9718,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 64,
+        "top": 149,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9778,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 54,
+        "top": 156,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9641,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 41,
+        "top": 160,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9106,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 32,
+        "top": 166,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11370,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11521,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 62,
+        "top": 118,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11198,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 67,
+        "top": 115,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11816,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 63,
+        "top": 113,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11722,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 67,
+        "top": 116,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10821,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 70,
+        "top": 119,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11396,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12001,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 73,
+        "top": 116,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11771,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 72,
+        "top": 112,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11629,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 55,
+        "top": 118,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11660,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 46,
+        "top": 120,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11521,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11345,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12455,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 53,
+        "top": 118,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13983,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 34,
+        "top": 122,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13219,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 23,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13137,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 38,
+        "top": 122,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11590,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 65,
+        "top": 117,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11316,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11869,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 50,
+        "top": 116,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13265,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 43,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14085,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 32,
+        "top": 121,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15661,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 25,
+        "top": 116,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14675,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 38,
+        "top": 116,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11501,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11829,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 62,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12462,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 44,
+        "top": 116,
+        "right": 225,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13788,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 17,
+        "top": 113,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14591,
+      "edge": 0,
+      "margin": 12,
+      "bounds": {
+        "left": 12,
+        "top": 112,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12368,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 51,
+        "top": 114,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 8847,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 83,
+        "top": 135,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9341,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 75,
+        "top": 130,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 10059,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 56,
+        "top": 128,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11052,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 62,
+        "top": 128,
+        "right": 231,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11540,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 36,
+        "top": 128,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 9220,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 78,
+        "top": 133,
+        "right": 220,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11153,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13273,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 45,
+        "top": 110,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 16434,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 17,
+        "top": 101,
+        "right": 222,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 18389,
+      "edge": 0,
+      "margin": 11,
+      "bounds": {
+        "left": 11,
+        "top": 97,
+        "right": 222,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 19595,
+      "edge": 0,
+      "margin": 11,
+      "bounds": {
+        "left": 11,
+        "top": 96,
+        "right": 225,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14132,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 42,
+        "top": 101,
+        "right": 226,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11548,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13388,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 58,
+        "top": 110,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14504,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 39,
+        "top": 83,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13874,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 44,
+        "top": 115,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13068,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 46,
+        "top": 117,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12232,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 58,
+        "top": 117,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11287,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11974,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 59,
+        "top": 117,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13392,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 48,
+        "top": 110,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12783,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 52,
+        "top": 117,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11732,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 57,
+        "top": 121,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11852,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 63,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11268,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12858,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 58,
+        "top": 114,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14469,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 48,
+        "top": 109,
+        "right": 235,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 13666,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 45,
+        "top": 111,
+        "right": 228,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12401,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 51,
+        "top": 123,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11573,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 64,
+        "top": 118,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11373,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 68,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12486,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 60,
+        "top": 117,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 15529,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 40,
+        "top": 107,
+        "right": 239,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 14216,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 45,
+        "top": 111,
+        "right": 239,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 12314,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 49,
+        "top": 121,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 11596,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 63,
+        "top": 118,
+        "right": 221,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 0,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 6725,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 85,
+        "top": 160,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 1,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 7110,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 71,
+        "top": 160,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 2,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 7430,
+      "edge": 0,
+      "margin": 16,
+      "bounds": {
+        "left": 58,
+        "top": 160,
+        "right": 220,
+        "bottom": 239
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 3,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 6475,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 43,
+        "top": 169,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 4,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 5190,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 43,
+        "top": 183,
+        "right": 221,
+        "bottom": 238
+      },
+      "allowOverflow": false,
+      "clipped": false
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 5,
+      "cell": {
+        "w": 256,
+        "h": 256
+      },
+      "pixels": 4155,
+      "edge": 0,
+      "margin": 17,
+      "bounds": {
+        "left": 55,
+        "top": 195,
+        "right": 221,
+        "bottom": 238
       },
       "allowOverflow": false,
       "clipped": false

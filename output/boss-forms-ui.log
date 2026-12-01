@@ -1,0 +1,8 @@
+PASS src/TypingBoss/AnimationPreview.test.tsx (19.252 s)
+PASS src/TypingBoss/BossForms.test.tsx (5.609 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        32.23 s
+Ran all test suites matching /BossForms.test|AnimationPreview.test/i.

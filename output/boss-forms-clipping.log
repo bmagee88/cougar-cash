@@ -1,0 +1,1735 @@
+{
+  "frames": 1057,
+  "edgeFrames": 288,
+  "viewportClips": 0,
+  "problems": [
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 0,
+      "edge": 326
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 1,
+      "edge": 428
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 2,
+      "edge": 428
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 3,
+      "edge": 427
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 4,
+      "edge": 438
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 0,
+      "frame": 5,
+      "edge": 481
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 1,
+      "frame": 5,
+      "edge": 751
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 3,
+      "edge": 735
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 4,
+      "edge": 737
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 2,
+      "frame": 5,
+      "edge": 737
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 2,
+      "edge": 734
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 3,
+      "edge": 787
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 4,
+      "edge": 818
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 3,
+      "frame": 5,
+      "edge": 767
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 3,
+      "edge": 730
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 4,
+      "edge": 747
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 4,
+      "frame": 5,
+      "edge": 734
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 5,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 6,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 3,
+      "edge": 717
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 4,
+      "edge": 717
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 7,
+      "frame": 5,
+      "edge": 759
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 8,
+      "frame": 5,
+      "edge": 742
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 2,
+      "edge": 720
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 3,
+      "edge": 730
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 4,
+      "edge": 732
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 9,
+      "frame": 5,
+      "edge": 733
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 2,
+      "edge": 725
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 3,
+      "edge": 752
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 4,
+      "edge": 739
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 10,
+      "frame": 5,
+      "edge": 726
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 3,
+      "edge": 721
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 4,
+      "edge": 728
+    },
+    {
+      "file": "forms/duneling.webp",
+      "row": 11,
+      "frame": 5,
+      "edge": 729
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 0,
+      "edge": 340
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 1,
+      "edge": 439
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 2,
+      "edge": 428
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 3,
+      "edge": 427
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 4,
+      "edge": 427
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 0,
+      "frame": 5,
+      "edge": 428
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 0,
+      "edge": 590
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 1,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 0,
+      "edge": 588
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 2,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 2,
+      "edge": 726
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 3,
+      "edge": 732
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 3,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 3,
+      "edge": 729
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 4,
+      "edge": 726
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 4,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 0,
+      "edge": 588
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 5,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 1,
+      "edge": 717
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 2,
+      "edge": 716
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 6,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 0,
+      "edge": 583
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 7,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 0,
+      "edge": 590
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 8,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 9,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 10,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 0,
+      "edge": 584
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 1,
+      "edge": 723
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/dunereaver.webp",
+      "row": 11,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 0,
+      "edge": 325
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 1,
+      "edge": 426
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 2,
+      "edge": 426
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 3,
+      "edge": 425
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 4,
+      "edge": 425
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 0,
+      "frame": 5,
+      "edge": 426
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 1,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 3,
+      "edge": 725
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 4,
+      "edge": 726
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 2,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 4,
+      "edge": 735
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 3,
+      "frame": 5,
+      "edge": 733
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 3,
+      "edge": 727
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 4,
+      "edge": 740
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 4,
+      "frame": 5,
+      "edge": 728
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 4,
+      "edge": 727
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 5,
+      "frame": 5,
+      "edge": 733
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 6,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 7,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 8,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 9,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 10,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/tidelet.webp",
+      "row": 11,
+      "frame": 5,
+      "edge": 716
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 0,
+      "edge": 325
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 1,
+      "edge": 426
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 2,
+      "edge": 426
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 3,
+      "edge": 425
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 4,
+      "edge": 425
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 0,
+      "frame": 5,
+      "edge": 426
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 1,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 2,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 3,
+      "edge": 720
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 4,
+      "edge": 735
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 3,
+      "frame": 5,
+      "edge": 729
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 4,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 3,
+      "edge": 720
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 4,
+      "edge": 741
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 5,
+      "frame": 5,
+      "edge": 746
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 2,
+      "edge": 734
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 3,
+      "edge": 737
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 4,
+      "edge": 735
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 6,
+      "frame": 5,
+      "edge": 727
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 3,
+      "edge": 722
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 4,
+      "edge": 730
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 7,
+      "frame": 5,
+      "edge": 722
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 2,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 8,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 9,
+      "frame": 5,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 0,
+      "edge": 580
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 1,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 2,
+      "edge": 719
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 3,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 4,
+      "edge": 711
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 10,
+      "frame": 5,
+      "edge": 712
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 0,
+      "edge": 581
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 1,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 2,
+      "edge": 714
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 3,
+      "edge": 713
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 4,
+      "edge": 713
+    },
+    {
+      "file": "forms/stormcoil.webp",
+      "row": 11,
+      "frame": 5,
+      "edge": 714
+    }
+  ]
+}

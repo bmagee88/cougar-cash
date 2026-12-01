@@ -46,6 +46,7 @@ async function audit(file,cols,rows,options={}){
     results.push(...await audit(file,6,1,{transforms:[Array.from({length:6},()=>({scaleX:g.scaleX/(meta.width/6),scaleY:g.scaleY/meta.height,x:g.left/100,y:g.top/100}))],camera:{size:1,left:0,top:0}}));
   }
   results.push(...await audit('wyrm/combat-v2.webp',6,12),...await audit('summons/zombie-combat.webp',6,8),...await audit('kneeling/party-kneeling.webp',6,6));
+  for(const form of ['duneling','dunereaver','tidelet','stormcoil'])results.push(...await audit(`forms/${form}.webp`,6,12));
   for(const [id,row]of [['infernalDragon',0],['cindermaw',1],['emberWhelp',2]]){
     const collapse=await audit('dragons/forward-collapse.webp',6,3,{transforms:Array.from({length:3},()=>Array.from({length:6},()=>({scaleX:1,x:0,y:0}))),camera:camera(id)});
     results.push(...collapse.filter(f=>f.row===row));

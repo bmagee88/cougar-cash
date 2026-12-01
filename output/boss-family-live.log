@@ -1,0 +1,1 @@
+Passed: all forms start, elevated forms reject missing/wrong passwords, dragon downgrade bypass rejected, player and host promotion endpoints reject unauthorized changes.

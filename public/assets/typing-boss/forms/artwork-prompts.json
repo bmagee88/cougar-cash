@@ -1,0 +1,11 @@
+{
+  "tool": "Built-in image_gen",
+  "transparent_background": true,
+  "subjects": {
+    "duneling": "Duneling, a child golden sand wyrm, rounded small horns, oversized turquoise eyes, small curved tusks, sandy gold scales, friendly but fierce",
+    "dunereaver": "Dunereaver, a juvenile sand wyrm, lean powerful adolescent, elongated ivory tusks, sharp dark bronze dorsal armor, teal glowing eyes, dramatic bronze-gold scales",
+    "tidelet": "Tidelet, a child kraken, round purple mantle, large turquoise eyes, eight short curling tentacles, small ivory head ridges, luminous teal suckers",
+    "stormcoil": "Stormcoil, a juvenile kraken, angular violet mantle, long athletic curling tentacles, prominent silver head spikes, electric turquoise suckers and eyes"
+  },
+  "template": "Create a production sprite animation atlas for a classroom fantasy typing boss game. {subject}. Consistent polished pixel fantasy game artwork. Exactly 6 columns and 12 rows, 72 separate frames in identical evenly spaced square cells, transparent background, no text, no labels, no grid lines. Left-facing three-quarter view. Same character design, scale, tail/root location and ground baseline in every cell. At least 12% clear padding inside every cell, no neighboring frame fragments. Rows in order: 1 breathing idle; 2 basic bite or tentacle slam; 3 area ground slam or multi tentacle sweep; 4 charging through dust for wyrm or tidal wave for kraken; 5 burrowing into sand for wyrm or ink hex casting for kraken; 6 ground emergence for wyrm or power cast for kraken; 7 powerful upward consume leap for wyrm or special ink attack for kraken; 8 spitting out for wyrm or recoil for kraken; 9 basic hit reaction; 10 power hit reaction with gold impact; 11 critical hit reaction with pink impact; 12 forward collapse death ending completely down. Six consecutive distinct drawn poses per row, rows 2,3,8,9,10,11 return to neutral; death stays fallen. Actual transparent alpha. All 72 complete silhouettes entirely within their cells."
+}

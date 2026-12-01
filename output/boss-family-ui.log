@@ -1,0 +1,10 @@
+PASS src/TypingBoss/HostSetup.test.tsx (8.668 s)
+  √ host can choose a dragon, name and mode before creating the lobby (1517 ms)
+  √ pending room creation disables choices and shows failures (531 ms)
+  √ boss family cards contain evolution buttons and carry the selected Kraken stage (779 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        12.515 s
+Ran all test suites matching /HostSetup.test/i.

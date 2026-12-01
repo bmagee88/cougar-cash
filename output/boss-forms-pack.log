@@ -1,0 +1,26 @@
+{
+  duneling: {
+    frames: 72,
+    columns: 6,
+    rows: 12,
+    source: 'exec-cd27c66e-8ba6-4941-9b3a-017f735e9121.png'
+  },
+  dunereaver: {
+    frames: 72,
+    columns: 6,
+    rows: 12,
+    source: 'exec-a3f27767-1e4f-4b9f-bfb9-cdfa6e2ea727.png'
+  },
+  tidelet: {
+    frames: 72,
+    columns: 6,
+    rows: 12,
+    source: 'exec-918d3a04-891d-4613-b95e-2d86a25ff142.png'
+  },
+  stormcoil: {
+    frames: 72,
+    columns: 6,
+    rows: 12,
+    source: 'exec-9d88809d-59a9-4e32-b045-9179fc7e8be7.png'
+  }
+}

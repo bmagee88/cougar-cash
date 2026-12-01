@@ -23,7 +23,7 @@ export default function PromotionButton({sessionId,playerToken,promoted,promotio
             <option value={0}>Normal</option><option value={1}>Promoted · 2× damage</option><option value={2}>Double Promoted · Normal damage</option>
           </TextField>
           <Typography sx={{mb:2}}>{selected===2?'A more powerful appearance with normal attack damage and the normal boss HP contribution.':selected===1?'Twice the attack damage. With Team mode off, this hero also adds an extra boss HP share.':'The original appearance and normal attack damage.'} This selection is remembered in this browser for future battles.</Typography>
-          <Box sx={{position:'relative'}}><TextField fullWidth autoFocus type="password" label="Host password" value={password} disabled={busy} onChange={event=>setPassword(event.target.value)} autoComplete="off"
+          <Box sx={{position:'relative'}}><TextField fullWidth autoFocus type="password" label="Promotion password" value={password} disabled={busy} onChange={event=>setPassword(event.target.value)} autoComplete="off"
             InputLabelProps={{shrink:true}} inputProps={{maxLength:64}} sx={{'& input':{color:'transparent',WebkitTextFillColor:'transparent',caretColor:'#fff'}}}/>
             <Box aria-hidden="true" data-testid="promotion-password-mask" sx={{position:'absolute',left:14,right:14,top:16,overflow:'hidden',whiteSpace:'nowrap',pointerEvents:'none',font:'20px/24px monospace'}}>{'••'.repeat(password.length)}</Box></Box>
           {error && <Alert severity="error" sx={{mt:2}}>{error}</Alert>}
