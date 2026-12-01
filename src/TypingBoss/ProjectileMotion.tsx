@@ -17,7 +17,8 @@ export function ProjectileMotion({ projectile, from, to, art, serverOffset, labe
   const flying = projectile.result === "pending" && now < projectile.impactAt;
   const launched = now >= projectile.startedAt;
   const visibleHit = projectile.resolvedAt && now - projectile.resolvedAt < 2200;
-  const melee = projectile.bossAttack === "bite" || projectile.bossAttack === "tailWhip" || projectile.bossAttack==='tentacleStrike' || projectile.bossAttack==='tentacleSweep';
+  const rot=projectile.bossId==='ladyOfRot' && projectile.kind==='boss';
+  const melee = projectile.bossAttack==='claw' || projectile.bossAttack === "bite" || projectile.bossAttack === "tailWhip" || projectile.bossAttack==='tentacleStrike' || projectile.bossAttack==='tentacleSweep';
   const water=projectile.bossAttack==='tidalWave';
   const goldenShield = projectile.moveId === "goldShield";
 
@@ -53,13 +54,18 @@ export function ProjectileMotion({ projectile, from, to, art, serverOffset, labe
       <line x1={`${from.x}%`} y1={`${from.y}%`} x2={`${to.x}%`} y2={`${to.y}%`} stroke="#fff4bc" strokeWidth="7" strokeLinecap="round" />
     </svg>}
     {water && flying && launched && <div className="kraken-tidal-wave" aria-hidden="true" style={{left:`${Math.min(from.x,to.x)}%`,top:`${Math.min(from.y,to.y)}%`,width:`${Math.max(12,Math.abs(to.x-from.x))}%`,animationDuration:`${projectile.impactAt-projectile.startedAt}ms`,animationDelay:`-${Math.max(0,now-projectile.startedAt)}ms`}}><svg viewBox="0 0 240 75"><path d="M0 55Q25 5 55 40T110 35T165 30T240 40V75H0Z" fill="#0e7490aa" stroke="#67e8f9" strokeWidth="3"/></svg></div>}
+    {rot && flying && launched && (projectile.bossAttack==='sporeWave'||projectile.bossAttack==='sleepSpore') && <svg className="dragon-breath-stream" data-testid="rot-spore-wave" aria-hidden="true" style={{filter:'drop-shadow(0 0 7px #2dd4bf)',animationDuration:`${projectile.impactAt-projectile.startedAt}ms`,animationDelay:`-${Math.max(0,now-projectile.startedAt)}ms`}}>
+      <line x1={`${from.x}%`} y1={`${from.y}%`} x2={`${to.x}%`} y2={`${to.y}%`} stroke="#5eead444" strokeWidth="42" strokeLinecap="round"/>
+      <line x1={`${from.x}%`} y1={`${from.y}%`} x2={`${to.x}%`} y2={`${to.y}%`} stroke="#b1ffe7" strokeWidth="6" strokeDasharray="2 17" strokeLinecap="round"/>
+    </svg>}
     {!melee && !water && !goldenShield && <div ref={flight} className="boss-projectile" style={{ visibility: flying && launched ? "visible" : "hidden", transform: `translate(${to.x}%, ${to.y}%)` }} aria-hidden="true">
       <div className="boss-projectile-art">
-        {projectile.kind === "boss" && <div className="dragon-fire-trail" style={{ transform: `rotate(${angle}deg)` }}><i /><b /></div>}
-        {art ? <img src={art.src} alt="" draggable={false} style={{ width: art.size, height: art.size, objectFit: "contain", imageRendering: "pixelated", transform: `rotate(${angle}deg) scale(${projectile.moveId === "strong" ? 1.2 : 1})`, filter: `drop-shadow(0 0 7px ${art.glow})` }} /> : <div style={{ width: 20, height: 20, background: color, borderRadius: "50%" }} />}
+        {projectile.kind === "boss" && !rot && <div className="dragon-fire-trail" style={{ transform: `rotate(${angle}deg)` }}><i /><b /></div>}
+        {rot?<div className="rot-spore-orb" data-testid="rot-spore-projectile"/>:art ? <img src={art.src} alt="" draggable={false} style={{ width: art.size, height: art.size, objectFit: "contain", imageRendering: "pixelated", transform: `rotate(${angle}deg) scale(${projectile.moveId === "strong" ? 1.2 : 1})`, filter: `drop-shadow(0 0 7px ${art.glow})` }} /> : <div style={{ width: 20, height: 20, background: color, borderRadius: "50%" }} />}
       </div>
     </div>}
-    {visibleHit && projectile.kind === "boss" && !dodged && hitAge < 850 && <div data-testid="dragon-player-impact" aria-hidden="true"
+    {rot && visibleHit && !dodged && hitAge<900 && (melee?<svg data-testid="rot-claw-impact" className="rot-claw-slash" style={{left:`${to.x}%`,top:`${to.y}%`,animationDelay:`-${hitAge}ms`}} viewBox="0 0 80 70" fill="none" stroke="currentColor" strokeWidth="4"><path d="M12 60Q25 32 57 8M27 65Q40 35 67 13M43 67Q55 39 76 23"/></svg>:<div data-testid="rot-spore-impact" className="rot-spore-cloud" style={{left:`${to.x}%`,top:`${to.y}%`,animationDelay:`-${hitAge}ms`,width:projectile.bossAttack==='sporeWave'?240:150}}><i/></div>)}
+    {visibleHit && !rot && projectile.kind === "boss" && !dodged && hitAge < 850 && <div data-testid="dragon-player-impact" aria-hidden="true"
       className={`dragon-player-impact dragon-impact-${projectile.bossAttack || "fireball"}${projectile.blockedAmount ? " dragon-impact-blocked" : ""}`}
       style={{ left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` }}><i /><b /><em /><span /></div>}
     {visibleHit && goldenShield && hitAge < 900 && <svg className="boss-golden-shield" viewBox="0 0 100 108" aria-hidden="true"
@@ -68,7 +74,7 @@ export function ProjectileMotion({ projectile, from, to, art, serverOffset, labe
       <path d="M50 17Q65 27 80 30V51Q80 72 50 91Q20 72 20 51V30Q35 27 50 17Z" fill="none" stroke="#dbeafe" strokeWidth="2" />
       <path d="M50 32L55 48L70 53L55 58L50 75L45 58L30 53L45 48Z" fill="#eff6ff" />
     </svg>}
-    {visibleHit && melee && hitAge < 420 && <div className={`boss-melee-effect ${projectile.bossId==='kraken'?'kraken-tentacle-impact ':''}${projectile.bossAttack === "bite" ? "boss-bite-effect" : "boss-tail-effect"}`}
+    {visibleHit && !rot && melee && hitAge < 420 && <div className={`boss-melee-effect ${projectile.bossId==='kraken'?'kraken-tentacle-impact ':''}${projectile.bossAttack === "bite" ? "boss-bite-effect" : "boss-tail-effect"}`}
       aria-hidden="true" style={{ left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` }}>
       {projectile.bossId==='kraken'?<svg data-testid="kraken-tentacle-impact" viewBox="0 0 100 80" fill="none" strokeLinecap="round">
         <path d="M6 66Q23 72 37 47T80 19Q98 18 86 32" stroke="#7c3aed" strokeWidth="13"/>

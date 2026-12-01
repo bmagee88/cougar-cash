@@ -5,6 +5,7 @@ import BattleTimer from './BattleTimer';
 import {TypingBossSessionSnapshot} from './types';
 import {startTypingBossSession} from './api';
 declare const test:any, expect:any, jest:any, afterEach:any;
+jest.mock('./promotionPassword',()=>({askPromotionPassword:async()=> 'test-only-promotion'}));
 const originalFetch=global.fetch;
 afterEach(() => {jest.useRealTimers();global.fetch=originalFetch;});
 

@@ -1,0 +1,41 @@
+{
+  "revision": 8,
+  "working_name": "Sporefang",
+  "status": "Monster anatomy concept for review; not integrated or animated.",
+  "generator": "Built-in image_gen",
+  "file": "02-sporefang-monster-concept.png",
+  "direction": "A low four-legged fungal beast with a cap-integrated face and heavy clawed paws.",
+  "background_note": "Transparency was requested; the generated concept preview retains a soft brown background halo.",
+  "prompts": [
+    {
+      "pass": "Monster anatomy redesign",
+      "prompt": "Use case: precise-object-edit.\nAsset type: Sporefang juvenile mushroom boss concept, a single full-body pixel-art creature.\nInput image 1: current Sporefang concept, the edit target. Keep the distinctive swept plum/amber mushroom cap, teal gills, fungal palette and juvenile RPG sprite style. Replace its humanoid face and biped anatomy completely.\nInput image 2: Stormcoil juvenile boss, style and monster maturity reference only.\nInput image 3: Dunereaver juvenile boss, style and monster maturity reference only.\nPrimary request: make Sporefang unmistakably a MONSTER made of fungus. Redesign it as a low, broad, prowling FOUR-LEGGED fungal beast. Its cap grows directly from a thick hunched body, with the face recessed across the dark underside of the forward cap. No separate human head perched on a neck. A heavy rounded shoulder hump flows into a compact squat body. Two powerful bent forelegs plant large clawed fungal paws ahead of the body; two shorter rear legs give it a springy crouching animal stance. Clearly show four legs and four clawed feet, with anatomy that reads as a fantasy creature.\nFace: two expressive glowing teal eyes embedded deep in shadow under the front mushroom brim; a broad jagged fungus jaw with several prominent irregular ivory fangs and a few small toothlike gill spines. The face is formed from dark mushroom flesh and folds, no pale human face mask, human nose, chin, cheekbones, elf ears, hair or humanoid lips. Its toothy snarl is mischievously fierce and suitable for a juvenile monster, not a giant horror maw. Keep the monster appealing in the same age/style category as Stormcoil and Dunereaver.\nCap/body: preserve the current concept's distinctive single broad spotted plum-and-amber cap with two thick swept-back curved pointed lobes and teal underside gills. Integrate it organically with the body instead of looking like a hat. Soft leathery plum fungus body, scattered amber shelf mushrooms at the back and flanks, a few moss-green patches. Broad solid cream fungal ridges can frame the jaw and paws. Keep surface shapes simple and readable. No human torso, upright posture, shoulders arranged like a person, narrow human waist, exposed belly panel, human arms/hands or clothing. No root tentacles, robes, lace, skeletal details, weapons or props.\nPose: low crouched left-facing three-quarter battle view, face and body pointing screen LEFT, with strong clear silhouette and energetic young-monster proportions. It should fit alongside the existing juvenile bosses.\nStyle: polished fantasy RPG PIXEL ART matching the reference juvenile monsters. Deliberate visible square pixels, crisp stair-step contours, bold readable pixel clusters, controlled color ramps, dark selective outlines and bright teal eye/gill highlights. Preserve a moderate detail level and a compact battle-sprite appearance. No smooth painting or 3D rendering.\nComposition: one complete creature centered with transparent margin around every extremity. Genuine transparent background; no scene, ground, shadow blob, border, labels or text. No blood, wounds, gore or violent action."
+    },
+    {
+      "pass": "Pixel art treatment",
+      "prompt": "Use case: style-transfer.\nAsset type: polished pixel-art cutout of the juvenile Sporefang monster.\nInput image 1 is the exact monster to preserve. Input image 2 is ONLY the existing game's pixel-art rendering reference.\nPrimary request: render the exact four-legged mushroom monster from image 1 as crisp chunky fantasy RPG PIXEL ART on a completely transparent background, removing the brown atmospheric backdrop/glow.\nPreserve the monster's anatomy and design exactly: broad swept two-lobed spotted plum-and-amber cap with cream rim and teal gills, recessed teal eyes, broad nonhuman fang jaw, low thick body, FOUR planted clawed paws, rear shelf mushrooms, moss patches, left-facing three-quarter crouch. Keep every paw, cap tip, fang and mushroom in frame. Preserve the creature proportions and palette. No humanoid face, torso, hands or upright posture.\nPixel rendering: visibly square consistent pixel grid, about 160 logical pixels wide enlarged cleanly, large intentional pixel clusters, stair-stepped dark contours, 3-5 hard-edged shade steps per color group, crisp single-pixel glints. Simplify soft fine shading into bold solid pixel shapes. No smooth gradients, blur, airbrush, painterly detail or 3D shading. Match the game's stylized juvenile monster sprite feel.\nBackground extraction: EVERYTHING outside the creature must be fully transparent alpha zero. Remove all brown/black smoky backdrop, outer glow, fog, vignette, floor and ground shadow. Do not replace the backdrop with a solid or checkerboard background. Preserve opaque creature pixels and clean sharply defined pixel edges.\nOne whole character centered with transparent empty margin around all four sides. No text, border, scene, props, extra characters, gore or violent action."
+    },
+    {
+      "pass": "Background extraction attempt",
+      "prompt": "Use case: background-extraction.\nEdit the provided pixel-art mushroom monster image by removing its background only.\nPrecisely isolate the complete four-legged creature along its outer dark pixel outline. Keep the creature's existing square pixels, colors, pose, proportions, details, all four feet, claws, mushrooms and cap tips unchanged.\nDelete ALL of the brown and black gradient, smoky halo, outer glow and shadow surrounding the creature, including background visible in gaps between the legs and beneath the body. Those regions must have alpha 0, completely clear. Preserve only the monster itself as an opaque sharply cut out sprite.\nReturn a genuinely transparent PNG, no replacement backdrop, no glow, no matte, no ground or shadow. Do not draw a checkerboard. No smoothing of pixel edges, no new art, no labels or text. One complete cutout with empty transparent margin."
+    }
+  ],
+  "references": [
+    {
+      "file": "../lady-of-rot-concepts-v7-sporefang/02-sporefang-juvenile-concept.png",
+      "role": "Original cap, palette and juvenile identity; anatomy redesigned."
+    },
+    {
+      "file": "../../public/assets/typing-boss/forms/stormcoil-portrait.webp",
+      "role": "Juvenile monster style reference."
+    },
+    {
+      "file": "../../public/assets/typing-boss/forms/dunereaver-portrait.webp",
+      "role": "Juvenile monster style reference."
+    },
+    {
+      "file": "../../public/assets/typing-boss/red-dragon-sprite.png",
+      "role": "Pixel-art rendering reference."
+    }
+  ]
+}

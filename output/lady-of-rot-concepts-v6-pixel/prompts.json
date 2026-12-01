@@ -1,0 +1,18 @@
+{
+  "revision": 6,
+  "status": "Juvenile concept for review; not integrated or animated.",
+  "generator": "Built-in image_gen",
+  "transparent_background": true,
+  "file": "02-blightborn-toothy-maw-left-pixel.png",
+  "prompt": "Use case: precise-object-edit.\nAsset type: juvenile Blightborn fungal boss pixel-art concept.\nInput image 1: latest LEFT-FACING semi-childish pixel-art juvenile, the edit target. Preserve its compact young body, pose, proportions, palette, armor, pixel scale and transparent background.\nInput image 2: the earlier menacing fungal monster concept, the reference for the TOOTHY MAW specifically.\nPrimary request: replace image 1's clean cartoon zigzag grin with the much deeper, more organically fungal toothy MAW from image 2. The user wants the earlier maw, not simply a wider smile or bigger triangular teeth.\nMaw design: a large dark plum-black cavern recessed beneath the mushroom brow, opening vertically into the face/collar space. Frame it with dense uneven curtains of long thin tapered IVORY FUNGUS TEETH like hedgehog mushroom spines, including staggered overlapping rows at the upper rim and lower jaw/collar. Teeth are irregular in length, slender and slightly curved, pointed inward toward the dark mouth. Some longer teeth hang from the hood/cap above the mouth; lower teeth rise from the fungal jaw. Keep the layered tooth-fringed outline and deep triangular maw shape recognizably close to image 2. Replace the big smooth orange cheek/lip outline and orderly shark-tooth smile with the rough organic fringe of pale fungal teeth and a deeper recessed shadow. No tongue, gums, wet flesh or red mouth tissue: it is a fantasy fungus creature.\nRetain two visible teal eyes just above the maw under a strong brow. Preserve the somewhat youthful appeal through image 1's large head/cap, expressive eyes, stout arms, short sturdy legs and chunky proportions. It should have an intimidating fungal maw while still fitting the middle stage between a cute child and a wicked adult. Preserve LEFT-facing three-quarter battle angle; face, gaze, torso and feet point left.\nChange only the face/mouth and nearby tooth-lined fungal collar as needed for this maw. Keep the rest of image 1: layered brown/plum conk armor with amber rims, forked porous fungal crown, big clawed forearms, little amber mushrooms with teal undersides, and short ivory armor spines. All surfaces are fungus; no cloth, robes, lace or root tentacles.\nStyle: keep image 1's chunky square-pixel fantasy RPG sprite art, crisp stepped dark contours, limited palette and deliberate pixel clusters. No smooth painting, realism or tiny noisy texture.\nComposition: one complete full-body character with clear transparent margin around all extremities. Genuine transparent background. No scenery, ground, shadow blob, text, border, extra characters, blood, wounds or gore.",
+  "references": [
+    {
+      "file": "../lady-of-rot-concepts-v5-pixel/02-blightborn-toothy-grin-left-pixel.png",
+      "role": "Main edit target; preserve pixel art, younger body and left-facing pose."
+    },
+    {
+      "file": "../lady-of-rot-concepts-v3/02-blightborn-juvenile-v3.png",
+      "role": "Deep dark maw and dense irregular fungal teeth reference."
+    }
+  ]
+}

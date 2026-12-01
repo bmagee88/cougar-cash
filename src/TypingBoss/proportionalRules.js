@@ -1,6 +1,7 @@
 // Shared, deterministic rules. Only the seed and word index travel over the wire.
 const { wordsByLength, entriesByLength, filterWordsByLength } = require("../typingProject/resources/homeRowWordBank");
 const { initializeBalanced, balancedWordColor, balancedTrigger, recordBalancedWord, releaseBalancedAttack } = require("./balancedRules");
+const {sleeping,deferDefense,releaseSleepAttack}=require('./sleepRules');
 const WORDS = Object.keys(wordsByLength)
   .filter(key => !isNaN(Number(key)))
   .flatMap(key => wordsByLength[key]);
@@ -139,7 +140,7 @@ function effectiveDodgeChance(state) {
   return 1 - (1 - Math.min(100,dodgeChance(state)) / 100) ** (1 + (state.dodgeExtraRolls || 0));
 }
 
-function finishWord(state, text, count, sum, squares, transitionMs, gaps, mistakes=0) {
+function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mistakes=0) {
   mistakes=Math.max(mistakes,state.curseMistakes?.[state.nextWord] || 0);
   if(state.curseMistakes)state.curseMistakes=Object.fromEntries(Object.entries(state.curseMistakes).filter(([index])=>Number(index)>state.nextWord));
   const word = typingWord(state);
@@ -203,6 +204,13 @@ function finishWord(state, text, count, sum, squares, transitionMs, gaps, mistak
   return { correct, color: word.color };
 }
 
+function finishWord(state, text, count, sum, squares, transitionMs, gaps, mistakes=0) {
+  const word=typingWord(state),expected=word.text+' ';
+  if(word.summonSlot===undefined)state.attackAcceptedCharacters=(state.attackAcceptedCharacters || 0)+[...text].filter((letter,index)=>letter===expected[index]).length;
+  const run=()=>finishWordCore(state,text,count,sum,squares,transitionMs,gaps,mistakes);
+  return sleeping(state)?deferDefense(state,run):run();
+}
+
 function releaseStandardAttack(state, random = Math.random) {
   if (state.balanced) return releaseBalancedAttack(state);
   const consistency = consistencyMultiplier(state.intervalCount, state.intervalSum, state.intervalSquares);
@@ -229,7 +237,7 @@ function releaseStandardAttack(state, random = Math.random) {
   return attack;
 }
 
-function releaseAttack(state,random=Math.random) {
+function releaseAttackCore(state,random=Math.random) {
   const index=state.krakenAttackIndex || 0;
   const attack=releaseStandardAttack(state,random);
   if(state.summonPrefix) {
@@ -243,6 +251,10 @@ function releaseAttack(state,random=Math.random) {
     state.attackWords=state.krakenAttackIndex%3===0?8:10;
   }
   return attack;
+}
+
+function releaseAttack(state,random=Math.random) {
+  return releaseSleepAttack(state,()=>releaseAttackCore(state,random));
 }
 
 module.exports = { goldWordExtension, BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, WORDS, GRADE_OPTIONS, wordsForGrades, wordAt, typingWord, attackWordLimit, isLastAttackWord, requiresWordSpace, consistencyMultiplier, createTypingState, finishWord, releaseAttack, attackProgress, typingAttackProgress, dodgeChance, effectiveDodgeChance, proportionalPlayerPoint, initializeBalanced };

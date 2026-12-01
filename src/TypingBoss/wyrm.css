@@ -20,7 +20,7 @@
 .wyrm-consumed-actor{visibility:hidden;pointer-events:none}.wyrm-spat-out{animation:wyrm-player-return 1800ms ease-in both}
 @keyframes wyrm-player-return{0%{transform:translate(280px,-200px) rotate(-160deg);opacity:0}20%{opacity:1}75%{transform:translate(0,-12px) rotate(10deg)}90%{transform:translate(0,6px)}100%{transform:none}}
 .consumed-player-scene{filter:brightness(.12) saturate(.25);transition:filter 700ms ease}.consume-notice{padding:8px 12px;border:1px solid #d6a44c;border-radius:7px;color:#fde6b6;background:#21170f;font-weight:bold}
-.typing-dragon-portrait .wyrm-sprite{--wyrm-run-distance:-220px}.typing-dragon-portrait:has(.wyrm-sprite) .portrait-scenery{background:linear-gradient(#736044,#b08647 62%,#5b3b20 63%)}
+.typing-dragon-portrait .wyrm-sprite{--wyrm-run-distance:-220px}.typing-dragon-portrait[data-boss-id='giantSandWyrm'] .portrait-scenery{background:linear-gradient(#736044,#b08647 62%,#5b3b20 63%)}
 /* The drawn Consume poses already rise. Keep additional travel inside the small profile. */
 .typing-dragon-portrait .wyrm-consume .wyrm-motion{animation-name:wyrm-profile-leap}
 @keyframes wyrm-profile-leap{0%{opacity:.2;transform:translateY(8%)}25%,70%{opacity:1;transform:translateY(-2%)}100%{opacity:1;transform:none}}

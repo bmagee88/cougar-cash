@@ -815,3 +815,188 @@ TS2339: Property 'formStage' does not exist on type 'TypingBossBoss'.
     11 |   let row=visual?.row ?? (pose.state==='death'||pose.state==='defeated'?11:pose.hurtTier?pose.hurtTier==='critical'?10:pose.hurtTier==='power'?9:8:cast && now<cast.until?4:action.krakenAttack==='tentacleSweep'?2:action.krakenAttack==='tidalWave'?3:action.state==='bite'?1:action.state==='tailWhip'?2:action.state==='weakAttack'||action.state==='strongAttack'?3:0);
     12 |   const at=visual?.at || cast?.at || pose.at,duration=visual?.duration || (cast?cast.until-cast.at:pose.duration) || 1500;
 
+ERROR in src/TypingBoss/RotSprite.tsx:9:23
+TS2339: Property 'rotAttack' does not exist on type 'CombatAnimation | CombatAnimationEvent'.
+  Property 'rotAttack' does not exist on type 'CombatAnimation'.
+     7 | export default function RotSprite({pose,width,inspectFrame,row:fixedRow}:{pose:CombatAnimation;width:number|{xs:number;md:number};inspectFrame?:number;row?:number}) {
+     8 |   const action=pose.action || pose;
+  >  9 |   const attack=action.rotAttack;
+       |                       ^^^^^^^^^
+    10 |   const row=fixedRow ?? (pose.state==='death'||pose.state==='defeated'?11:pose.state==='victory'?7:pose.hurtTier?pose.hurtTier==='critical'?10:pose.hurtTier==='power'?9:8:pose.state==='hit'?8:pose.state==='block'?5:pose.state==='dodge'?6:attack?ROT_ACTIONS[attack].row:0);
+    11 |   const held=pose.state==='defeated';
+    12 |   const frame=inspectFrame ?? (held?5:undefined);
+
+ERROR in src/TypingBoss/SleepStatus.tsx:4:56
+TS2344: Type '"sleeping" | "sleepAt"' does not satisfy the constraint 'keyof TypingBossPlayer'.
+  Type '"sleeping"' is not assignable to type 'keyof TypingBossPlayer'.
+    2 | import {CombatAnimation} from './combatAnimation';
+    3 | import {TypingBossPlayer} from './types';
+  > 4 | export function sleepPose(player:Pick<TypingBossPlayer,'sleeping'|'sleepAt'>):CombatAnimation|undefined {
+      |                                                        ^^^^^^^^^^^^^^^^^^^^
+    5 |   return player.sleeping?{state:'defeated',id:`sleep:${player.sleepAt}`,at:player.sleepAt || 0,duration:0}:undefined;
+    6 | }
+    7 | export default function SleepStatus(){return <span className="rot-sleep-status" role="status" aria-label="Asleep — keep typing to wake up">Zzz</span>;}
+
+ERROR in src/TypingBoss/SleepStatus.tsx:5:3
+TS2322: Type '{ state: "defeated"; id: string; at: unknown; duration: number; }' is not assignable to type 'CombatAnimation'.
+  Types of property 'at' are incompatible.
+    Type 'unknown' is not assignable to type 'number'.
+    3 | import {TypingBossPlayer} from './types';
+    4 | export function sleepPose(player:Pick<TypingBossPlayer,'sleeping'|'sleepAt'>):CombatAnimation|undefined {
+  > 5 |   return player.sleeping?{state:'defeated',id:`sleep:${player.sleepAt}`,at:player.sleepAt || 0,duration:0}:undefined;
+      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    6 | }
+    7 | export default function SleepStatus(){return <span className="rot-sleep-status" role="status" aria-label="Asleep — keep typing to wake up">Zzz</span>;}
+    8 |
+
+ERROR in src/TypingBoss/RotSprite.tsx:9:23
+TS2339: Property 'rotAttack' does not exist on type 'CombatAnimation | CombatAnimationEvent'.
+  Property 'rotAttack' does not exist on type 'CombatAnimation'.
+     7 | export default function RotSprite({pose,width,inspectFrame,row:fixedRow}:{pose:CombatAnimation;width:number|{xs:number;md:number};inspectFrame?:number;row?:number}) {
+     8 |   const action=pose.action || pose;
+  >  9 |   const attack=action.rotAttack;
+       |                       ^^^^^^^^^
+    10 |   const row=fixedRow ?? (pose.state==='death'||pose.state==='defeated'?11:pose.state==='victory'?7:pose.hurtTier?pose.hurtTier==='critical'?10:pose.hurtTier==='power'?9:8:pose.state==='hit'?8:pose.state==='block'?5:pose.state==='dodge'?6:attack?ROT_ACTIONS[attack].row:0);
+    11 |   const held=pose.state==='defeated';
+    12 |   const frame=inspectFrame ?? (held?5:undefined);
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:168:7
+TS2741: Property 'ladyOfRot' is missing in type '{ giantSandWyrm: string; kraken: string; emberWhelp: `${string}/assets/typing-boss/ember-whelp-sprite.png`; cindermaw: `${string}/assets/typing-boss/red-dragon-sprite.png`; infernalDragon: `${string}/assets/typing-boss/ancient-red-dragon-sprite.png`; }' but required in type 'Record<TypingBossId, string>'.
+    166 | } as const;
+    167 |
+  > 168 | const BOSS_SPRITE_ASSETS: Record<TypingBossId, string> = {
+        |       ^^^^^^^^^^^^^^^^^^
+    169 |   giantSandWyrm:`${PUBLIC_ASSET_BASE}/assets/typing-boss/wyrm/portrait-v2.webp`,
+    170 |   kraken:`${PUBLIC_ASSET_BASE}/assets/typing-boss/kraken-concept-v1/kraken-clean-v2.png`,
+    171 |   emberWhelp: TYPING_BOSS_ASSETS.emberWhelpBoss,
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:176:7
+TS2741: Property 'ladyOfRot' is missing in type '{ giantSandWyrm: string; kraken: string; emberWhelp: `${string}/assets/typing-boss/fireball-whelp.png`; cindermaw: `${string}/assets/typing-boss/fireball-cindermaw.png`; infernalDragon: `${string}/assets/typing-boss/fireball-ancient-red-dragon.png`; }' but required in type 'Record<TypingBossId, string>'.
+    174 | };
+    175 |
+  > 176 | const BOSS_FIREBALL_ASSETS: Record<TypingBossId, string> = {
+        |       ^^^^^^^^^^^^^^^^^^^^
+    177 |   giantSandWyrm:`${PUBLIC_ASSET_BASE}/assets/typing-boss/wyrm/portrait-v2.webp`,
+    178 |   kraken:`${PUBLIC_ASSET_BASE}/assets/typing-boss/kraken-concept-v1/foreground.png`,
+    179 |   emberWhelp: TYPING_BOSS_ASSETS.fireballWhelp,
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:327:7
+TS2741: Property 'ladyOfRot' is missing in type '{ giantSandWyrm: { hostBossPoint: { x: number; y: number; }; playerBossPoint: { x: number; y: number; }; hostSpawns: Point[]; playerSpawns: Point[]; }; kraken: { hostBossPoint: { x: number; y: number; }; playerBossPoint: { ...; }; hostSpawns: Point[]; playerSpawns: Point[]; }; emberWhelp: { ...; }; cindermaw: { ...;...' but required in type 'Record<TypingBossId, ArenaLayout>'.
+    325 | ];
+    326 |
+  > 327 | const BOSS_ARENAS: Record<TypingBossId, ArenaLayout> = {
+        |       ^^^^^^^^^^^
+    328 |   giantSandWyrm:{hostBossPoint:{x:80,y:52},playerBossPoint:{x:80,y:52},hostSpawns:VOLCANIC_HOST_SPAWNS,playerSpawns:VOLCANIC_PLAYER_SPAWNS},
+    329 |   kraken:{hostBossPoint:{x:76,y:80},playerBossPoint:{x:76,y:80},hostSpawns:VOLCANIC_HOST_SPAWNS,playerSpawns:VOLCANIC_PLAYER_SPAWNS},
+    330 |   emberWhelp: {
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:2981:11
+TS2741: Property 'ladyOfRot' is missing in type '{ emberWhelp: number; cindermaw: number; infernalDragon: number; kraken: number; giantSandWyrm: number; }' but required in type 'Record<TypingBossId, number>'.
+    2979 |   if (projectile.kind === "boss") {
+    2980 |     const bossId = projectile.bossId || "cindermaw";
+  > 2981 |     const sizeByBoss: Record<TypingBossId, number> = {
+         |           ^^^^^^^^^^
+    2982 |       emberWhelp: 42,
+    2983 |       cindermaw: 54,
+    2984 |       infernalDragon: 68,
+
+ERROR in src/TypingBoss/RotSprite.tsx:9:23
+TS2339: Property 'rotAttack' does not exist on type 'CombatAnimation | CombatAnimationEvent'.
+  Property 'rotAttack' does not exist on type 'CombatAnimation'.
+     7 | export default function RotSprite({pose,width,inspectFrame,row:fixedRow}:{pose:CombatAnimation;width:number|{xs:number;md:number};inspectFrame?:number;row?:number}) {
+     8 |   const action=pose.action || pose;
+  >  9 |   const attack=action.rotAttack;
+       |                       ^^^^^^^^^
+    10 |   const row=fixedRow ?? (pose.state==='death'||pose.state==='defeated'?11:pose.state==='victory'?7:pose.hurtTier?pose.hurtTier==='critical'?10:pose.hurtTier==='power'?9:8:pose.state==='hit'?8:pose.state==='block'?5:pose.state==='dodge'?6:attack?ROT_ACTIONS[attack].row:0);
+    11 |   const held=pose.state==='defeated';
+    12 |   const frame=inspectFrame ?? (held?5:undefined);
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:168:7
+TS2741: Property 'ladyOfRot' is missing in type '{ giantSandWyrm: string; kraken: string; emberWhelp: `${string}/assets/typing-boss/ember-whelp-sprite.png`; cindermaw: `${string}/assets/typing-boss/red-dragon-sprite.png`; infernalDragon: `${string}/assets/typing-boss/ancient-red-dragon-sprite.png`; }' but required in type 'Record<TypingBossId, string>'.
+    166 |   fireballAncientRedDragon: `${PUBLIC_ASSET_BASE}/assets/typing-boss/fireball-ancient-red-dragon.png`,
+    167 | } as const;
+  > 168 |
+        | ^^^^^^^^^^^^^^^^^^
+    169 | const BOSS_SPRITE_ASSETS: Record<TypingBossId, string> = {
+    170 |   ladyOfRot:`${PUBLIC_ASSET_BASE}/assets/typing-boss/rot/portrait.webp`,
+    171 |   giantSandWyrm:`${PUBLIC_ASSET_BASE}/assets/typing-boss/wyrm/portrait-v2.webp`,
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:176:7
+TS2741: Property 'ladyOfRot' is missing in type '{ giantSandWyrm: string; kraken: string; emberWhelp: `${string}/assets/typing-boss/fireball-whelp.png`; cindermaw: `${string}/assets/typing-boss/fireball-cindermaw.png`; infernalDragon: `${string}/assets/typing-boss/fireball-ancient-red-dragon.png`; }' but required in type 'Record<TypingBossId, string>'.
+    174 |   cindermaw: TYPING_BOSS_ASSETS.cindermawBoss,
+    175 |   infernalDragon: TYPING_BOSS_ASSETS.ancientRedDragonBoss,
+  > 176 | };
+        |   ^^^^^^^^^^^^^^^^^^^^
+    177 |
+    178 | const BOSS_FIREBALL_ASSETS: Record<TypingBossId, string> = {
+    179 |   ladyOfRot:`${PUBLIC_ASSET_BASE}/assets/typing-boss/rot/portrait.webp`,
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:327:7
+TS2741: Property 'ladyOfRot' is missing in type '{ giantSandWyrm: { hostBossPoint: { x: number; y: number; }; playerBossPoint: { x: number; y: number; }; hostSpawns: Point[]; playerSpawns: Point[]; }; kraken: { hostBossPoint: { x: number; y: number; }; playerBossPoint: { ...; }; hostSpawns: Point[]; playerSpawns: Point[]; }; emberWhelp: { ...; }; cindermaw: { ...;...' but required in type 'Record<TypingBossId, ArenaLayout>'.
+    325 |   { x: 26, y: 67 },
+    326 |   { x: 12, y: 61 }, { x: 43, y: 61 }, { x: 57, y: 65 },
+  > 327 |   { x: 12, y: 78 }, { x: 43, y: 78 }, { x: 57, y: 79 },
+        |       ^^^^^^^^^^^
+    328 |   { x: 26, y: 81 }, { x: 35, y: 56 }, { x: 54, y: 55 },
+    329 | ];
+    330 |
+
+ERROR in src/TypingBoss/TypingBossApp.tsx:2981:11
+TS2741: Property 'ladyOfRot' is missing in type '{ emberWhelp: number; cindermaw: number; infernalDragon: number; kraken: number; giantSandWyrm: number; }' but required in type 'Record<TypingBossId, number>'.
+    2979 | function projectileArtFor(
+    2980 |   projectile: TypingBossProjectile,
+  > 2981 |   playerByCode: Map<string, TypingBossPlayer>
+         |           ^^^^^^^^^^
+    2982 | ): ProjectileArt | null {
+    2983 |   if(projectile.bossId==='ladyOfRot' && projectile.kind==='boss')return null;
+    2984 |   if(projectile.bossId==='giantSandWyrm' && projectile.kind==='boss')return null;
+
+ERROR in src/TypingBoss/RotBoss.test.tsx:23:25
+TS2549: Type 'NodeListOf<Element>' is not an array type or a string type or does not have a '[Symbol.iterator]()' method that returns an iterator.
+    21 |   for(const word of screen.getAllByTestId('typing-word')){
+    22 |     expect(word.getAttribute('data-trigger')).toBe('false');
+  > 23 |     for(const letter of word.querySelectorAll('span:not([data-testid])'))if(letter.textContent?.trim())expect((letter as HTMLElement).style.color).toBe('rgb(45, 212, 191)');
+       |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    24 |   }
+    25 |   await act(async()=>{for(let i=0;i<10;i++)for(const key of i===9?'cat':'cat ')fireEvent.keyDown(input,{key});});
+    26 |   expect(screen.queryByText('Asleep · finish this attack to wake up')).toBeNull();
+
+ERROR in src/TypingBoss/RotBoss.test.tsx:23:25
+TS2549: Type 'NodeListOf<Element>' is not an array type or a string type or does not have a '[Symbol.iterator]()' method that returns an iterator.
+    21 |   for(const word of screen.getAllByTestId('typing-word')){
+    22 |     expect(word.getAttribute('data-trigger')).toBe('false');
+  > 23 |     for(const letter of word.querySelectorAll('span:not([data-testid])'))if(letter.textContent?.trim())expect((letter as HTMLElement).style.color).toBe('rgb(45, 212, 191)');
+       |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    24 |   }
+    25 |   await act(async()=>{for(let i=0;i<10;i++)for(const key of i===9?'cat':'cat ')fireEvent.keyDown(input,{key});});
+    26 |   expect(screen.queryByText('Asleep · finish this attack to wake up')).toBeNull();
+
+ERROR in src/TypingBoss/RotBoss.test.tsx:23:25
+TS2549: Type 'NodeListOf<Element>' is not an array type or a string type or does not have a '[Symbol.iterator]()' method that returns an iterator.
+    21 |   for(const word of screen.getAllByTestId('typing-word')){
+    22 |     expect(word.getAttribute('data-trigger')).toBe('false');
+  > 23 |     for(const letter of word.querySelectorAll('span:not([data-testid])'))if(letter.textContent?.trim())expect((letter as HTMLElement).style.color).toBe('rgb(45, 212, 191)');
+       |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    24 |   }
+    25 |   await act(async()=>{for(let i=0;i<10;i++)for(const key of i===9?'cat':'cat ')fireEvent.keyDown(input,{key});});
+    26 |   expect(screen.queryByText('Asleep · finish this attack to wake up')).toBeNull();
+
+node:events:496
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: UNKNOWN: unknown error, scandir 'C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\output\animation-qa'
+Emitted 'error' event on FSWatcher instance at:
+    at FSWatcher._handleError (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\chokidar\index.js:647:10)
+    at NodeFsHandler._boundHandleError (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\chokidar\lib\nodefs-handler.js:303:43)
+    at ReaddirpStream.emit (node:events:518:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'scandir',
+  path: 'C:\\Users\\Kathleen Dippyolito\\Documents\\Clemente Projects\\cougar-cash\\output\\animation-qa'
+}
+
+Node.js v22.18.0

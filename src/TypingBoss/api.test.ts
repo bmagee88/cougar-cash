@@ -1,5 +1,6 @@
 import {getTypingBossEventSourceUrl,getTypingBossSession,submitTypingBossWords,verifyTypingBossParticipant,createTypingBossChallenge,unlockTypingBossCreation,createTypingBossParticipant,startTypingBossSession,promoteTypingBossPlayer,setTypingBossPlayerPromotion} from './api';
 declare const test:any,expect:any,jest:any,afterEach:any;
+jest.mock('./promotionPassword',()=>({askPromotionPassword:async()=> 'test-only-promotion'}));
 const originalFetch=global.fetch;
 
 test('Double Promoted requests send tier 2 with the normal-damage flag, and reject an outdated backend',async()=>{

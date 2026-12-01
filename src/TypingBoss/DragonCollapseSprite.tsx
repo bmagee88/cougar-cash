@@ -5,7 +5,7 @@ import registration from './dragonRegistration';
 import './dragonCollapse.css';
 
 export default function DragonCollapseSprite({bossId,src,duration,delay,held,inspectFrame}: {
-  bossId:Exclude<TypingBossId,'kraken'|'giantSandWyrm'>;src:string;duration:number;delay:number;held:boolean;inspectFrame?:number;
+  bossId:Exclude<TypingBossId,'kraken'|'giantSandWyrm'|'ladyOfRot'>;src:string;duration:number;delay:number;held:boolean;inspectFrame?:number;
 }) {
   const {cell}=registration[bossId],camera=visualRegistration.cameras[bossId], row={infernalDragon:0,cindermaw:1,emberWhelp:2}[bossId];
   const frame=held?5:inspectFrame;

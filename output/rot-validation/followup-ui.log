@@ -1,0 +1,8 @@
+PASS src/TypingBoss/necroSummons.test.tsx (10.552 s)
+PASS src/TypingBoss/RotBoss.test.tsx
+PASS src/TypingBoss/typingFeedback.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        18.87 s

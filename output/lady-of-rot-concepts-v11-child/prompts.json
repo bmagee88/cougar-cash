@@ -1,0 +1,19 @@
+{
+  "revision": 11,
+  "character": "Rotcap child",
+  "status": "Fresh concept art for review; not integrated or animated.",
+  "generator": "Built-in image_gen",
+  "file": "01-rotcap-fresh-child-concept.png",
+  "direction": "A stocky walking toadstool with warm ochre fungal flesh, an amber spotted cap, teal gills and a cheeky expression.",
+  "prompt": "Use case: stylized-concept.\nAsset type: a fresh CHILD mushroom boss concept for a fantasy typing RPG, one full-body pixel-art sprite.\nInput image 1: Ember Whelp, use only its appealing young-monster personality, expressive face, compact proportions and chunky fantasy pixel-art treatment. Do not use dragon anatomy or the background.\nInput image 2: Lady of Rot adult, use only the amber mushroom caps, teal gills, earthy plum shadows and fungus-family identity. Do not copy her human face, dress or body.\nPrimary request: an appealing, cheeky little WALKING TOADSTOOL monster. Give it the charm of a classic young RPG creature. Fresh design with a natural mushroom silhouette and a clear lively expression.\nDesign: one broad, gently domed amber-orange cap, dark plum shading at the back, a thick softly scalloped cream rim, a handful of bold cream spots. The cap is about twice the body width and about half the character's total height, tilted slightly forward toward screen LEFT. Teal mushroom gills show in a few clean segments beneath the brim. One tiny side mushroom and a small moss tuft provide family detail.\nBeneath the cap is a SHORT STOCKY warm ochre-brown stem creature, with the face tucked close under the brim. Two medium oval teal eyes with simple dark brow shapes, one eye slightly lifted for a curious confident expression. A small crooked smile with one little broad square tooth gives it playful monster character. Dark plum mouth interior, no tongue. All facial features sit directly on the smooth brown fungus surface.\nCompact rounded trunk with two short stout arms ending in blunt fungal nubs and two wide little stump feet. Body height below the cap is short, dense and sturdy; no long blank torso or separate neck. A couple of shallow natural mushroom grooves suggest the material. The silhouette should read as a living toadstool, with warm earthy colors and a pleasantly scrappy personality.\nMood: cute and mischievous child monster, bright and lively, suitable for school. Simple coherent anatomy and an inviting expression.\nAvoid: pale ghost-like bean body, furry animal features, pointed cheek tufts, fluffy chest/bib, blush, rosy cheeks, whiskers, muzzle, cat mouth, vampiric fangs, animal ears, anime face, human anatomy, clothing, ragged skirt layers or root tentacles.\nStyle: polished 16-bit fantasy RPG PIXEL ART, clearly visible consistent square pixels, chunky intentional color clusters, crisp stair-step contours, selective dark outlines, controlled 3-5 shade ramps per material. Strong small-sprite readability like Ember Whelp. No smooth digital painting, realism, fuzzy texture or 3D rendering.\nPose/composition: one complete character in a slightly left-facing three-quarter idle pose with a confident little stance, both feet visible and arms relaxed. All extremities fully in frame with ample empty margin. Genuine transparent background with no gradient, glow, vignette, ground, shadow blob, scenery, border, text or extra characters. No blood or gore.",
+  "references": [
+    {
+      "file": "../../public/assets/typing-boss/ember-whelp-sprite.png",
+      "role": "Child monster personality, proportions and pixel-art style."
+    },
+    {
+      "file": "../lady-of-rot-concepts-v5-pixel/03-lady-of-rot-original-dress-pixel.png",
+      "role": "Lady of Rot family colors and mushroom motifs only."
+    }
+  ]
+}

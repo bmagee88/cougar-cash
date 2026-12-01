@@ -1,0 +1,218 @@
+{
+  "columns": 6,
+  "rows": 12,
+  "cell": 256,
+  "padding": 16,
+  "sequences": [
+    {
+      "name": "idle",
+      "row": 0,
+      "frames": 6
+    },
+    {
+      "name": "claw",
+      "row": 1,
+      "frames": 6
+    },
+    {
+      "name": "sporeBomb",
+      "row": 2,
+      "frames": 6
+    },
+    {
+      "name": "sporeWave",
+      "row": 3,
+      "frames": 6
+    },
+    {
+      "name": "sleepSpore",
+      "row": 4,
+      "frames": 6
+    },
+    {
+      "name": "block",
+      "row": 5,
+      "frames": 6
+    },
+    {
+      "name": "dodge",
+      "row": 6,
+      "frames": 6
+    },
+    {
+      "name": "victory",
+      "row": 7,
+      "frames": 6
+    },
+    {
+      "name": "hurt",
+      "row": 8,
+      "frames": 6
+    },
+    {
+      "name": "heavyHurt",
+      "row": 9,
+      "frames": 6
+    },
+    {
+      "name": "criticalHurt",
+      "row": 10,
+      "frames": 6
+    },
+    {
+      "name": "defeat",
+      "row": 11,
+      "frames": 6
+    }
+  ],
+  "sourceSize": [
+    887,
+    1774
+  ],
+  "registration": [
+    {
+      "row": 0,
+      "repaired": false,
+      "crop": {
+        "left": 14,
+        "top": 6,
+        "width": 127,
+        "height": 135
+      },
+      "width": 211,
+      "height": 224
+    },
+    {
+      "row": 1,
+      "repaired": false,
+      "crop": {
+        "left": 1,
+        "top": 5,
+        "width": 140,
+        "height": 135
+      },
+      "width": 224,
+      "height": 216
+    },
+    {
+      "row": 2,
+      "repaired": true,
+      "crop": {
+        "left": 19,
+        "top": 10,
+        "width": 190,
+        "height": 208
+      },
+      "width": 205,
+      "height": 224
+    },
+    {
+      "row": 3,
+      "repaired": true,
+      "crop": {
+        "left": 10,
+        "top": 12,
+        "width": 199,
+        "height": 204
+      },
+      "width": 219,
+      "height": 224
+    },
+    {
+      "row": 4,
+      "repaired": true,
+      "crop": {
+        "left": 36,
+        "top": 10,
+        "width": 176,
+        "height": 205
+      },
+      "width": 192,
+      "height": 224
+    },
+    {
+      "row": 5,
+      "repaired": false,
+      "crop": {
+        "left": 18,
+        "top": 8,
+        "width": 123,
+        "height": 132
+      },
+      "width": 209,
+      "height": 224
+    },
+    {
+      "row": 6,
+      "repaired": false,
+      "crop": {
+        "left": 13,
+        "top": 7,
+        "width": 134,
+        "height": 133
+      },
+      "width": 224,
+      "height": 222
+    },
+    {
+      "row": 7,
+      "repaired": false,
+      "crop": {
+        "left": 9,
+        "top": 0,
+        "width": 132,
+        "height": 141
+      },
+      "width": 210,
+      "height": 224
+    },
+    {
+      "row": 8,
+      "repaired": false,
+      "crop": {
+        "left": 13,
+        "top": 9,
+        "width": 127,
+        "height": 130
+      },
+      "width": 219,
+      "height": 224
+    },
+    {
+      "row": 9,
+      "repaired": true,
+      "crop": {
+        "left": 35,
+        "top": 10,
+        "width": 179,
+        "height": 204
+      },
+      "width": 197,
+      "height": 224
+    },
+    {
+      "row": 10,
+      "repaired": true,
+      "crop": {
+        "left": 18,
+        "top": 10,
+        "width": 210,
+        "height": 205
+      },
+      "width": 224,
+      "height": 219
+    },
+    {
+      "row": 11,
+      "repaired": false,
+      "crop": {
+        "left": 6,
+        "top": 9,
+        "width": 135,
+        "height": 130
+      },
+      "width": 224,
+      "height": 216
+    }
+  ]
+}

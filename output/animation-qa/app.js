@@ -1493,7 +1493,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React151 = require_react(), Internals = {
+        var React152 = require_react(), Internals = {
           d: {
             f: noop5,
             r: function() {
@@ -1511,7 +1511,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), ReactSharedInternals = React151.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), ReactSharedInternals = React152.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -2969,7 +2969,7 @@
           "number" === type && getActiveElement(node2.ownerDocument) === node2 || node2.defaultValue === "" + value || (node2.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React151.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React152.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -16439,13 +16439,13 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React151 = require_react(), ReactDOM3 = require_react_dom(), REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_PROVIDER_TYPE = /* @__PURE__ */ Symbol.for("react.provider"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React152 = require_react(), ReactDOM3 = require_react_dom(), REACT_LEGACY_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.element"), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler"), REACT_PROVIDER_TYPE = /* @__PURE__ */ Symbol.for("react.provider"), REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy");
         /* @__PURE__ */ Symbol.for("react.scope");
         /* @__PURE__ */ Symbol.for("react.debug_trace_mode");
         var REACT_OFFSCREEN_TYPE = /* @__PURE__ */ Symbol.for("react.offscreen");
         /* @__PURE__ */ Symbol.for("react.legacy_hidden");
         /* @__PURE__ */ Symbol.for("react.tracing_marker");
-        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React151.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, assign2 = Object.assign, disabledDepth = 0, prevLog, prevInfo, prevWarn, prevError, prevGroup, prevGroupCollapsed, prevGroupEnd;
+        var REACT_MEMO_CACHE_SENTINEL = /* @__PURE__ */ Symbol.for("react.memo_cache_sentinel"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React152.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, assign2 = Object.assign, disabledDepth = 0, prevLog, prevInfo, prevWarn, prevError, prevGroup, prevGroupCollapsed, prevGroupEnd;
         disabledLog.__reactDisabledLog = true;
         var prefix2, suffix, reentry = false;
         var componentFrameCache = new ("function" === typeof WeakMap ? WeakMap : Map)();
@@ -19165,7 +19165,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React151.version;
+          var isomorphicReactPackageVersion = React152.version;
           if ("19.0.0" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.0.0\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -22901,7 +22901,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           var ContextProvider = REACT_PROVIDER_TYPE;
           var Element2 = REACT_ELEMENT_TYPE;
           var ForwardRef2 = REACT_FORWARD_REF_TYPE;
-          var Fragment28 = REACT_FRAGMENT_TYPE;
+          var Fragment30 = REACT_FRAGMENT_TYPE;
           var Lazy = REACT_LAZY_TYPE;
           var Memo2 = REACT_MEMO_TYPE;
           var Portal3 = REACT_PORTAL_TYPE;
@@ -22960,7 +22960,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           exports.ContextProvider = ContextProvider;
           exports.Element = Element2;
           exports.ForwardRef = ForwardRef2;
-          exports.Fragment = Fragment28;
+          exports.Fragment = Fragment30;
           exports.Lazy = Lazy;
           exports.Memo = Memo2;
           exports.Portal = Portal3;
@@ -23997,7 +23997,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           var ContextProvider = REACT_PROVIDER_TYPE;
           var Element2 = REACT_ELEMENT_TYPE;
           var ForwardRef2 = REACT_FORWARD_REF_TYPE;
-          var Fragment28 = REACT_FRAGMENT_TYPE;
+          var Fragment30 = REACT_FRAGMENT_TYPE;
           var Lazy = REACT_LAZY_TYPE;
           var Memo2 = REACT_MEMO_TYPE;
           var Portal3 = REACT_PORTAL_TYPE;
@@ -24056,7 +24056,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           exports.ContextProvider = ContextProvider;
           exports.Element = Element2;
           exports.ForwardRef = ForwardRef2;
-          exports.Fragment = Fragment28;
+          exports.Fragment = Fragment30;
           exports.Lazy = Lazy;
           exports.Memo = Memo2;
           exports.Portal = Portal3;
@@ -25134,9 +25134,9 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           info || (parentType = getComponentNameFromType(parentType)) && (info = "\n\nCheck the top-level render call using <" + parentType + ">.");
           return info;
         }
-        var React151 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler");
+        var React152 = require_react(), REACT_ELEMENT_TYPE = /* @__PURE__ */ Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = /* @__PURE__ */ Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = /* @__PURE__ */ Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = /* @__PURE__ */ Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = /* @__PURE__ */ Symbol.for("react.profiler");
         /* @__PURE__ */ Symbol.for("react.provider");
-        var REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_OFFSCREEN_TYPE = /* @__PURE__ */ Symbol.for("react.offscreen"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE$2 = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React151.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, assign2 = Object.assign, REACT_CLIENT_REFERENCE$1 = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, disabledDepth = 0, prevLog, prevInfo, prevWarn, prevError, prevGroup, prevGroupCollapsed, prevGroupEnd;
+        var REACT_CONSUMER_TYPE = /* @__PURE__ */ Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = /* @__PURE__ */ Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = /* @__PURE__ */ Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = /* @__PURE__ */ Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo"), REACT_LAZY_TYPE = /* @__PURE__ */ Symbol.for("react.lazy"), REACT_OFFSCREEN_TYPE = /* @__PURE__ */ Symbol.for("react.offscreen"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE$2 = /* @__PURE__ */ Symbol.for("react.client.reference"), ReactSharedInternals = React152.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, assign2 = Object.assign, REACT_CLIENT_REFERENCE$1 = /* @__PURE__ */ Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, disabledDepth = 0, prevLog, prevInfo, prevWarn, prevError, prevGroup, prevGroupCollapsed, prevGroupEnd;
         disabledLog.__reactDisabledLog = true;
         var prefix2, suffix, reentry = false;
         var componentFrameCache = new ("function" === typeof WeakMap ? WeakMap : Map)();
@@ -51124,39 +51124,94 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }
   });
 
-  // src/TypingBoss/wyrm.css
-  var init_wyrm = __esm({
-    "src/TypingBoss/wyrm.css"() {
+  // src/TypingBoss/rotRules.js
+  var require_rotRules = __commonJS({
+    "src/TypingBoss/rotRules.js"(exports, module) {
+      init_define_process_env();
+      var ROT_ACTIONS3 = {
+        claw: { row: 1, label: "Claw Attack", duration: 1100, impact: 600 },
+        sporeBomb: { row: 2, label: "Spore Bomb", duration: 1500, impact: 950 },
+        sporeWave: { row: 3, label: "Spore Wave", duration: 1800, impact: 1100 },
+        sleepSpore: { row: 4, label: "Sleep Spore", duration: 2100, impact: 1300 }
+      };
+      module.exports = { ROT_ACTIONS: ROT_ACTIONS3 };
     }
   });
 
-  // src/TypingBoss/BossFormsPreview.tsx
-  function BossFormsPreview() {
-    const [row, setRow] = (0, import_react10.useState)(0), [frame, setFrame] = (0, import_react10.useState)();
-    const rows2 = ["Idle", "Bite / Tentacle slam", "Slam / Tentacle sweep", "Overrun / Tidal wave", "Burrow / Ink hex", "Emerge / Power cast", "Consume / Ink attack", "Spit out / Recoil", "Basic hurt", "Power hurt", "Critical hurt", "Death"];
-    return /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(import_jsx_runtime67.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Typography_default, { variant: "h5", children: "Young bosses" }),
-      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: rows2.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button_default, { onClick: () => {
-        setRow(i);
-        setFrame(void 0);
-      }, variant: row === i ? "contained" : "outlined", children: name }, name)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button_default, { onClick: () => setFrame(void 0), children: "Play animation" }),
-      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Button_default, { onClick: () => setFrame(0), children: "Inspect frames" }),
-      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Slider_default, { "aria-label": "Young boss frame", value: (frame ?? 0) + 1, disabled: frame === void 0, min: 1, max: 6, step: 1, marks: true, onChange: (_, v) => setFrame(Number(v) - 1) }),
-      /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }, children: [["duneling", "Duneling \xB7 Child \xB7 Normal damage"], ["dunereaver", "Dunereaver \xB7 Juvenile \xB7 \xD72 damage"], ["tidelet", "Tidelet \xB7 Child \xB7 Normal damage"], ["stormcoil", "Stormcoil \xB7 Juvenile \xB7 \xD72 damage"]].map(([id, name]) => /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(Box_default, { sx: { p: 2, bgcolor: "#273849", borderRadius: 2 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Typography_default, { children: name }),
-        /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Box_default, { sx: { position: "relative", width: "100%", maxWidth: 280, aspectRatio: "1", mx: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: "wyrm-frames", style: { backgroundImage: `url("${""}/assets/typing-boss/forms/${id}.webp")`, backgroundPositionY: `${row / 11 * 100}%`, backgroundPositionX: frame === void 0 ? void 0 : `${frame / 5 * 100}%`, animationName: frame === void 0 ? void 0 : "none", animationDuration: "1800ms", animationIterationCount: row === 11 ? 1 : "infinite" } }, `${row}:${frame}`) })
-      ] }, id)) })
-    ] });
+  // src/TypingBoss/rot.css
+  var init_rot = __esm({
+    "src/TypingBoss/rot.css"() {
+    }
+  });
+
+  // src/TypingBoss/RotSprite.tsx
+  function RotSprite({ pose, width: width2, inspectFrame, row: fixedRow, clock }) {
+    const action = pose.action || pose;
+    const attack = action.rotAttack;
+    const row = fixedRow ?? (pose.state === "death" || pose.state === "defeated" ? 11 : pose.state === "victory" ? 7 : pose.hurtTier ? pose.hurtTier === "critical" ? 10 : pose.hurtTier === "power" ? 9 : 8 : pose.state === "hit" ? 8 : pose.state === "block" ? 5 : pose.state === "dodge" ? 6 : attack ? import_rotRules.ROT_ACTIONS[attack].row : 0);
+    const held = pose.state === "defeated";
+    const frame = inspectFrame ?? (held ? 5 : void 0);
+    return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Box_default, { "data-testid": "rot-sprite", "data-row": row, className: "rot-sprite", sx: { width: width2, aspectRatio: "1", position: "relative", overflow: "hidden" }, children: /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { className: "rot-frames", style: { backgroundImage: `url("${""}/assets/typing-boss/rot/combat.webp")`, backgroundPositionY: `${row / 11 * 100}%`, backgroundPositionX: frame === void 0 ? void 0 : `${frame / 5 * 100}%`, animationName: frame === void 0 ? row === 0 ? "rot-loop" : "rot-once" : "none", animationTimingFunction: row === 0 ? "steps(6,end)" : "steps(5,end)", animationDuration: `${row === 0 ? 1600 : pose.duration || 1400}ms`, animationIterationCount: row === 0 ? "infinite" : 1, animationDelay: frame === void 0 && row !== 0 ? `-${Math.max(0, Date.now() + (clock?.current || 0) - pose.at)}ms` : void 0 } }, `${row}:${pose.id}`) });
   }
-  var import_react10, import_jsx_runtime67;
-  var init_BossFormsPreview = __esm({
-    "src/TypingBoss/BossFormsPreview.tsx"() {
+  var import_rotRules, import_jsx_runtime67, ROT_ROWS;
+  var init_RotSprite = __esm({
+    "src/TypingBoss/RotSprite.tsx"() {
       init_define_process_env();
-      import_react10 = __toESM(require_react());
       init_material();
-      init_wyrm();
+      import_rotRules = __toESM(require_rotRules());
+      init_rot();
       import_jsx_runtime67 = __toESM(require_jsx_runtime());
+      ROT_ROWS = ["Idle", "Claw Attack", "Spore Bomb", "Spore Wave", "Sleep Spore", "Block", "Dodge", "Victory", "Normal hit", "Heavy hit", "Critical hit", "Defeat"];
+    }
+  });
+
+  // src/TypingBoss/bossEvolutionSize.ts
+  function bossEvolutionSize(boss) {
+    if (boss.id === "emberWhelp") return { xs: 0.47, md: 0.47, ground: "86%" };
+    if (boss.id === "cindermaw") return { xs: 0.78, md: 0.78, ground: "86%" };
+    if (boss.formStage !== 0 && boss.formStage !== 1) return { xs: 1, md: 1, ground: "93%" };
+    if (boss.id === "giantSandWyrm") {
+      const height2 = 400 * (boss.formStage === 0 ? 112 : 118) / 256;
+      const target = boss.formStage === 0 ? 72 : (72 + 400 * 111 / 256) / 2;
+      return { xs: target / height2, md: target / height2, ground: "93%" };
+    }
+    if (boss.id === "kraken") {
+      const scale = (width2) => {
+        const height2 = width2 * (boss.formStage === 0 ? 114 : 120) / 256;
+        const target = boss.formStage === 0 ? 72 : (72 + width2 * 163 / 384) / 2;
+        return target / height2;
+      };
+      return { xs: scale(300), md: scale(420), ground: "93%" };
+    }
+    return { xs: 1, md: 1, ground: "93%" };
+  }
+  function bossEvolutionImpactPoint(boss, point, wide, battleHeight) {
+    const geometry = bossEvolutionSize(boss), scale = wide ? geometry.md : geometry.xs;
+    const width2 = boss.id === "giantSandWyrm" ? 400 : boss.id === "kraken" ? wide ? 420 : 300 : 300;
+    const anchor = boss.id === "kraken" ? 1 : 0.5;
+    return { x: point.x, y: point.y + (parseFloat(geometry.ground) / 100 - anchor) * width2 * (1 - scale) / battleHeight * 100 };
+  }
+  var init_bossEvolutionSize = __esm({
+    "src/TypingBoss/bossEvolutionSize.ts"() {
+      init_define_process_env();
+    }
+  });
+
+  // src/TypingBoss/wyrmRules.js
+  var require_wyrmRules = __commonJS({
+    "src/TypingBoss/wyrmRules.js"(exports, module) {
+      init_define_process_env();
+      var WYRM_ACTIONS3 = {
+        wyrmBite: { row: 1, duration: 1e3, impact: 600, label: "Bite" },
+        slam: { row: 2, duration: 1500, impact: 950, label: "Slam" },
+        overrun: { row: 3, duration: 8e3, impact: 1500, label: "Overrun" },
+        burrow: { row: 4, duration: 1600, impact: 1200, label: "Burrow" },
+        consume: { row: 6, duration: 2600, impact: 1500, label: "Consume" },
+        spitOut: { row: 7, duration: 1800, impact: 1e3, label: "Spit Out" }
+      };
+      var CONSUME_MS = 3e4;
+      var CONSUME_TICK_MS = 3e3;
+      module.exports = { WYRM_ACTIONS: WYRM_ACTIONS3, CONSUME_MS, CONSUME_TICK_MS };
     }
   });
 
@@ -51202,13 +51257,15 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const actors = /* @__PURE__ */ new Map();
     const add = (actor, projectile, state, at, channel) => {
       const kraken = actor === "boss" && channel === "action" && projectile.bossId === "kraken" && projectile.bossAttack && projectile.bossAttack in import_krakenAnimationRules.KRAKEN_ANIMATIONS ? projectile.bossAttack : void 0;
+      const rot = actor === "boss" && channel === "action" && projectile.bossId === "ladyOfRot" && projectile.bossAttack && projectile.bossAttack in import_rotRules2.ROT_ACTIONS ? projectile.bossAttack : void 0;
       const event = {
+        ...rot ? { rotAttack: rot } : {},
         ...kraken ? { krakenAttack: kraken } : {},
         ...channel === "reaction" && projectile.source === "boss" ? { incomingAttack: projectile.bossAttack } : {},
         id: `${projectile.id}:${channel}`,
         state,
         at,
-        duration: kraken ? import_krakenAnimationRules.KRAKEN_ANIMATIONS[kraken].duration : POSE_MS[state],
+        duration: rot ? import_rotRules2.ROT_ACTIONS[rot].duration : kraken ? import_krakenAnimationRules.KRAKEN_ANIMATIONS[kraken].duration : POSE_MS[state],
         channel,
         critical: projectile.critical,
         ...actor === "boss" && state === "hit" ? { hurtTier: projectile.critical ? "critical" : projectile.moveId === "strong" ? "power" : "basic" } : {}
@@ -51256,10 +51313,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const nextAt = Math.min(...[action, reaction, block, revival].filter(Boolean).map((event) => event.at + event.duration), ...future);
     return primary ? { ...primary, action, reaction, block, nextAt: Number.isFinite(nextAt) ? nextAt : void 0 } : { state: "idle", id: "idle", at: now, duration: POSE_MS.idle, nextAt: Number.isFinite(nextAt) ? nextAt : void 0 };
   }
-  var import_krakenAnimationRules, import_dragonHurtRules, POSE_MS, POSE_ROW, NO_ANIMATION_EVENTS, priority;
+  var import_rotRules2, import_krakenAnimationRules, import_dragonHurtRules, POSE_MS, POSE_ROW, NO_ANIMATION_EVENTS, priority;
   var init_combatAnimation = __esm({
     "src/TypingBoss/combatAnimation.ts"() {
       init_define_process_env();
+      import_rotRules2 = __toESM(require_rotRules());
       import_krakenAnimationRules = __toESM(require_krakenAnimationRules());
       import_dragonHurtRules = __toESM(require_dragonHurtRules());
       POSE_MS = {
@@ -51871,9 +51929,9 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return { state: "idle", at: 0, duration: 1500 };
   }
   function ZombieSprite({ summon, clock, defeatPose, victoryAt }) {
-    const [, redraw] = (0, import_react11.useState)(0), now = Date.now() + clock.current;
+    const [, redraw] = (0, import_react10.useState)(0), now = Date.now() + clock.current;
     const pose = zombiePose(summon, now, defeatPose, victoryAt), loop = pose.state === "idle" || pose.state === "victory";
-    (0, import_react11.useEffect)(() => {
+    (0, import_react10.useEffect)(() => {
       if (loop || pose.state === "ko") return;
       const timer = setTimeout(() => redraw((value) => value + 1), Math.max(1, pose.at + pose.duration - Date.now() - clock.current) + 8);
       return () => clearTimeout(timer);
@@ -51901,11 +51959,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     if (!summons?.length) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime68.jsx)("span", { className: `summon-party${portrait ? " summon-party-portrait" : ""}`, "aria-label": "Zombie summons", children: summons.map((summon) => /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(ZombieSprite, { summon, clock, defeatPose, victoryAt }, summon.slot)) });
   }
-  var import_react11, import_jsx_runtime68, assets, classes, rows;
+  var import_react10, import_jsx_runtime68, assets, classes, rows;
   var init_SummonSprites = __esm({
     "src/TypingBoss/SummonSprites.tsx"() {
       init_define_process_env();
-      import_react11 = __toESM(require_react());
+      import_react10 = __toESM(require_react());
       init_summonSprites();
       import_jsx_runtime68 = __toESM(require_jsx_runtime());
       assets = `${"".replace(/\/$/, "")}/assets/typing-boss`;
@@ -51935,7 +51993,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return record;
   }
   function useCombatClock(serverNow) {
-    const clock = (0, import_react12.useRef)(0), previous = (0, import_react12.useRef)(void 0);
+    const clock = (0, import_react11.useRef)(0), previous = (0, import_react11.useRef)(void 0);
     if (serverNow && previous.current !== serverNow) {
       clock.current = serverNow - Date.now();
       previous.current = serverNow;
@@ -51943,10 +52001,10 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return clock;
   }
   function useCombatAnimation(events, defeated, clock) {
-    const [, tick] = (0, import_react12.useState)(0);
+    const [, tick] = (0, import_react11.useState)(0);
     const pose = selectCombatAnimation(events, Date.now() + clock.current, defeated);
     const deadline = pose.nextAt;
-    (0, import_react12.useEffect)(() => {
+    (0, import_react11.useEffect)(() => {
       if (deadline === void 0) return;
       const timer = window.setTimeout(() => tick((value) => value + 1), Math.max(1, deadline - Date.now() - clock.current) + 8);
       return () => window.clearTimeout(timer);
@@ -51954,7 +52012,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return pose;
   }
   function CombatEffect({ event, clock }) {
-    const delay = (0, import_react12.useMemo)(() => event.id ? Math.max(0, Date.now() + clock.current - event.at) : 0, [event.id, event.at, clock]);
+    const delay = (0, import_react11.useMemo)(() => event.id ? Math.max(0, Date.now() + clock.current - event.at) : 0, [event.id, event.at, clock]);
     return /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(
       "i",
       {
@@ -51966,7 +52024,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     );
   }
   function ConcurrentCast({ event, clock }) {
-    const delay = (0, import_react12.useMemo)(() => event.id ? Math.max(0, Date.now() + clock.current - event.at) : 0, [event.id, event.at, clock]);
+    const delay = (0, import_react11.useMemo)(() => event.id ? Math.max(0, Date.now() + clock.current - event.at) : 0, [event.id, event.at, clock]);
     return /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(
       "i",
       {
@@ -51985,13 +52043,13 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     ] });
   }
   function CombatCharacter({ classId, color: color2, size = 62, highlight = false, pose, clock: providedClock, inspectFrame, kneeling = false }) {
-    const localClock = (0, import_react12.useRef)(0), clock = providedClock || localClock;
+    const localClock = (0, import_react11.useRef)(0), clock = providedClock || localClock;
     const state = pose?.state || "idle";
     const atlas = `${ASSETS}/characters/${combatAtlasFilename(classId)}`;
-    const [readyClass, setReadyClass] = (0, import_react12.useState)(() => preloaded.get(classId)?.ready ? classId : null);
+    const [readyClass, setReadyClass] = (0, import_react11.useState)(() => preloaded.get(classId)?.ready ? classId : null);
     const preload = Boolean(pose);
     const poseId = pose?.id, poseAt = pose?.at;
-    (0, import_react12.useEffect)(() => {
+    (0, import_react11.useEffect)(() => {
       if (!preload || !poseId) return;
       let cancelled = false;
       preloadAtlas(classId, atlas).promise.then(() => {
@@ -52003,7 +52061,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       };
     }, [classId, atlas, preload, poseId]);
     const spriteState = readyClass === classId ? state : "idle";
-    const delay = (0, import_react12.useMemo)(() => poseId && poseAt !== void 0 && spriteState !== "idle" ? Math.max(0, Date.now() + clock.current - poseAt) : 0, [poseId, poseAt, spriteState, clock]);
+    const delay = (0, import_react11.useMemo)(() => poseId && poseAt !== void 0 && spriteState !== "idle" ? Math.max(0, Date.now() + clock.current - poseAt) : 0, [poseId, poseAt, spriteState, clock]);
     const isIdle = spriteState === "idle", held = spriteState === "defeated";
     const victory = spriteState === "victory", motion = VICTORY_MOTION[classId];
     const config = idle[classId];
@@ -52061,11 +52119,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       }
     );
   }
-  var import_react12, import_jsx_runtime69, ASSETS, idle, preloaded;
+  var import_react11, import_jsx_runtime69, ASSETS, idle, preloaded;
   var init_CombatCharacter = __esm({
     "src/TypingBoss/CombatCharacter.tsx"() {
       init_define_process_env();
-      import_react12 = __toESM(require_react());
+      import_react11 = __toESM(require_react());
       init_combatAnimation();
       init_spriteAnchors();
       init_characterAnimation();
@@ -52086,24 +52144,6 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }
   });
 
-  // src/TypingBoss/wyrmRules.js
-  var require_wyrmRules = __commonJS({
-    "src/TypingBoss/wyrmRules.js"(exports, module) {
-      init_define_process_env();
-      var WYRM_ACTIONS3 = {
-        wyrmBite: { row: 1, duration: 1e3, impact: 600, label: "Bite" },
-        slam: { row: 2, duration: 1500, impact: 950, label: "Slam" },
-        overrun: { row: 3, duration: 8e3, impact: 1500, label: "Overrun" },
-        burrow: { row: 4, duration: 1600, impact: 1200, label: "Burrow" },
-        consume: { row: 6, duration: 2600, impact: 1500, label: "Consume" },
-        spitOut: { row: 7, duration: 1800, impact: 1e3, label: "Spit Out" }
-      };
-      var CONSUME_MS = 3e4;
-      var CONSUME_TICK_MS = 3e3;
-      module.exports = { WYRM_ACTIONS: WYRM_ACTIONS3, CONSUME_MS, CONSUME_TICK_MS };
-    }
-  });
-
   // src/TypingBoss/battleCountdown.css
   var init_battleCountdown = __esm({
     "src/TypingBoss/battleCountdown.css"() {
@@ -52112,8 +52152,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/BattleCountdown.tsx
   function useBattleCountdown(deadline, serverNow) {
-    const clock = useCombatClock(serverNow), [, redraw] = (0, import_react13.useState)(0);
-    (0, import_react13.useEffect)(() => {
+    const clock = useCombatClock(serverNow), [, redraw] = (0, import_react12.useState)(0);
+    (0, import_react12.useEffect)(() => {
       if (!deadline || deadline <= Date.now() + clock.current) return;
       const timer = setInterval(() => {
         redraw((value) => value + 1);
@@ -52132,14 +52172,20 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       /* @__PURE__ */ (0, import_jsx_runtime70.jsx)("span", { children: "Battle starts together" })
     ] });
   }
-  var import_react13, import_jsx_runtime70;
+  var import_react12, import_jsx_runtime70;
   var init_BattleCountdown = __esm({
     "src/TypingBoss/BattleCountdown.tsx"() {
       init_define_process_env();
-      import_react13 = __toESM(require_react());
+      import_react12 = __toESM(require_react());
       init_CombatCharacter();
       init_battleCountdown();
       import_jsx_runtime70 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/wyrm.css
+  var init_wyrm = __esm({
+    "src/TypingBoss/wyrm.css"() {
     }
   });
 
@@ -52162,10 +52208,10 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return { row: 0, state: pose.state === "dodge" ? "dodge" : pose.state === "block" ? "block" : "idle", at: 0, duration: 1500 };
   }
   function WyrmSprite({ boss, pose, width: width2, clock, inspection }) {
-    const local = useCombatClock(), time = clock || local, [, redraw] = (0, import_react14.useState)(0), now = Date.now() + time.current;
+    const local = useCombatClock(), time = clock || local, [, redraw] = (0, import_react13.useState)(0), now = Date.now() + time.current;
     const visual = inspection ? { row: Math.max(0, Math.min(11, inspection.row)), state: "inspection", at: 0, duration: 1500, deadline: void 0, held: false } : wyrmVisual(boss, pose, now), deadline = visual.deadline;
-    const delay = (0, import_react14.useMemo)(() => visual.state === "idle" || !visual.at ? 0 : -Math.max(0, Date.now() + time.current - visual.at), [visual.state, visual.at, time]);
-    (0, import_react14.useEffect)(() => {
+    const delay = (0, import_react13.useMemo)(() => visual.state === "idle" || !visual.at ? 0 : -Math.max(0, Date.now() + time.current - visual.at), [visual.state, visual.at, time]);
+    (0, import_react13.useEffect)(() => {
       if (deadline === void 0) return;
       const timer = setTimeout(() => redraw((n) => n + 1), Math.max(1, deadline - Date.now() - time.current) + 8);
       return () => clearTimeout(timer);
@@ -52195,11 +52241,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     ] }) : null;
   }
   function WyrmSceneEffects({ session, positions }) {
-    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react14.useState)(0), now = Date.now() + clock.current, action = session.boss.wyrmAction;
+    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react13.useState)(0), now = Date.now() + clock.current, action = session.boss.wyrmAction;
     const end = action?.until;
     const actionAt = action?.at, actionId = action?.id;
-    const delay = (0, import_react14.useMemo)(() => !actionId || actionAt === void 0 ? 0 : -Math.max(0, Date.now() + clock.current - actionAt), [actionAt, actionId, clock]);
-    (0, import_react14.useEffect)(() => {
+    const delay = (0, import_react13.useMemo)(() => !actionId || actionAt === void 0 ? 0 : -Math.max(0, Date.now() + clock.current - actionAt), [actionAt, actionId, clock]);
+    (0, import_react13.useEffect)(() => {
       if (!end || end <= Date.now() + clock.current) return;
       const timer = setTimeout(() => redraw((n) => n + 1), end - Date.now() - clock.current + 8);
       return () => clearTimeout(timer);
@@ -52213,11 +52259,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       /* @__PURE__ */ (0, import_jsx_runtime71.jsx)("i", {})
     ] }, action.id);
   }
-  var import_react14, import_wyrmRules, import_jsx_runtime71, assets2;
+  var import_react13, import_wyrmRules, import_jsx_runtime71, assets2;
   var init_WyrmVisuals = __esm({
     "src/TypingBoss/WyrmVisuals.tsx"() {
       init_define_process_env();
-      import_react14 = __toESM(require_react());
+      import_react13 = __toESM(require_react());
       init_material();
       import_wyrmRules = __toESM(require_wyrmRules());
       init_CombatCharacter();
@@ -52225,1808 +52271,6 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       init_wyrm();
       import_jsx_runtime71 = __toESM(require_jsx_runtime());
       assets2 = `${""}/assets/typing-boss/wyrm`;
-    }
-  });
-
-  // src/TypingBoss/BossFormSprite.tsx
-  function BossFormSprite({ boss, pose, width: width2, clock, cast, inspectFrame }) {
-    const [, tick] = (0, import_react15.useState)(0), now = Date.now() + (clock?.current || 0), action = pose.action || pose;
-    const wyrm = boss.id === "giantSandWyrm", form = wyrm ? boss.formStage === 0 ? "duneling" : "dunereaver" : boss.formStage === 0 ? "tidelet" : "stormcoil";
-    const visual = wyrm ? wyrmVisual(boss, pose, now) : null;
-    let row = visual?.row ?? (pose.state === "death" || pose.state === "defeated" ? 11 : pose.hurtTier ? pose.hurtTier === "critical" ? 10 : pose.hurtTier === "power" ? 9 : 8 : cast && now < cast.until ? 4 : action.krakenAttack === "tentacleSweep" ? 2 : action.krakenAttack === "tidalWave" ? 3 : action.state === "bite" ? 1 : action.state === "tailWhip" ? 2 : action.state === "weakAttack" || action.state === "strongAttack" ? 3 : 0);
-    const at = visual?.at || cast?.at || pose.at, duration2 = visual?.duration || (cast ? cast.until - cast.at : pose.duration) || 1500;
-    const end = visual?.deadline ?? (row !== 0 && row !== 11 ? at + duration2 : void 0);
-    (0, import_react15.useEffect)(() => {
-      if (end === void 0 || inspectFrame !== void 0) return;
-      const timer = setTimeout(() => tick((v) => v + 1), Math.max(1, end - Date.now() - (clock?.current || 0)) + 8);
-      return () => clearTimeout(timer);
-    }, [end, clock, inspectFrame]);
-    if (!wyrm && row !== 11 && now >= at + duration2 && inspectFrame === void 0) row = 0;
-    const held = pose.state === "defeated" || visual?.held, frame = inspectFrame === void 0 ? held ? 5 : void 0 : Math.min(5, Math.max(0, inspectFrame));
-    return /* @__PURE__ */ (0, import_jsx_runtime72.jsxs)(Box_default, { "data-testid": "boss-form-animation", "data-form": form, "data-row": row, className: wyrm ? `wyrm-sprite wyrm-${visual?.state}` : `wyrm-sprite ${pose.state === "dodge" ? "wyrm-dodge" : pose.state === "block" ? "wyrm-block" : ""}`, sx: { width: width2, aspectRatio: "1", position: "relative" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime72.jsx)("span", { className: "wyrm-motion", style: { animationDelay: `-${Math.max(0, now - at)}ms` }, children: /* @__PURE__ */ (0, import_jsx_runtime72.jsx)("span", { className: "wyrm-frames", style: { backgroundImage: `url("${""}/assets/typing-boss/forms/${form}.webp")`, backgroundPositionY: `${row / 11 * 100}%`, backgroundPositionX: frame === void 0 ? void 0 : `${frame / 5 * 100}%`, animationName: frame === void 0 ? void 0 : "none", animationDuration: `${row === 0 ? 1500 : duration2}ms`, animationIterationCount: row === 0 ? "infinite" : 1, animationDelay: row === 0 ? "0ms" : `-${Math.max(0, now - at)}ms` } }, `${row}:${at}`) }),
-      /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(CombatEffects, { pose, clock: clock || { current: 0 } })
-    ] });
-  }
-  var import_react15, import_jsx_runtime72;
-  var init_BossFormSprite = __esm({
-    "src/TypingBoss/BossFormSprite.tsx"() {
-      init_define_process_env();
-      import_react15 = __toESM(require_react());
-      init_material();
-      init_WyrmVisuals();
-      init_CombatCharacter();
-      init_wyrm();
-      import_jsx_runtime72 = __toESM(require_jsx_runtime());
-    }
-  });
-
-  // src/TypingBoss/bossVisualRegistration.ts
-  var registration2, bossVisualRegistration_default;
-  var init_bossVisualRegistration = __esm({
-    "src/TypingBoss/bossVisualRegistration.ts"() {
-      init_define_process_env();
-      registration2 = {
-        "cameras": {
-          "infernalDragon": {
-            "size": 272,
-            "left": 14.81595092024537,
-            "top": -2.802721088435362
-          },
-          "cindermaw": {
-            "size": 271,
-            "left": -29.106666666666676,
-            "top": -34.06
-          },
-          "emberWhelp": {
-            "size": 292,
-            "left": -45.66666666666667,
-            "top": -46.12000000000003
-          }
-        },
-        "idles": {
-          "infernalDragon": {
-            "scaleX": 0.8729752770673488,
-            "scaleY": 0.9411764705882353,
-            "left": -1.131184002008373,
-            "top": -12.204881952781122
-          },
-          "cindermaw": {
-            "scaleX": 0.7565942326089927,
-            "scaleY": 0.7910016449562086,
-            "left": 25.05131884652181,
-            "top": 11.714666785222072
-          },
-          "emberWhelp": {
-            "scaleX": 0.6295335224186834,
-            "scaleY": 0.6851974996675091,
-            "left": 32.841007382374826,
-            "top": 22.061976326639186
-          },
-          "kraken": {
-            "scaleX": 1.0158730158730158,
-            "scaleY": 1.0155763239875388,
-            "left": -0.33482142857143016,
-            "top": 1.812911041883014
-          }
-        }
-      };
-      bossVisualRegistration_default = registration2;
-    }
-  });
-
-  // src/TypingBoss/BossIdleSprite.tsx
-  function BossIdleSprite({ bossId, inspectFrame }) {
-    const geometry = bossVisualRegistration_default.idles[bossId];
-    return /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: "boss-idle-viewport", "data-testid": "boss-idle-animation", "data-boss": bossId, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)("span", { className: "boss-idle-frames", style: {
-      backgroundImage: `url("${""}/assets/typing-boss/idles/${bossId}.webp")`,
-      width: `${geometry.scaleX * 100}%`,
-      height: `${geometry.scaleY * 100}%`,
-      left: `${geometry.left}%`,
-      top: `${geometry.top}%`,
-      right: "auto",
-      bottom: "auto",
-      ...inspectFrame === void 0 ? {} : { animation: "none", backgroundPositionX: `${Math.max(0, Math.min(5, inspectFrame)) / 5 * 100}%` }
-    } }) });
-  }
-  var import_jsx_runtime73;
-  var init_BossIdleSprite = __esm({
-    "src/TypingBoss/BossIdleSprite.tsx"() {
-      init_define_process_env();
-      init_wyrm();
-      init_bossVisualRegistration();
-      import_jsx_runtime73 = __toESM(require_jsx_runtime());
-    }
-  });
-
-  // src/TypingBoss/kraken.css
-  var init_kraken = __esm({
-    "src/TypingBoss/kraken.css"() {
-    }
-  });
-
-  // src/TypingBoss/krakenAtlases.css
-  var init_krakenAtlases = __esm({
-    "src/TypingBoss/krakenAtlases.css"() {
-    }
-  });
-
-  // src/TypingBoss/KrakenAtlasSprite.tsx
-  function krakenSpriteAction(pose, now, cast, quiet = false) {
-    if (quiet || pose.state === "defeated" || pose.state === "death") return null;
-    if (cast && cast.at <= now && now < cast.until) return { kind: "special", id: cast.id, at: cast.at, duration: cast.until - cast.at };
-    if (pose.hurtTier === "power" || pose.hurtTier === "critical") return null;
-    const action = pose.action || pose;
-    const kind = action.krakenAttack || (action.state === "bite" ? "tentacleStrike" : action.state === "tailWhip" ? "tentacleSweep" : action.state === "weakAttack" || action.state === "strongAttack" ? "tidalWave" : null);
-    if (!kind || now < action.at || now >= action.at + action.duration) return null;
-    return { kind, id: action.id, at: action.at, duration: action.duration };
-  }
-  function KrakenAtlasSprite({ width: width2, pose, clock, cast, quiet = false, inspectFrame }) {
-    const fallback = (0, import_react16.useRef)(0), time = clock || fallback;
-    const [, redraw] = (0, import_react16.useState)(0), [loaded, setLoaded] = (0, import_react16.useState)(() => /* @__PURE__ */ new Set());
-    const now = Date.now() + time.current, sampleAt = inspectFrame === void 0 ? now : cast ? cast.at : pose.action?.at ?? pose.at;
-    const action = krakenSpriteAction(pose, sampleAt, cast, quiet);
-    const kind = action?.kind || "tentacleStrike", config = import_krakenAnimationRules2.KRAKEN_ANIMATIONS[kind], ready = loaded.has(kind);
-    const id = action?.id, at = action?.at, duration2 = action?.duration || config.duration;
-    const delay = (0, import_react16.useMemo)(() => !ready || !id || at === void 0 ? 0 : -Math.max(0, Math.min(duration2, Date.now() + time.current - at)), [id, at, duration2, time, ready]);
-    const end = action ? action.at + action.duration : void 0;
-    (0, import_react16.useEffect)(() => {
-      if (end === void 0 || inspectFrame !== void 0) return;
-      const timer = setTimeout(() => redraw((n) => n + 1), Math.max(1, end - Date.now() - time.current) + 8);
-      return () => clearTimeout(timer);
-    }, [end, time, inspectFrame]);
-    const frame = inspectFrame === void 0 ? action ? void 0 : 0 : Math.max(0, Math.min(config.frames - 1, Math.trunc(inspectFrame)));
-    const position3 = (index) => `${index % config.columns / (config.columns - 1) * 100}% ${Math.floor(index / config.columns) / (config.rows - 1) * 100}%`;
-    return /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(Box_default, { className: `kraken-sprite kraken-atlas-sprite kraken-pose-${quiet ? "idle" : pose.state}`, "data-testid": "kraken-animation", "data-animation": quiet ? "idle" : pose.state, "data-kraken-action": action?.kind || "idle", sx: { width: width2, aspectRatio: "384 / 216", flexShrink: 0 }, children: [
-      Object.entries(import_krakenAnimationRules2.KRAKEN_ANIMATIONS).filter(([key]) => !quiet || key === "tentacleStrike").map(([key, value]) => /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("img", { className: "kraken-atlas-preload", "data-testid": `kraken-preload-${key}`, src: `${ASSETS2}/kraken/${value.file}.webp`, alt: "", "aria-hidden": "true", onLoad: () => setLoaded((previous) => /* @__PURE__ */ new Set([...previous, key])) }, key)),
-      !action && !["death", "defeated", "hit"].includes(pose.state) ? /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(BossIdleSprite, { bossId: "kraken", inspectFrame }) : ready ? /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("span", { className: "kraken-atlas-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(
-        "span",
-        {
-          "data-testid": "kraken-atlas-cell",
-          "data-frame-count": config.frames,
-          "data-action": action?.kind || "idle",
-          className: `kraken-atlas-cell kraken-sheet-${kind}`,
-          style: {
-            backgroundImage: `url("${ASSETS2}/kraken/${config.file}.webp")`,
-            backgroundSize: `${config.columns * 100}% ${config.rows * 100}%`,
-            animationDuration: `${duration2}ms`,
-            animationDelay: `${delay}ms`,
-            animationName: frame === void 0 ? void 0 : "none",
-            backgroundPosition: frame === void 0 ? void 0 : position3(frame),
-            "--kraken-still-position": position3(Math.min(config.frames - 1, Math.floor(config.impact / config.duration * config.frames)))
-          }
-        },
-        `${id || "idle"}:${kind}`
-      ) }) : /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("img", { className: "kraken-static-fallback", src: `${ASSETS2}/kraken-concept-v1/kraken-clean-v2.png`, alt: "", draggable: false }),
-      action?.kind === "special" && /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("span", { "data-testid": "kraken-special-glow", "data-frames": "20", className: "kraken-special-status", "aria-hidden": "true", style: { animationDelay: `${delay}ms` } })
-    ] });
-  }
-  var import_react16, import_krakenAnimationRules2, import_jsx_runtime74, ASSETS2;
-  var init_KrakenAtlasSprite = __esm({
-    "src/TypingBoss/KrakenAtlasSprite.tsx"() {
-      init_define_process_env();
-      init_BossIdleSprite();
-      import_react16 = __toESM(require_react());
-      init_material();
-      import_krakenAnimationRules2 = __toESM(require_krakenAnimationRules());
-      init_krakenAtlases();
-      import_jsx_runtime74 = __toESM(require_jsx_runtime());
-      ASSETS2 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
-    }
-  });
-
-  // src/TypingBoss/KrakenVisuals.tsx
-  function KrakenScenery({ foreground = false }) {
-    return foreground ? /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("img", { className: "kraken-arena-foreground", src: `${ASSETS3}/foreground.png`, alt: "", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("div", { className: "kraken-arena", "aria-hidden": "true", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("img", { src: `${ASSETS3}/background.png`, alt: "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("img", { src: `${ASSETS3}/ship-platform.png`, alt: "" })
-    ] });
-  }
-  function Spiral() {
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("path", { d: "M49 49c-9-11 7-24 19-11 15 16-5 41-27 28C12 49 27 11 58 14c39 4 46 53 14 73C33 111-9 72 8 34", fill: "none", stroke: "currentColor", strokeWidth: "5", strokeLinecap: "round" }) });
-  }
-  function KrakenStatus({ player, serverNow }) {
-    const prone = useBattleCountdown(player.proneUntil, serverNow), curse = useBattleCountdown(player.curseUntil, serverNow);
-    return /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(import_jsx_runtime75.Fragment, { children: [
-      curse > 0 && /* @__PURE__ */ (0, import_jsx_runtime75.jsx)("div", { className: "kraken-curse-symbol", role: "status", "aria-label": `Ink Hex: ${curse} seconds`, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Spiral, {}) }),
-      prone > 0 && /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)("span", { className: "kraken-prone-label", role: "status", children: [
-        "Prone \xB7 ",
-        prone,
-        "s"
-      ] })
-    ] });
-  }
-  var import_jsx_runtime75, ASSETS3;
-  var init_KrakenVisuals = __esm({
-    "src/TypingBoss/KrakenVisuals.tsx"() {
-      init_define_process_env();
-      init_BattleCountdown();
-      init_kraken();
-      init_KrakenAtlasSprite();
-      import_jsx_runtime75 = __toESM(require_jsx_runtime());
-      ASSETS3 = `${"".replace(/\/$/, "")}/assets/typing-boss/kraken-concept-v1`;
-    }
-  });
-
-  // src/TypingBoss/dragonAnimation.ts
-  function dragonSpriteAction(pose) {
-    if (pose.action?.state === "flamethrower") return pose.action;
-    if (pose.state === "flamethrower") return pose;
-    if (pose.hurtTier === "power" || pose.hurtTier === "critical") return void 0;
-    if (pose.action && DRAGON_ATTACK_ROWS[pose.action.state] !== void 0) return pose.action;
-    return DRAGON_ATTACK_ROWS[pose.state] !== void 0 ? pose : void 0;
-  }
-  function dragonSpriteDelay(at, duration2, now) {
-    return -Math.max(0, Math.min(duration2, now - at));
-  }
-  var DRAGON_ATTACK_ROWS;
-  var init_dragonAnimation = __esm({
-    "src/TypingBoss/dragonAnimation.ts"() {
-      init_define_process_env();
-      DRAGON_ATTACK_ROWS = {
-        bite: 0,
-        weakAttack: 1,
-        strongAttack: 1,
-        tailWhip: 2,
-        flamethrower: 3
-      };
-    }
-  });
-
-  // src/TypingBoss/dragonRegistration.ts
-  var registration3, dragonRegistration_default;
-  var init_dragonRegistration = __esm({
-    "src/TypingBoss/dragonRegistration.ts"() {
-      init_define_process_env();
-      registration3 = {
-        "infernalDragon": {
-          "cell": 256,
-          "camera": {
-            "size": 261,
-            "left": 9.945521650000046,
-            "top": -22.460000000000008
-          },
-          "rows": [
-            [
-              {
-                "scaleX": 1,
-                "x": 0,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9814815,
-                "x": 5.2037037,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9464286,
-                "x": 12.2142857,
-                "y": 0
-              },
-              {
-                "scaleX": 1.06,
-                "x": 1.16,
-                "y": -1
-              },
-              {
-                "scaleX": 1.0392157,
-                "x": 1.4509804,
-                "y": 0
-              },
-              {
-                "scaleX": 1.1777778,
-                "x": -11.0888889,
-                "y": -1
-              }
-            ],
-            [
-              {
-                "scaleX": 1.06,
-                "x": -4.14,
-                "y": -1
-              },
-              {
-                "scaleX": 1.0927835,
-                "x": -3.1237113,
-                "y": -1
-              },
-              {
-                "scaleX": 1.1276596,
-                "x": -3.1702128,
-                "y": -1
-              },
-              {
-                "scaleX": 1.1397849,
-                "x": -8.5053763,
-                "y": -1
-              },
-              {
-                "scaleX": 1.1397849,
-                "x": -5.0860215,
-                "y": -1
-              },
-              {
-                "scaleX": 1.1397849,
-                "x": -5.0860215,
-                "y": 0
-              }
-            ],
-            [
-              {
-                "scaleX": 0.9814815,
-                "x": -10.5,
-                "y": -7
-              },
-              {
-                "scaleX": 0.9137931,
-                "x": 10.5172414,
-                "y": -9
-              },
-              {
-                "scaleX": 0.8833333,
-                "x": 30.1333333,
-                "y": -9
-              },
-              {
-                "scaleX": 0.9222222,
-                "x": -0.1666667,
-                "y": -8
-              },
-              {
-                "scaleX": 0.9611111,
-                "x": 15.1777778,
-                "y": -9
-              },
-              {
-                "scaleX": 1,
-                "x": 19,
-                "y": -7
-              }
-            ],
-            [
-              {
-                "scaleX": 1.0095238,
-                "x": -12.7714286,
-                "y": -7
-              },
-              {
-                "scaleX": 1.0192308,
-                "x": 5.8076923,
-                "y": -8
-              },
-              {
-                "scaleX": 0.9814815,
-                "x": 19.9259259,
-                "y": -7
-              },
-              {
-                "scaleX": 0.9724771,
-                "x": -9.7706422,
-                "y": -8
-              },
-              {
-                "scaleX": 0.9636364,
-                "x": 3.4727273,
-                "y": -8
-              },
-              {
-                "scaleX": 0.9814815,
-                "x": 17.962963,
-                "y": -9
-              }
-            ]
-          ]
-        },
-        "cindermaw": {
-          "cell": 256,
-          "camera": {
-            "size": 227,
-            "left": 18.85711384999999,
-            "top": 3.780000000000001
-          },
-          "rows": [
-            [
-              {
-                "scaleX": 1,
-                "x": 0,
-                "y": 0
-              },
-              {
-                "scaleX": 0.91,
-                "x": 23.57,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9578947,
-                "x": 21.9894737,
-                "y": 0
-              },
-              {
-                "scaleX": 0.8053097,
-                "x": 30.4070796,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9479167,
-                "x": 17.0104167,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9381443,
-                "x": 24.3298969,
-                "y": 0
-              }
-            ],
-            [
-              {
-                "scaleX": 1,
-                "x": 0,
-                "y": 0
-              },
-              {
-                "scaleX": 0.91,
-                "x": 24.48,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9479167,
-                "x": 24.59375,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9381443,
-                "x": 11.1958763,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9009901,
-                "x": 28.7326733,
-                "y": 0
-              },
-              {
-                "scaleX": 1,
-                "x": 19,
-                "y": 0
-              }
-            ],
-            [
-              {
-                "scaleX": 0.9285714,
-                "x": 12,
-                "y": 1
-              },
-              {
-                "scaleX": 0.9381443,
-                "x": 24.3298969,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9479167,
-                "x": 26.4895833,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9191919,
-                "x": 16.4646465,
-                "y": 2
-              },
-              {
-                "scaleX": 0.91,
-                "x": 13.56,
-                "y": 3
-              },
-              {
-                "scaleX": 1,
-                "x": 14,
-                "y": 4
-              }
-            ],
-            [
-              {
-                "scaleX": 0.9891304,
-                "x": 5.923913,
-                "y": 1
-              },
-              {
-                "scaleX": 0.9784946,
-                "x": 17.5913978,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9891304,
-                "x": 21.75,
-                "y": 1
-              },
-              {
-                "scaleX": 0.9680851,
-                "x": 7.712766,
-                "y": 4
-              },
-              {
-                "scaleX": 0.9784946,
-                "x": 10.7419355,
-                "y": 4
-              },
-              {
-                "scaleX": 0.9891304,
-                "x": 14.826087,
-                "y": 4
-              }
-            ]
-          ]
-        },
-        "emberWhelp": {
-          "cell": 256,
-          "camera": {
-            "size": 232,
-            "left": 13.987809150000004,
-            "top": 5.47999999999999
-          },
-          "rows": [
-            [
-              {
-                "scaleX": 1,
-                "x": 0,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9659091,
-                "x": 12.1704545,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9042553,
-                "x": 21.5212766,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9550562,
-                "x": 5.5393258,
-                "y": 2
-              },
-              {
-                "scaleX": 0.9659091,
-                "x": 11.2045455,
-                "y": 2
-              },
-              {
-                "scaleX": 1.0240964,
-                "x": 10.8554217,
-                "y": 2
-              }
-            ],
-            [
-              {
-                "scaleX": 1,
-                "x": 0,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9444444,
-                "x": 23.6111111,
-                "y": 1
-              },
-              {
-                "scaleX": 0.8854167,
-                "x": 24.0833333,
-                "y": 1
-              },
-              {
-                "scaleX": 0.9550562,
-                "x": 1.7191011,
-                "y": 2
-              },
-              {
-                "scaleX": 0.9659091,
-                "x": 11.2045455,
-                "y": 2
-              },
-              {
-                "scaleX": 1.0240964,
-                "x": 10.8554217,
-                "y": 2
-              }
-            ],
-            [
-              {
-                "scaleX": 1.0759494,
-                "x": 0.8607595,
-                "y": -1
-              },
-              {
-                "scaleX": 1.0365854,
-                "x": 10.7804878,
-                "y": -1
-              },
-              {
-                "scaleX": 1,
-                "x": 17,
-                "y": -2
-              },
-              {
-                "scaleX": 1.0240964,
-                "x": -7.5783133,
-                "y": 0
-              },
-              {
-                "scaleX": 0.9659091,
-                "x": 9.2727273,
-                "y": 0
-              },
-              {
-                "scaleX": 1.0493827,
-                "x": 12.8024691,
-                "y": 0
-              }
-            ],
-            [
-              {
-                "scaleX": 1.0759494,
-                "x": 0.8607595,
-                "y": -1
-              },
-              {
-                "scaleX": 1.0759494,
-                "x": 8.3924051,
-                "y": 0
-              },
-              {
-                "scaleX": 1.0365854,
-                "x": 11.8170732,
-                "y": 0
-              },
-              {
-                "scaleX": 1.0365854,
-                "x": -8.9146341,
-                "y": -1
-              },
-              {
-                "scaleX": 1.0240964,
-                "x": -6.5542169,
-                "y": 0
-              },
-              {
-                "scaleX": 1.0493827,
-                "x": 12.8024691,
-                "y": 0
-              }
-            ]
-          ]
-        }
-      };
-      dragonRegistration_default = registration3;
-    }
-  });
-
-  // src/TypingBoss/dragonHurtRegistration.ts
-  var registration4, dragonHurtRegistration_default;
-  var init_dragonHurtRegistration = __esm({
-    "src/TypingBoss/dragonHurtRegistration.ts"() {
-      init_define_process_env();
-      registration4 = {
-        "infernalDragon": {
-          "cell": 256,
-          "camera": {
-            "size": 261,
-            "left": 9.945521650000046,
-            "top": -22.460000000000008
-          },
-          "tiers": {
-            "basic": [
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 54.24170616113743,
-                "y": -7.7262569832402335
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 56.099526066350705,
-                "y": -7.7262569832402335
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 56.099526066350705,
-                "y": -6.75977653631287
-              }
-            ],
-            "power": [
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 60.744075829383874,
-                "y": -7.7262569832402335
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 63.53080568720378,
-                "y": -6.75977653631287
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 57.95734597156398,
-                "y": -4.826815642458115
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 54.24170616113743,
-                "y": -5.793296089385478
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 57.028436018957336,
-                "y": -5.793296089385478
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 60.744075829383874,
-                "y": -5.793296089385478
-              }
-            ],
-            "critical": [
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 58.88625592417061,
-                "y": -4.826815642458115
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 52.38388625592417,
-                "y": 3.871508379888269
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 51.45497630331754,
-                "y": 2.905027932960877
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 55.170616113744074,
-                "y": 3.871508379888269
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 58.88625592417061,
-                "y": 3.871508379888269
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 59.81516587677724,
-                "y": 3.871508379888269
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 52.38388625592417,
-                "y": 3.871508379888269
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 52.38388625592417,
-                "y": 3.871508379888269
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 53.3127962085308,
-                "y": 3.871508379888269
-              },
-              {
-                "scaleX": 0.9289099526066351,
-                "scaleY": 0.9664804469273743,
-                "x": 58.88625592417061,
-                "y": 3.871508379888269
-              }
-            ]
-          }
-        },
-        "cindermaw": {
-          "cell": 256,
-          "camera": {
-            "size": 227,
-            "left": 18.85711384999999,
-            "top": 3.780000000000001
-          },
-          "tiers": {
-            "basic": [
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 27.673267326732685,
-                "y": 3.734693877551024
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 31.198019801980195,
-                "y": 3.734693877551024
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 35.60396039603961,
-                "y": 3.734693877551024
-              }
-            ],
-            "power": [
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 39.12871287128712,
-                "y": 3.734693877551024
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 41.77227722772278,
-                "y": 3.734693877551024
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 30.316831683168317,
-                "y": 8.428571428571416
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 32.07920792079207,
-                "y": 8.428571428571416
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 35.60396039603961,
-                "y": 8.428571428571416
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 42.65346534653466,
-                "y": 8.428571428571416
-              }
-            ],
-            "critical": [
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 40.891089108910904,
-                "y": 8.428571428571416
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 27.673267326732685,
-                "y": 12.183673469387742
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 34.72277227722773,
-                "y": 11.244897959183675
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 36.48514851485149,
-                "y": 12.183673469387742
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 40.009900990099,
-                "y": 12.183673469387742
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 35.60396039603961,
-                "y": 10.306122448979579
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 25.9108910891089,
-                "y": 11.244897959183675
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 36.48514851485149,
-                "y": 11.244897959183675
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 39.12871287128712,
-                "y": 11.244897959183675
-              },
-              {
-                "scaleX": 0.8811881188118812,
-                "scaleY": 0.9387755102040817,
-                "x": 43.53465346534654,
-                "y": 11.244897959183675
-              }
-            ]
-          }
-        },
-        "emberWhelp": {
-          "cell": 256,
-          "camera": {
-            "size": 232,
-            "left": 13.987809150000004,
-            "top": 5.47999999999999
-          },
-          "tiers": {
-            "basic": [
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 18.65957446808511,
-                "y": -8.458823529411745
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 22.319148936170222,
-                "y": -8.458823529411745
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 25.063829787234056,
-                "y": -8.458823529411745
-              }
-            ],
-            "power": [
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 25.978723404255334,
-                "y": -8.458823529411745
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 28.72340425531914,
-                "y": -8.458823529411745
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 18.65957446808511,
-                "y": -1.7882352941176407
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 19.57446808510639,
-                "y": -0.8352941176470381
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 24.148936170212778,
-                "y": -1.7882352941176407
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 26.89361702127661,
-                "y": -0.8352941176470381
-              }
-            ],
-            "critical": [
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 29.638297872340416,
-                "y": -0.8352941176470381
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 18.65957446808511,
-                "y": 8.694117647058846
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 19.57446808510639,
-                "y": 7.741176470588243
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 24.148936170212778,
-                "y": 8.694117647058846
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 33.29787234042553,
-                "y": 9.64705882352942
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 27.80851063829786,
-                "y": 9.64705882352942
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 11.340425531914889,
-                "y": 5.8352941176470665
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 19.57446808510639,
-                "y": 4.882352941176492
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 24.148936170212778,
-                "y": 4.882352941176492
-              },
-              {
-                "scaleX": 0.9148936170212766,
-                "scaleY": 0.9529411764705882,
-                "x": 26.89361702127661,
-                "y": 4.882352941176492
-              }
-            ]
-          }
-        }
-      };
-      dragonHurtRegistration_default = registration4;
-    }
-  });
-
-  // src/TypingBoss/dragonHurt.css
-  var init_dragonHurt = __esm({
-    "src/TypingBoss/dragonHurt.css"() {
-    }
-  });
-
-  // src/TypingBoss/DragonHurtSprite.tsx
-  function DragonHurtSprite({ bossId, tier, src, duration: duration2, delay, inspectFrame }) {
-    const geometry = dragonHurtRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], frames = geometry.tiers[tier];
-    const transform = (index) => {
-      const frame = frames[index];
-      return `translate(${frame.x / geometry.cell * 100}%,${frame.y / geometry.cell * 100}%) scale(${frame.scaleX},${frame.scaleY})`;
-    };
-    const variables = Object.fromEntries(frames.map((_, index) => [`--hurt-transform-${index}`, transform(index)]));
-    const frozen = inspectFrame === void 0 ? void 0 : Math.min(frames.length - 1, Math.max(0, Math.trunc(inspectFrame)));
-    const peak = tier === "basic" ? 1 : tier === "power" ? 2 : 4;
-    return /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("span", { className: "dragon-sprite-viewport dragon-hurt-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(
-      "span",
-      {
-        "data-testid": "dragon-sprite-cell",
-        "data-frame-count": frames.length,
-        "aria-hidden": "true",
-        className: `dragon-hurt-cell dragon-hurt-${tier}`,
-        style: {
-          ...variables,
-          "--hurt-still-position": `${peak / 9 * 100}%`,
-          "--hurt-still-transform": transform(peak),
-          width: `${geometry.cell / camera.size * 100}%`,
-          height: `${geometry.cell / camera.size * 100}%`,
-          left: `${-camera.left / camera.size * 100}%`,
-          top: `${-camera.top / camera.size * 100}%`,
-          backgroundImage: `url("${src}")`,
-          backgroundPositionY: `${tier === "basic" ? 0 : tier === "power" ? 50 : 100}%`,
-          backgroundPositionX: frozen === void 0 ? void 0 : `${frozen / 9 * 100}%`,
-          animationName: frozen === void 0 ? void 0 : "none",
-          transform: frozen === void 0 ? void 0 : transform(frozen),
-          animationDuration: `${duration2}ms`,
-          animationDelay: `${delay}ms`
-        }
-      }
-    ) });
-  }
-  var import_jsx_runtime76;
-  var init_DragonHurtSprite = __esm({
-    "src/TypingBoss/DragonHurtSprite.tsx"() {
-      init_define_process_env();
-      init_bossVisualRegistration();
-      init_dragonHurtRegistration();
-      init_dragonHurt();
-      import_jsx_runtime76 = __toESM(require_jsx_runtime());
-    }
-  });
-
-  // src/TypingBoss/dragonFlameRegistration.ts
-  var registration5, dragonFlameRegistration_default;
-  var init_dragonFlameRegistration = __esm({
-    "src/TypingBoss/dragonFlameRegistration.ts"() {
-      init_define_process_env();
-      registration5 = {
-        "infernalDragon": {
-          "cell": 320,
-          "camera": {
-            "size": 261,
-            "left": 9.945521650000046,
-            "top": -22.460000000000008
-          },
-          "frames": [
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -34.226993865030664,
-              "y": -83.9795918367347
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -41.44171779141104,
-              "y": -83.9795918367347
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -17.392638036809814,
-              "y": -83.9795918367347
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -5.368098159509202,
-              "y": -82.80272108843536
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -18.595092024539866,
-              "y": -82.80272108843536
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -34.226993865030664,
-              "y": -73.38775510204079
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -31.82208588957053,
-              "y": -73.38775510204079
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -28.214723926380344,
-              "y": -73.38775510204079
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -17.392638036809814,
-              "y": -73.38775510204079
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -17.392638036809814,
-              "y": -19.25170068027211
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -55.871165644171754,
-              "y": -61.61904761904759
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -51.061349693251515,
-              "y": -61.61904761904759
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -40.239263803680984,
-              "y": -60.44217687074831
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -25.80981595092024,
-              "y": -61.61904761904759
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -22.202453987730053,
-              "y": -60.44217687074831
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -52.263803680981596,
-              "y": -62.79591836734693
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -40.239263803680984,
-              "y": -62.79591836734693
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -22.202453987730053,
-              "y": -63.972789115646265
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -6.570552147239255,
-              "y": -63.972789115646265
-            },
-            {
-              "scaleX": 1.2024539877300613,
-              "scaleY": 1.1768707482993197,
-              "x": -5.368098159509202,
-              "y": -65.14965986394554
-            }
-          ]
-        },
-        "cindermaw": {
-          "cell": 320,
-          "camera": {
-            "size": 227,
-            "left": 18.85711384999999,
-            "top": 3.780000000000001
-          },
-          "frames": [
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -81.25333333333333,
-              "y": -104.0841121495327
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -69.38666666666668,
-              "y": -105.37383177570092
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -49.21333333333334,
-              "y": -105.37383177570092
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -30.226666666666688,
-              "y": -105.37383177570092
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -24.29333333333335,
-              "y": -104.0841121495327
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -81.25333333333333,
-              "y": -82.15887850467288
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -74.13333333333335,
-              "y": -82.15887850467288
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -59.893333333333345,
-              "y": -82.15887850467288
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -43.28000000000003,
-              "y": -80.86915887850466
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -56.33333333333334,
-              "y": -80.86915887850466
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -104.98666666666668,
-              "y": -53.785046728971935
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -97.86666666666667,
-              "y": -53.785046728971935
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -78.88,
-              "y": -53.785046728971935
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -57.52000000000001,
-              "y": -53.785046728971935
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -52.77333333333334,
-              "y": -52.495327102803714
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -97.86666666666667,
-              "y": -42.177570093457916
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -70.57333333333335,
-              "y": -40.887850467289695
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -50.400000000000006,
-              "y": -44.75700934579439
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -33.78666666666669,
-              "y": -44.75700934579439
-            },
-            {
-              "scaleX": 1.1866666666666668,
-              "scaleY": 1.2897196261682242,
-              "x": -25.480000000000018,
-              "y": -46.04672897196261
-            }
-          ]
-        },
-        "emberWhelp": {
-          "cell": 320,
-          "camera": {
-            "size": 232,
-            "left": 13.987809150000004,
-            "top": 5.47999999999999
-          },
-          "frames": [
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -98.33333333333331,
-              "y": -88.31818181818181
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -85,
-              "y": -89.54545454545456
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -78.33333333333331,
-              "y": -89.54545454545456
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -66.33333333333331,
-              "y": -89.54545454545456
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -63.66666666666666,
-              "y": -87.09090909090912
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -102.33333333333331,
-              "y": -73.59090909090912
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -93,
-              "y": -73.59090909090912
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -87.66666666666663,
-              "y": -73.59090909090912
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -79.66666666666663,
-              "y": -73.59090909090912
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -82.33333333333331,
-              "y": -73.59090909090912
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -122.33333333333331,
-              "y": -55.18181818181819
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -111.66666666666663,
-              "y": -55.18181818181819
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -102.33333333333331,
-              "y": -55.18181818181819
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -90.33333333333331,
-              "y": -55.18181818181819
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -89,
-              "y": -53.95454545454544
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -119.66666666666663,
-              "y": -46.59090909090909
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -101,
-              "y": -46.59090909090909
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -83.66666666666663,
-              "y": -46.59090909090909
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -71.66666666666663,
-              "y": -46.59090909090909
-            },
-            {
-              "scaleX": 1.3333333333333333,
-              "scaleY": 1.2272727272727273,
-              "x": -66.33333333333331,
-              "y": -46.59090909090909
-            }
-          ]
-        }
-      };
-      dragonFlameRegistration_default = registration5;
-    }
-  });
-
-  // src/TypingBoss/dragonFlame.css
-  var init_dragonFlame = __esm({
-    "src/TypingBoss/dragonFlame.css"() {
-    }
-  });
-
-  // src/TypingBoss/DragonFlameSprite.tsx
-  function DragonFlameSprite({ bossId, src, duration: duration2, delay, inspectFrame }) {
-    const geometry = dragonFlameRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], frames = geometry.frames;
-    const transform = (index) => {
-      const frame = frames[index];
-      return `translate(${frame.x / geometry.cell * 100}%,${frame.y / geometry.cell * 100}%) scale(${frame.scaleX},${frame.scaleY})`;
-    };
-    const variables = Object.fromEntries(frames.map((_, index) => [`--flame-transform-${index}`, transform(index)]));
-    const frozen = inspectFrame === void 0 ? void 0 : Math.min(19, Math.max(0, Math.trunc(inspectFrame)));
-    return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "dragon-sprite-viewport dragon-flame-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
-      "span",
-      {
-        "data-testid": "dragon-sprite-cell",
-        "data-frame-count": frames.length,
-        "aria-hidden": "true",
-        className: "dragon-flame-cell",
-        style: {
-          ...variables,
-          "--flame-still-transform": transform(11),
-          width: `${geometry.cell / camera.size * 100}%`,
-          height: `${geometry.cell / camera.size * 100}%`,
-          left: `${-camera.left / camera.size * 100}%`,
-          top: `${-camera.top / camera.size * 100}%`,
-          backgroundImage: `url("${src}")`,
-          backgroundPosition: frozen === void 0 ? void 0 : `${frozen % 5 / 4 * 100}% ${Math.floor(frozen / 5) / 3 * 100}%`,
-          animationName: frozen === void 0 ? void 0 : "none",
-          transform: frozen === void 0 ? void 0 : transform(frozen),
-          animationDuration: `${duration2}ms`,
-          animationDelay: `${delay}ms`
-        }
-      }
-    ) });
-  }
-  var import_jsx_runtime77;
-  var init_DragonFlameSprite = __esm({
-    "src/TypingBoss/DragonFlameSprite.tsx"() {
-      init_define_process_env();
-      init_bossVisualRegistration();
-      init_dragonFlameRegistration();
-      init_dragonFlame();
-      import_jsx_runtime77 = __toESM(require_jsx_runtime());
-    }
-  });
-
-  // src/TypingBoss/dragonCollapse.css
-  var init_dragonCollapse = __esm({
-    "src/TypingBoss/dragonCollapse.css"() {
-    }
-  });
-
-  // src/TypingBoss/DragonCollapseSprite.tsx
-  function DragonCollapseSprite({ bossId, src, duration: duration2, delay, held, inspectFrame }) {
-    const { cell } = dragonRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], row = { infernalDragon: 0, cindermaw: 1, emberWhelp: 2 }[bossId];
-    const frame = held ? 5 : inspectFrame;
-    return /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("span", { className: "dragon-sprite-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(
-      "span",
-      {
-        "data-testid": "dragon-collapse-cell",
-        "aria-hidden": "true",
-        className: "dragon-collapse-cell",
-        style: {
-          width: `${cell / camera.size * 100}%`,
-          height: `${cell / camera.size * 100}%`,
-          left: `${-camera.left / camera.size * 100}%`,
-          top: `${-camera.top / camera.size * 100}%`,
-          backgroundImage: `url("${src}")`,
-          backgroundPositionY: `${row / 2 * 100}%`,
-          backgroundPositionX: frame === void 0 ? void 0 : `${frame / 5 * 100}%`,
-          animationName: frame === void 0 ? void 0 : "none",
-          animationDuration: `${duration2}ms`,
-          animationDelay: `${delay}ms`
-        }
-      }
-    ) });
-  }
-  var import_jsx_runtime78;
-  var init_DragonCollapseSprite = __esm({
-    "src/TypingBoss/DragonCollapseSprite.tsx"() {
-      init_define_process_env();
-      init_bossVisualRegistration();
-      init_dragonRegistration();
-      init_dragonCollapse();
-      import_jsx_runtime78 = __toESM(require_jsx_runtime());
-    }
-  });
-
-  // src/TypingBoss/dragonAnimation.css
-  var init_dragonAnimation2 = __esm({
-    "src/TypingBoss/dragonAnimation.css"() {
-    }
-  });
-
-  // src/TypingBoss/DragonCombatSprite.tsx
-  function DragonSprite({ bossId, width: width2, pose, clock: providedClock, inspectFrame }) {
-    const localClock = (0, import_react17.useRef)(0), clock = providedClock || localClock;
-    const [readyAtlas, setReadyAtlas] = (0, import_react17.useState)("");
-    const [readyHurt, setReadyHurt] = (0, import_react17.useState)("");
-    const [readyFlame, setReadyFlame] = (0, import_react17.useState)("");
-    const [readyCollapse, setReadyCollapse] = (0, import_react17.useState)("");
-    const collapseSrc = `${ASSETS4}/dragons/forward-collapse.webp`;
-    const collapsing = pose.state === "death" || pose.state === "defeated";
-    const collapseReady = readyCollapse === collapseSrc;
-    const config = DRAGONS[bossId];
-    const src = `${ASSETS4}/dragons/${config.atlas}-v2.webp`;
-    const ready = readyAtlas === src;
-    const action = dragonSpriteAction(pose);
-    const isFlame = action?.state === "flamethrower";
-    const flameSrc = `${ASSETS4}/dragons/${config.atlas.replace("-attacks", "-flame-20-v2")}.webp`;
-    const flameReady = readyFlame === flameSrc;
-    const hurtTier = action ? void 0 : pose.hurtTier;
-    const hurtSrc = `${ASSETS4}/dragons/${config.atlas.replace("-attacks", "-hurt")}.webp`;
-    const hurtReady = readyHurt === hurtSrc;
-    const row = action && !isFlame ? DRAGON_ATTACK_ROWS[action.state] : 0;
-    const animation = collapsing ? pose : hurtTier ? pose : action;
-    const actionId = animation?.id, actionAt = animation?.at, actionDuration = animation?.duration || 1;
-    const animationReady = collapsing ? collapseReady : isFlame ? flameReady : hurtTier ? hurtReady : ready;
-    const delay = (0, import_react17.useMemo)(
-      () => !animationReady || !actionId || actionAt === void 0 ? 0 : dragonSpriteDelay(actionAt, actionDuration, Date.now() + clock.current),
-      [actionId, actionAt, actionDuration, clock, animationReady]
-    );
-    const frozen = inspectFrame === void 0 ? void 0 : Math.min(isFlame ? import_dragonHurtRules2.DRAGON_FLAME.frames - 1 : hurtTier ? import_dragonHurtRules2.DRAGON_HURT[hurtTier].frames - 1 : 5, Math.max(0, Math.trunc(inspectFrame)));
-    const geometry = dragonRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], frames = geometry.rows[row];
-    const frameVariables = Object.fromEntries(frames.flatMap((frame, index) => [
-      [`--dragon-scale-${index}`, frame.scaleX],
-      [`--dragon-x-${index}`, `${frame.x / geometry.cell * 100}%`],
-      [`--dragon-y-${index}`, `${frame.y / geometry.cell * 100}%`]
-    ]));
-    const attackFrozen = frozen === void 0 ? void 0 : Math.min(5, frozen);
-    const frozenPose = attackFrozen === void 0 ? void 0 : frames[attackFrozen];
-    return /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
-      Box_default,
-      {
-        "data-testid": "dragon-animation",
-        "data-animation": pose.state,
-        "data-sprite-state": collapsing && collapseReady ? pose.state === "defeated" ? "collapsed" : "forward-collapse" : isFlame && flameReady ? "flamethrower" : hurtTier && hurtReady ? `hurt-${hurtTier}` : ready ? (isFlame ? "idle" : action?.state) || "idle" : "fallback",
-        "data-hurt-tier": hurtTier,
-        "data-dragon": bossId,
-        "data-sprite-row": ready ? row : void 0,
-        className: `dragon-pose${pose.state === "idle" ? " boss-is-idle" : ""} dragon-pose-${pose.state}${collapsing && collapseReady ? " dragon-collapse-ready" : ""}${ready || flameReady ? " dragon-sheet-ready" : ""}${animationReady && action ? " dragon-sheet-attacking" : ""}${frozen === void 0 ? "" : " dragon-inspecting"}`,
-        sx: { width: width2, aspectRatio: "1", flexShrink: 0 },
-        style: { "--pose-ms": `${pose.duration || 900}ms` },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
-            "img",
-            {
-              "data-testid": "dragon-atlas-preload",
-              className: "dragon-atlas-preload",
-              src,
-              alt: "",
-              "aria-hidden": "true",
-              onLoad: () => setReadyAtlas(src)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
-            "img",
-            {
-              "data-testid": "dragon-hurt-preload",
-              className: "dragon-atlas-preload",
-              src: hurtSrc,
-              alt: "",
-              "aria-hidden": "true",
-              onLoad: () => setReadyHurt(hurtSrc)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
-            "img",
-            {
-              "data-testid": "dragon-flame-preload",
-              className: "dragon-atlas-preload",
-              src: flameSrc,
-              alt: "",
-              "aria-hidden": "true",
-              onLoad: () => setReadyFlame(flameSrc)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("img", { "data-testid": "dragon-collapse-preload", className: "dragon-atlas-preload", src: collapseSrc, alt: "", "aria-hidden": "true", onLoad: () => setReadyCollapse(collapseSrc) }),
-          collapsing && collapseReady && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(DragonCollapseSprite, { bossId, src: collapseSrc, duration: actionDuration, delay, held: pose.state === "defeated", inspectFrame: frozen }, pose.id),
-          !(collapsing && collapseReady) && (isFlame && flameReady ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(DragonFlameSprite, { bossId, src: flameSrc, duration: actionDuration, delay, inspectFrame: frozen }, actionId) : hurtTier && hurtReady ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(DragonHurtSprite, { bossId, tier: hurtTier, src: hurtSrc, duration: actionDuration, delay, inspectFrame: frozen }, pose.id) : ready ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { className: "dragon-sprite-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
-            "span",
-            {
-              className: `dragon-sprite-cell${action && !isFlame ? " dragon-sprite-playing" : ""}`,
-              "data-testid": "dragon-sprite-cell",
-              "aria-hidden": "true",
-              style: {
-                ...frameVariables,
-                width: `${geometry.cell / camera.size * 100}%`,
-                height: `${geometry.cell / camera.size * 100}%`,
-                left: `${-camera.left / camera.size * 100}%`,
-                top: `${-camera.top / camera.size * 100}%`,
-                backgroundImage: `url("${src}")`,
-                backgroundPositionY: `${row / 3 * 100}%`,
-                backgroundPositionX: attackFrozen === void 0 ? void 0 : `${attackFrozen / 5 * 100}%`,
-                animationName: attackFrozen === void 0 ? void 0 : "none",
-                transform: frozenPose ? `translate(${frozenPose.x / geometry.cell * 100}%,${frozenPose.y / geometry.cell * 100}%) scaleX(${frozenPose.scaleX})` : void 0,
-                animationDuration: `${actionDuration}ms`,
-                animationDelay: `${delay}ms`
-              }
-            },
-            `${actionId || "idle"}:${row}`
-          ) }) : /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("img", { className: "dragon-static-fallback", src: `${ASSETS4}/${config.fallback}`, alt: "", "aria-hidden": "true", draggable: false })),
-          pose.state === "idle" && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(BossIdleSprite, { bossId, inspectFrame }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(CombatEffects, { pose, clock })
-        ]
-      }
-    );
-  }
-  function DragonCombatSprite(props) {
-    if (props.bossState && (props.bossState.formStage === 0 || props.bossState.formStage === 1) && ["kraken", "giantSandWyrm"].includes(props.bossId)) return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(BossFormSprite, { boss: props.bossState, pose: props.pose, width: props.width, clock: props.clock, cast: props.krakenCast, inspectFrame: props.inspectFrame });
-    return props.bossId === "giantSandWyrm" ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(WyrmSprite, { boss: props.bossState || {}, pose: props.pose, width: props.width, clock: props.clock }) : props.bossId === "kraken" ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(KrakenAtlasSprite, { width: props.width, pose: props.pose, clock: props.clock, cast: props.krakenCast, quiet: props.inspectFrame === 0 }) : /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(DragonSprite, { ...props, bossId: props.bossId });
-  }
-  var import_react17, import_dragonHurtRules2, import_jsx_runtime79, ASSETS4, DRAGONS;
-  var init_DragonCombatSprite = __esm({
-    "src/TypingBoss/DragonCombatSprite.tsx"() {
-      init_define_process_env();
-      init_BossFormSprite();
-      init_bossVisualRegistration();
-      init_WyrmVisuals();
-      init_BossIdleSprite();
-      init_KrakenVisuals();
-      import_react17 = __toESM(require_react());
-      init_material();
-      init_CombatCharacter();
-      init_dragonAnimation();
-      init_dragonRegistration();
-      init_DragonHurtSprite();
-      init_DragonFlameSprite();
-      init_DragonCollapseSprite();
-      import_dragonHurtRules2 = __toESM(require_dragonHurtRules());
-      init_dragonAnimation2();
-      import_jsx_runtime79 = __toESM(require_jsx_runtime());
-      ASSETS4 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
-      DRAGONS = {
-        infernalDragon: { atlas: "ancient-red-dragon-attacks", fallback: "ancient-red-dragon-sprite.png" },
-        cindermaw: { atlas: "cindermaw-attacks", fallback: "red-dragon-sprite.png" },
-        emberWhelp: { atlas: "ember-whelp-attacks", fallback: "ember-whelp-sprite.png" }
-      };
-    }
-  });
-
-  // src/TypingBoss/bossEvolutionSize.ts
-  function bossEvolutionSize(boss) {
-    if (boss.id === "emberWhelp") return { xs: 0.47, md: 0.47, ground: "86%" };
-    if (boss.id === "cindermaw") return { xs: 0.78, md: 0.78, ground: "86%" };
-    if (boss.formStage !== 0 && boss.formStage !== 1) return { xs: 1, md: 1, ground: "93%" };
-    if (boss.id === "giantSandWyrm") {
-      const height2 = 400 * (boss.formStage === 0 ? 112 : 118) / 256;
-      const target = boss.formStage === 0 ? 72 : (72 + 400 * 111 / 256) / 2;
-      return { xs: target / height2, md: target / height2, ground: "93%" };
-    }
-    if (boss.id === "kraken") {
-      const scale = (width2) => {
-        const height2 = width2 * (boss.formStage === 0 ? 114 : 120) / 256;
-        const target = boss.formStage === 0 ? 72 : (72 + width2 * 163 / 384) / 2;
-        return target / height2;
-      };
-      return { xs: scale(300), md: scale(420), ground: "93%" };
-    }
-    return { xs: 1, md: 1, ground: "93%" };
-  }
-  function bossEvolutionImpactPoint(boss, point, wide, battleHeight) {
-    const geometry = bossEvolutionSize(boss), scale = wide ? geometry.md : geometry.xs;
-    const width2 = boss.id === "giantSandWyrm" ? 400 : boss.id === "kraken" ? wide ? 420 : 300 : 300;
-    const anchor = boss.id === "kraken" ? 1 : 0.5;
-    return { x: point.x, y: point.y + (parseFloat(geometry.ground) / 100 - anchor) * width2 * (1 - scale) / battleHeight * 100 };
-  }
-  var init_bossEvolutionSize = __esm({
-    "src/TypingBoss/bossEvolutionSize.ts"() {
-      init_define_process_env();
     }
   });
 
@@ -54040,13 +52284,13 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/TypingBoss/promotionPassword.tsx
-  var import_react18, import_client, import_jsx_runtime80;
+  var import_react14, import_client, import_jsx_runtime72;
   var init_promotionPassword = __esm({
     "src/TypingBoss/promotionPassword.tsx"() {
       init_define_process_env();
-      import_react18 = __toESM(require_react());
+      import_react14 = __toESM(require_react());
       import_client = __toESM(require_client());
-      import_jsx_runtime80 = __toESM(require_jsx_runtime());
+      import_jsx_runtime72 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -54172,47 +52416,234 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/TypingBoss/PromotionButton.tsx
-  var import_react19, import_jsx_runtime81;
+  var import_react15, import_jsx_runtime73;
   var init_PromotionButton = __esm({
     "src/TypingBoss/PromotionButton.tsx"() {
       init_define_process_env();
-      import_react19 = __toESM(require_react());
+      import_react15 = __toESM(require_react());
       init_api();
       init_promotion();
-      import_jsx_runtime81 = __toESM(require_jsx_runtime());
+      import_jsx_runtime73 = __toESM(require_jsx_runtime());
     }
   });
 
   // src/TypingBoss/HostPromotionMenu.tsx
-  var import_react20, import_jsx_runtime82;
+  var import_react16, import_jsx_runtime74;
   var init_HostPromotionMenu = __esm({
     "src/TypingBoss/HostPromotionMenu.tsx"() {
       init_define_process_env();
-      import_react20 = __toESM(require_react());
+      import_react16 = __toESM(require_react());
       init_api();
       init_promotion();
-      import_jsx_runtime82 = __toESM(require_jsx_runtime());
+      import_jsx_runtime74 = __toESM(require_jsx_runtime());
     }
   });
 
   // src/TypingBoss/RetreatNotice.tsx
   function RetreatNotice({ players }) {
-    const seen = (0, import_react21.useRef)(/* @__PURE__ */ new Set());
-    const [message, setMessage] = (0, import_react21.useState)("");
-    (0, import_react21.useEffect)(() => {
+    const seen = (0, import_react17.useRef)(/* @__PURE__ */ new Set());
+    const [message, setMessage] = (0, import_react17.useState)("");
+    (0, import_react17.useEffect)(() => {
       const retreated = players.filter((player) => player.timedOut && !seen.current.has(player.code));
       for (const player of retreated) seen.current.add(player.code);
       if (retreated.length) setMessage(`${retreated.map((player) => player.name).join(", ")} ${retreated.length === 1 ? "has" : "have"} retreated due to inactivity and left this battle.`);
     }, [players]);
-    return /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Snackbar_default, { open: Boolean(message), autoHideDuration: 6e3, onClose: () => setMessage(""), anchorOrigin: { vertical: "top", horizontal: "center" }, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(Alert_default, { severity: "info", onClose: () => setMessage(""), sx: { maxWidth: "80vw" }, children: message }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Snackbar_default, { open: Boolean(message), autoHideDuration: 6e3, onClose: () => setMessage(""), anchorOrigin: { vertical: "top", horizontal: "center" }, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Alert_default, { severity: "info", onClose: () => setMessage(""), sx: { maxWidth: "80vw" }, children: message }) });
   }
-  var import_react21, import_jsx_runtime83;
+  var import_react17, import_jsx_runtime75;
   var init_RetreatNotice = __esm({
     "src/TypingBoss/RetreatNotice.tsx"() {
       init_define_process_env();
-      import_react21 = __toESM(require_react());
+      import_react17 = __toESM(require_react());
       init_material();
-      import_jsx_runtime83 = __toESM(require_jsx_runtime());
+      import_jsx_runtime75 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/kraken.css
+  var init_kraken = __esm({
+    "src/TypingBoss/kraken.css"() {
+    }
+  });
+
+  // src/TypingBoss/bossVisualRegistration.ts
+  var registration2, bossVisualRegistration_default;
+  var init_bossVisualRegistration = __esm({
+    "src/TypingBoss/bossVisualRegistration.ts"() {
+      init_define_process_env();
+      registration2 = {
+        "cameras": {
+          "infernalDragon": {
+            "size": 272,
+            "left": 14.81595092024537,
+            "top": -2.802721088435362
+          },
+          "cindermaw": {
+            "size": 271,
+            "left": -29.106666666666676,
+            "top": -34.06
+          },
+          "emberWhelp": {
+            "size": 292,
+            "left": -45.66666666666667,
+            "top": -46.12000000000003
+          }
+        },
+        "idles": {
+          "infernalDragon": {
+            "scaleX": 0.8729752770673488,
+            "scaleY": 0.9411764705882353,
+            "left": -1.131184002008373,
+            "top": -12.204881952781122
+          },
+          "cindermaw": {
+            "scaleX": 0.7565942326089927,
+            "scaleY": 0.7910016449562086,
+            "left": 25.05131884652181,
+            "top": 11.714666785222072
+          },
+          "emberWhelp": {
+            "scaleX": 0.6295335224186834,
+            "scaleY": 0.6851974996675091,
+            "left": 32.841007382374826,
+            "top": 22.061976326639186
+          },
+          "kraken": {
+            "scaleX": 1.0158730158730158,
+            "scaleY": 1.0155763239875388,
+            "left": -0.33482142857143016,
+            "top": 1.812911041883014
+          }
+        }
+      };
+      bossVisualRegistration_default = registration2;
+    }
+  });
+
+  // src/TypingBoss/BossIdleSprite.tsx
+  function BossIdleSprite({ bossId, inspectFrame }) {
+    const geometry = bossVisualRegistration_default.idles[bossId];
+    return /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("span", { className: "boss-idle-viewport", "data-testid": "boss-idle-animation", "data-boss": bossId, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("span", { className: "boss-idle-frames", style: {
+      backgroundImage: `url("${""}/assets/typing-boss/idles/${bossId}.webp")`,
+      width: `${geometry.scaleX * 100}%`,
+      height: `${geometry.scaleY * 100}%`,
+      left: `${geometry.left}%`,
+      top: `${geometry.top}%`,
+      right: "auto",
+      bottom: "auto",
+      ...inspectFrame === void 0 ? {} : { animation: "none", backgroundPositionX: `${Math.max(0, Math.min(5, inspectFrame)) / 5 * 100}%` }
+    } }) });
+  }
+  var import_jsx_runtime76;
+  var init_BossIdleSprite = __esm({
+    "src/TypingBoss/BossIdleSprite.tsx"() {
+      init_define_process_env();
+      init_wyrm();
+      init_bossVisualRegistration();
+      import_jsx_runtime76 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/krakenAtlases.css
+  var init_krakenAtlases = __esm({
+    "src/TypingBoss/krakenAtlases.css"() {
+    }
+  });
+
+  // src/TypingBoss/KrakenAtlasSprite.tsx
+  function krakenSpriteAction(pose, now, cast, quiet = false) {
+    if (quiet || pose.state === "defeated" || pose.state === "death") return null;
+    if (cast && cast.at <= now && now < cast.until) return { kind: "special", id: cast.id, at: cast.at, duration: cast.until - cast.at };
+    if (pose.hurtTier === "power" || pose.hurtTier === "critical") return null;
+    const action = pose.action || pose;
+    const kind = action.krakenAttack || (action.state === "bite" ? "tentacleStrike" : action.state === "tailWhip" ? "tentacleSweep" : action.state === "weakAttack" || action.state === "strongAttack" ? "tidalWave" : null);
+    if (!kind || now < action.at || now >= action.at + action.duration) return null;
+    return { kind, id: action.id, at: action.at, duration: action.duration };
+  }
+  function KrakenAtlasSprite({ width: width2, pose, clock, cast, quiet = false, inspectFrame }) {
+    const fallback = (0, import_react18.useRef)(0), time = clock || fallback;
+    const [, redraw] = (0, import_react18.useState)(0), [loaded, setLoaded] = (0, import_react18.useState)(() => /* @__PURE__ */ new Set());
+    const now = Date.now() + time.current, sampleAt = inspectFrame === void 0 ? now : cast ? cast.at : pose.action?.at ?? pose.at;
+    const action = krakenSpriteAction(pose, sampleAt, cast, quiet);
+    const kind = action?.kind || "tentacleStrike", config = import_krakenAnimationRules2.KRAKEN_ANIMATIONS[kind], ready = loaded.has(kind);
+    const id = action?.id, at = action?.at, duration2 = action?.duration || config.duration;
+    const delay = (0, import_react18.useMemo)(() => !ready || !id || at === void 0 ? 0 : -Math.max(0, Math.min(duration2, Date.now() + time.current - at)), [id, at, duration2, time, ready]);
+    const end = action ? action.at + action.duration : void 0;
+    (0, import_react18.useEffect)(() => {
+      if (end === void 0 || inspectFrame !== void 0) return;
+      const timer = setTimeout(() => redraw((n) => n + 1), Math.max(1, end - Date.now() - time.current) + 8);
+      return () => clearTimeout(timer);
+    }, [end, time, inspectFrame]);
+    const frame = inspectFrame === void 0 ? action ? void 0 : 0 : Math.max(0, Math.min(config.frames - 1, Math.trunc(inspectFrame)));
+    const position3 = (index) => `${index % config.columns / (config.columns - 1) * 100}% ${Math.floor(index / config.columns) / (config.rows - 1) * 100}%`;
+    return /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(Box_default, { className: `kraken-sprite kraken-atlas-sprite kraken-pose-${quiet ? "idle" : pose.state}`, "data-testid": "kraken-animation", "data-animation": quiet ? "idle" : pose.state, "data-kraken-action": action?.kind || "idle", sx: { width: width2, aspectRatio: "384 / 216", flexShrink: 0 }, children: [
+      Object.entries(import_krakenAnimationRules2.KRAKEN_ANIMATIONS).filter(([key]) => !quiet || key === "tentacleStrike").map(([key, value]) => /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("img", { className: "kraken-atlas-preload", "data-testid": `kraken-preload-${key}`, src: `${ASSETS2}/kraken/${value.file}.webp`, alt: "", "aria-hidden": "true", onLoad: () => setLoaded((previous) => /* @__PURE__ */ new Set([...previous, key])) }, key)),
+      !action && !["death", "defeated", "hit"].includes(pose.state) ? /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(BossIdleSprite, { bossId: "kraken", inspectFrame }) : ready ? /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { className: "kraken-atlas-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+        "span",
+        {
+          "data-testid": "kraken-atlas-cell",
+          "data-frame-count": config.frames,
+          "data-action": action?.kind || "idle",
+          className: `kraken-atlas-cell kraken-sheet-${kind}`,
+          style: {
+            backgroundImage: `url("${ASSETS2}/kraken/${config.file}.webp")`,
+            backgroundSize: `${config.columns * 100}% ${config.rows * 100}%`,
+            animationDuration: `${duration2}ms`,
+            animationDelay: `${delay}ms`,
+            animationName: frame === void 0 ? void 0 : "none",
+            backgroundPosition: frame === void 0 ? void 0 : position3(frame),
+            "--kraken-still-position": position3(Math.min(config.frames - 1, Math.floor(config.impact / config.duration * config.frames)))
+          }
+        },
+        `${id || "idle"}:${kind}`
+      ) }) : /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("img", { className: "kraken-static-fallback", src: `${ASSETS2}/kraken-concept-v1/kraken-clean-v2.png`, alt: "", draggable: false }),
+      action?.kind === "special" && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("span", { "data-testid": "kraken-special-glow", "data-frames": "20", className: "kraken-special-status", "aria-hidden": "true", style: { animationDelay: `${delay}ms` } })
+    ] });
+  }
+  var import_react18, import_krakenAnimationRules2, import_jsx_runtime77, ASSETS2;
+  var init_KrakenAtlasSprite = __esm({
+    "src/TypingBoss/KrakenAtlasSprite.tsx"() {
+      init_define_process_env();
+      init_BossIdleSprite();
+      import_react18 = __toESM(require_react());
+      init_material();
+      import_krakenAnimationRules2 = __toESM(require_krakenAnimationRules());
+      init_krakenAtlases();
+      import_jsx_runtime77 = __toESM(require_jsx_runtime());
+      ASSETS2 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
+    }
+  });
+
+  // src/TypingBoss/KrakenVisuals.tsx
+  function KrakenScenery({ foreground = false }) {
+    return foreground ? /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("img", { className: "kraken-arena-foreground", src: `${ASSETS3}/foreground.png`, alt: "", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", { className: "kraken-arena", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("img", { src: `${ASSETS3}/background.png`, alt: "" }),
+      /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("img", { src: `${ASSETS3}/ship-platform.png`, alt: "" })
+    ] });
+  }
+  function Spiral() {
+    return /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("path", { d: "M49 49c-9-11 7-24 19-11 15 16-5 41-27 28C12 49 27 11 58 14c39 4 46 53 14 73C33 111-9 72 8 34", fill: "none", stroke: "currentColor", strokeWidth: "5", strokeLinecap: "round" }) });
+  }
+  function KrakenStatus({ player, serverNow }) {
+    const prone = useBattleCountdown(player.proneUntil, serverNow), curse = useBattleCountdown(player.curseUntil, serverNow);
+    return /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(import_jsx_runtime78.Fragment, { children: [
+      curse > 0 && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", { className: "kraken-curse-symbol", role: "status", "aria-label": `Ink Hex: ${curse} seconds`, children: /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(Spiral, {}) }),
+      prone > 0 && /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("span", { className: "kraken-prone-label", role: "status", children: [
+        "Prone \xB7 ",
+        prone,
+        "s"
+      ] })
+    ] });
+  }
+  var import_jsx_runtime78, ASSETS3;
+  var init_KrakenVisuals = __esm({
+    "src/TypingBoss/KrakenVisuals.tsx"() {
+      init_define_process_env();
+      init_BattleCountdown();
+      init_kraken();
+      init_KrakenAtlasSprite();
+      import_jsx_runtime78 = __toESM(require_jsx_runtime());
+      ASSETS3 = `${"".replace(/\/$/, "")}/assets/typing-boss/kraken-concept-v1`;
     }
   });
 
@@ -54225,14 +52656,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   // src/TypingBoss/BossHealthFill.tsx
   function BossHealthFill({ hp, maxHp, color: color2 }) {
     const ratio = maxHp > 0 ? Math.max(0, Math.min(1, hp / maxHp)) : 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("div", { className: "boss-health-fill", "aria-hidden": "true", style: { transform: `scaleX(${ratio})`, backgroundColor: color2 } });
+    return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { className: "boss-health-fill", "aria-hidden": "true", style: { transform: `scaleX(${ratio})`, backgroundColor: color2 } });
   }
-  var import_jsx_runtime84;
+  var import_jsx_runtime79;
   var init_BossHealthFill = __esm({
     "src/TypingBoss/BossHealthFill.tsx"() {
       init_define_process_env();
       init_bossHealth();
-      import_jsx_runtime84 = __toESM(require_jsx_runtime());
+      import_jsx_runtime79 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -54246,18 +52677,66 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // node_modules/@mui/icons-material/esm/LocalFireDepartment.js
-  var import_jsx_runtime85, LocalFireDepartment_default;
+  var import_jsx_runtime80, LocalFireDepartment_default;
   var init_LocalFireDepartment = __esm({
     "node_modules/@mui/icons-material/esm/LocalFireDepartment.js"() {
       "use client";
       init_define_process_env();
       init_createSvgIcon2();
-      import_jsx_runtime85 = __toESM(require_jsx_runtime());
-      LocalFireDepartment_default = createSvgIcon([/* @__PURE__ */ (0, import_jsx_runtime85.jsx)("path", {
+      import_jsx_runtime80 = __toESM(require_jsx_runtime());
+      LocalFireDepartment_default = createSvgIcon([/* @__PURE__ */ (0, import_jsx_runtime80.jsx)("path", {
         d: "m12 12.9-2.13 2.09c-.56.56-.87 1.29-.87 2.07C9 18.68 10.35 20 12 20s3-1.32 3-2.94c0-.78-.31-1.52-.87-2.07z"
-      }, "0"), /* @__PURE__ */ (0, import_jsx_runtime85.jsx)("path", {
+      }, "0"), /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("path", {
         d: "m16 6-.44.55C14.38 8.02 12 7.19 12 5.3V2S4 6 4 13c0 2.92 1.56 5.47 3.89 6.86-.56-.79-.89-1.76-.89-2.8 0-1.32.52-2.56 1.47-3.5L12 10.1l3.53 3.47c.95.93 1.47 2.17 1.47 3.5 0 1.02-.31 1.96-.85 2.75 1.89-1.15 3.29-3.06 3.71-5.3.66-3.55-1.07-6.9-3.86-8.52"
       }, "1")], "LocalFireDepartment");
+    }
+  });
+
+  // src/TypingBoss/rotScenery.css
+  var init_rotScenery = __esm({
+    "src/TypingBoss/rotScenery.css"() {
+    }
+  });
+
+  // src/TypingBoss/RotScenery.tsx
+  function RotScenery({ foreground = false }) {
+    if (foreground) return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
+      "img",
+      {
+        className: "rot-forest-foreground",
+        "data-scenery-layer": "foreground",
+        src: ROT_SCENERY.foreground,
+        alt: "",
+        "aria-hidden": "true",
+        draggable: false
+      }
+    );
+    return /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "rot-forest", "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("img", { className: "rot-forest-distance", "data-scenery-layer": "distance", src: ROT_SCENERY.distance, alt: "", draggable: false }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("img", { className: "rot-forest-midground", "data-scenery-layer": "midground", src: ROT_SCENERY.midground, alt: "", draggable: false }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { className: "rot-forest-mist", "data-scenery-layer": "mist" }),
+      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { className: "rot-forest-spores", "data-scenery-layer": "spores", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("i", {})
+      ] })
+    ] });
+  }
+  var import_jsx_runtime81, assets3, ROT_SCENERY;
+  var init_RotScenery = __esm({
+    "src/TypingBoss/RotScenery.tsx"() {
+      init_define_process_env();
+      init_rotScenery();
+      import_jsx_runtime81 = __toESM(require_jsx_runtime());
+      assets3 = `${"".replace(/\/$/, "")}/assets/typing-boss/rot/scenery`;
+      ROT_SCENERY = {
+        distance: `${assets3}/forest-distance.webp`,
+        midground: `${assets3}/forest-midground.webp`,
+        foreground: `${assets3}/forest-foreground.webp`
+      };
     }
   });
 
@@ -54268,13 +52747,13 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/TypingBoss/MenuFrame.tsx
-  var import_jsx_runtime86, ASSETS5;
+  var import_jsx_runtime82, ASSETS4;
   var init_MenuFrame = __esm({
     "src/TypingBoss/MenuFrame.tsx"() {
       init_define_process_env();
       init_mainMenu();
-      import_jsx_runtime86 = __toESM(require_jsx_runtime());
-      ASSETS5 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
+      import_jsx_runtime82 = __toESM(require_jsx_runtime());
+      ASSETS4 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
     }
   });
 
@@ -54285,13 +52764,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/TypingBoss/HostSetup.tsx
-  var import_jsx_runtime87;
+  var import_jsx_runtime83;
   var init_HostSetup = __esm({
     "src/TypingBoss/HostSetup.tsx"() {
       init_define_process_env();
+      init_RotScenery();
       init_MenuFrame();
       init_hostSetup();
-      import_jsx_runtime87 = __toESM(require_jsx_runtime());
+      import_jsx_runtime83 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -54302,14 +52782,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/TypingBoss/CharacterSelect.tsx
-  var import_jsx_runtime88;
+  var import_jsx_runtime84;
   var init_CharacterSelect = __esm({
     "src/TypingBoss/CharacterSelect.tsx"() {
       init_define_process_env();
       init_CombatCharacter();
       init_MenuFrame();
       init_characterSelect();
-      import_jsx_runtime88 = __toESM(require_jsx_runtime());
+      import_jsx_runtime84 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -54337,7 +52817,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const remaining = player.secondWindWordsRemaining || 0;
     if (!remaining) return null;
     const completed = import_battleRules.SECOND_WIND_WORDS - remaining;
-    return /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
       "div",
       {
         role: "progressbar",
@@ -54360,16 +52840,16 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           overflow: "hidden",
           zIndex: 6
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("div", { style: { width: `${completed / import_battleRules.SECOND_WIND_WORDS * 100}%`, height: "100%", background: "#86efac" } })
+        children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)("div", { style: { width: `${completed / import_battleRules.SECOND_WIND_WORDS * 100}%`, height: "100%", background: "#86efac" } })
       }
     );
   }
-  var import_battleRules, import_jsx_runtime89;
+  var import_battleRules, import_jsx_runtime85;
   var init_RecoveryBar = __esm({
     "src/TypingBoss/RecoveryBar.tsx"() {
       init_define_process_env();
       import_battleRules = __toESM(require_battleRules());
-      import_jsx_runtime89 = __toESM(require_jsx_runtime());
+      import_jsx_runtime85 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -54377,7 +52857,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   function RecoveryNotice({ player, active, serverNow, teamMode }) {
     const protection = useBattleCountdown(active ? player.protectedUntil : null, serverNow);
     if (!active || player.timedOut) return null;
-    if ((player.secondWindWordsRemaining || 0) > 0) return /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(Alert_default, { severity: "info", children: [
+    if ((player.secondWindWordsRemaining || 0) > 0) return /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(Alert_default, { severity: "info", children: [
       "Second Wind \xB7 ",
       teamMode ? "Keep typing to stand again." : "Keep typing at 75% attack damage.",
       " Complete ",
@@ -54386,20 +52866,20 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       player.secondWindWordsRemaining === 1 ? "word" : "words",
       " to return with 40% HP."
     ] });
-    if (protection > 0) return /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(Alert_default, { severity: "success", children: [
+    if (protection > 0) return /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(Alert_default, { severity: "success", children: [
       "Second Wind restored \xB7 Protected for ",
       protection,
       "s."
     ] });
     return null;
   }
-  var import_jsx_runtime90;
+  var import_jsx_runtime86;
   var init_RecoveryNotice = __esm({
     "src/TypingBoss/RecoveryNotice.tsx"() {
       init_define_process_env();
       init_material();
       init_BattleCountdown();
-      import_jsx_runtime90 = __toESM(require_jsx_runtime());
+      import_jsx_runtime86 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -60324,12 +58804,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/typingProject/components/WordFilterChips.tsx
-  var import_homeRowWordBank, import_jsx_runtime91, entries, grades;
+  var import_homeRowWordBank, import_jsx_runtime87, entries, grades;
   var init_WordFilterChips = __esm({
     "src/typingProject/components/WordFilterChips.tsx"() {
       init_define_process_env();
       import_homeRowWordBank = __toESM(require_homeRowWordBank());
-      import_jsx_runtime91 = __toESM(require_jsx_runtime());
+      import_jsx_runtime87 = __toESM(require_jsx_runtime());
       entries = Object.entries(import_homeRowWordBank.entriesByLength).filter(([key]) => !isNaN(Number(key))).flatMap(([, values3]) => values3);
       grades = Array.from({ length: 13 }, (_, grade) => ({ grade, available: entries.some((entry) => entry.gradeLevel === grade) }));
     }
@@ -60588,12 +59068,87 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }
   });
 
+  // src/TypingBoss/sleepRules.js
+  var require_sleepRules = __commonJS({
+    "src/TypingBoss/sleepRules.js"(exports, module) {
+      init_define_process_env();
+      var sleeping = (state) => (state.sleepTurns || 0) > 0;
+      var DEFENSE = ["shield", "balancedGuard", "dodgeBank", "dodgeExtraRolls"];
+      function beginSleep(state, now = Date.now()) {
+        state.sleepTurns = (state.sleepTurns || 0) + 1;
+        state.sleepAt = now;
+      }
+      function deferDefense(state, run) {
+        const held = Object.fromEntries(DEFENSE.map((key) => [key, state[key]]));
+        const samples = state.dodgeSamples;
+        const pending = { ...state.sleepDefense };
+        for (const key of DEFENSE) if (pending[key]) state[key] = (state[key] || 0) + pending[key];
+        const before = Object.fromEntries(DEFENSE.map((key) => [key, state[key] || 0]));
+        const result = run();
+        for (const key of DEFENSE) {
+          pending[key] = (pending[key] || 0) + Math.max(0, (state[key] || 0) - before[key]);
+          if (held[key] === void 0) delete state[key];
+          else state[key] = held[key];
+        }
+        state.dodgeSamples = samples;
+        state.sleepDefense = pending;
+        return result;
+      }
+      function wakeDefense(state) {
+        for (const key of DEFENSE) state[key] = (state[key] || 0) + (state.sleepDefense?.[key] || 0);
+        state.shield = Math.min(1, state.shield || 0);
+        if (state.balancedGuardMax) state.balancedGuard = Math.min(state.balancedGuardMax, state.balancedGuard || 0);
+        delete state.sleepDefense;
+      }
+      function releaseSleepAttack(state, release) {
+        const asleep = sleeping(state);
+        const characters2 = state.attackAcceptedCharacters ?? state.characters;
+        if (!asleep && state.sleepBankGold) state.gold = (state.gold || 0) + state.sleepBankGold;
+        const attack = asleep ? deferDefense(state, release) : release();
+        state.attackAcceptedCharacters = 0;
+        if (asleep) {
+          state.sleepBankCharacters = (state.sleepBankCharacters || 0) + characters2;
+          const factor = Math.max(1, attack.multiplier || 1, attack.base > 0 ? 1 : 1 + (attack.criticalBonus || 0));
+          state.sleepBankPower = (state.sleepBankPower || 0) + (attack.base > 0 ? 0 : Math.max(0, attack.power) / factor);
+          state.sleepBankMultiplier = (state.sleepBankMultiplier || 1) * factor;
+          const delayedCast = ["cleric", "paladin", "necromancer"].includes(state.ability);
+          state.sleepBankGold = (state.sleepBankGold || 0) + (delayedCast ? attack.gold || 0 : 0);
+          state.sleepTurns--;
+          if (!sleeping(state)) wakeDefense(state);
+          return { ...attack, power: 0, sleepWake: true };
+        }
+        if (state.sleepBankCharacters > 0) {
+          const extra = state.sleepBankCharacters / Math.max(1, state.combatDivisor || 1);
+          const factor = state.sleepBankMultiplier || 1;
+          const current = Math.max(1, attack.multiplier || 1);
+          const oldPower = attack.power;
+          attack.power = (attack.power + (extra + (state.sleepBankPower || 0)) * current) * factor;
+          attack.base += extra;
+          attack.multiplier = attack.power / Math.max(Number.EPSILON, attack.base);
+          const scale = oldPower > 0 ? attack.power / oldPower : 1;
+          for (const key of ["earnedPower", "orangePower", "criticalPower", "supportPower", "healingPower", "healingDeposit"]) {
+            if (typeof attack[key] === "number") attack[key] *= scale;
+          }
+          if (oldPower <= 0 && "healingPower" in attack) attack.healingPower = attack.power;
+          attack.sleepBonus = extra;
+          state.sleepBankCharacters = 0;
+          state.sleepBankMultiplier = 1;
+          state.sleepBankGold = 0;
+          state.sleepBankPower = 0;
+        }
+        return attack;
+      }
+      module.exports = { sleeping, beginSleep, deferDefense, releaseSleepAttack };
+    }
+  });
+
   // src/TypingBoss/proportionalRules.js
   var require_proportionalRules = __commonJS({
     "src/TypingBoss/proportionalRules.js"(exports, module) {
       init_define_process_env();
       var { wordsByLength, entriesByLength: entriesByLength2, filterWordsByLength: filterWordsByLength2 } = require_homeRowWordBank();
       var { initializeBalanced: initializeBalanced4, balancedWordColor, balancedTrigger, recordBalancedWord, releaseBalancedAttack } = require_balancedRules();
+      var { sleeping, deferDefense, releaseSleepAttack } = require_sleepRules();
       var WORDS = Object.keys(wordsByLength).filter((key) => !isNaN(Number(key))).flatMap((key) => wordsByLength[key]);
       var COLORS = ["blue", "orange", "red", "green"];
       var BALANCED_COLOR_CHANCES2 = { white: 40, orange: 20, blue: 18, green: 15, red: 4, gold: 3 };
@@ -60730,7 +59285,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       function effectiveDodgeChance3(state) {
         return 1 - (1 - Math.min(100, dodgeChance(state)) / 100) ** (1 + (state.dodgeExtraRolls || 0));
       }
-      function finishWord2(state, text, count, sum, squares, transitionMs, gaps, mistakes = 0) {
+      function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mistakes = 0) {
         mistakes = Math.max(mistakes, state.curseMistakes?.[state.nextWord] || 0);
         if (state.curseMistakes) state.curseMistakes = Object.fromEntries(Object.entries(state.curseMistakes).filter(([index]) => Number(index) > state.nextWord));
         const word = typingWord3(state);
@@ -60789,6 +59344,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         }
         return { correct, color: word.color };
       }
+      function finishWord2(state, text, count, sum, squares, transitionMs, gaps, mistakes = 0) {
+        const word = typingWord3(state), expected = word.text + " ";
+        if (word.summonSlot === void 0) state.attackAcceptedCharacters = (state.attackAcceptedCharacters || 0) + [...text].filter((letter, index) => letter === expected[index]).length;
+        const run = () => finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mistakes);
+        return sleeping(state) ? deferDefense(state, run) : run();
+      }
       function releaseStandardAttack(state, random = Math.random) {
         if (state.balanced) return releaseBalancedAttack(state);
         const consistency = consistencyMultiplier2(state.intervalCount, state.intervalSum, state.intervalSquares);
@@ -60834,7 +59395,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         }
         return attack;
       }
-      function releaseAttack2(state, random = Math.random) {
+      function releaseAttackCore(state, random = Math.random) {
         const index = state.krakenAttackIndex || 0;
         const attack = releaseStandardAttack(state, random);
         if (state.summonPrefix) {
@@ -60848,6 +59409,9 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           state.attackWords = state.krakenAttackIndex % 3 === 0 ? 8 : 10;
         }
         return attack;
+      }
+      function releaseAttack2(state, random = Math.random) {
+        return releaseSleepAttack(state, () => releaseAttackCore(state, random));
       }
       module.exports = { goldWordExtension: goldWordExtension2, BALANCED_COLOR_CHANCES: BALANCED_COLOR_CHANCES2, MONK_BALANCED_COLOR_CHANCES: MONK_BALANCED_COLOR_CHANCES2, WORDS, GRADE_OPTIONS, wordsForGrades, wordAt, typingWord: typingWord3, attackWordLimit: attackWordLimit2, isLastAttackWord, requiresWordSpace: requiresWordSpace2, consistencyMultiplier: consistencyMultiplier2, createTypingState: createTypingState3, finishWord: finishWord2, releaseAttack: releaseAttack2, attackProgress, typingAttackProgress: typingAttackProgress2, dodgeChance, effectiveDodgeChance: effectiveDodgeChance3, proportionalPlayerPoint: proportionalPlayerPoint2, initializeBalanced: initializeBalanced4 };
     }
@@ -60868,40 +59432,40 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/VolcanicScenery.tsx
   function VolcanicBackdrop() {
-    return /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
       "div",
       {
         className: "volcanic-scenery",
         "aria-hidden": "true",
-        style: { "--volcanic-arena": `url("${ASSETS6}/volcanic-valley-arena.png")` },
+        style: { "--volcanic-arena": `url("${ASSETS5}/volcanic-valley-arena.png")` },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("div", { className: "volcanic-distance", "data-scenery-layer": "distance" }),
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("div", { className: "volcanic-ground", "data-scenery-layer": "battle-ground" }),
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("div", { className: "volcanic-haze", "data-scenery-layer": "haze" })
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { className: "volcanic-distance", "data-scenery-layer": "distance" }),
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { className: "volcanic-ground", "data-scenery-layer": "battle-ground" }),
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { className: "volcanic-haze", "data-scenery-layer": "haze" })
         ]
       }
     );
   }
   function VolcanicForeground() {
-    return /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
       "img",
       {
         className: "volcanic-foreground",
         "data-scenery-layer": "foreground",
-        src: `${ASSETS6}/volcanic-foreground.png`,
+        src: `${ASSETS5}/volcanic-foreground.png`,
         alt: "",
         "aria-hidden": "true",
         draggable: false
       }
     );
   }
-  var import_jsx_runtime92, ASSETS6;
+  var import_jsx_runtime88, ASSETS5;
   var init_VolcanicScenery = __esm({
     "src/TypingBoss/VolcanicScenery.tsx"() {
       init_define_process_env();
       init_volcanicScenery();
-      import_jsx_runtime92 = __toESM(require_jsx_runtime());
-      ASSETS6 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
+      import_jsx_runtime88 = __toESM(require_jsx_runtime());
+      ASSETS5 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
     }
   });
 
@@ -60912,7 +59476,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     if (session.status !== "active") return null;
     const remaining = starting ? session.timeLimitSeconds ?? seconds : seconds;
     const label = !session.battleEndsAt ? "Time limit: Unlimited" : `Time left: ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
-    return /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
       Chip_default,
       {
         "aria-label": label,
@@ -60922,20 +59486,20 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       }
     );
   }
-  var import_jsx_runtime93;
+  var import_jsx_runtime89;
   var init_BattleTimer = __esm({
     "src/TypingBoss/BattleTimer.tsx"() {
       init_define_process_env();
       init_material();
       init_BattleCountdown();
-      import_jsx_runtime93 = __toESM(require_jsx_runtime());
+      import_jsx_runtime89 = __toESM(require_jsx_runtime());
     }
   });
 
   // src/TypingBoss/BattleStatus.tsx
   function BattleStatus({ session }) {
-    const clock = useCombatClock(session.serverNow), [, tick] = (0, import_react22.useState)(0);
-    (0, import_react22.useEffect)(() => {
+    const clock = useCombatClock(session.serverNow), [, tick] = (0, import_react19.useState)(0);
+    (0, import_react19.useEffect)(() => {
       if (session.status !== "active" || session.mode !== "proportional") return;
       const timer = setInterval(() => tick((value) => value + 1), 250);
       return () => clearInterval(timer);
@@ -60943,10 +59507,10 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const end = session.closedAt ? Date.parse(session.closedAt) : Date.now() + clock.current;
     const multiplier = (0, import_battleRules2.damageMultiplier)(session.countdownEndsAt, end);
     const team = session.teamHealth;
-    return /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(Stack_default, { spacing: 1, className: "battle-status", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(Stack_default, { direction: "row", spacing: 1, justifyContent: "center", flexWrap: "wrap", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(BattleTimer, { session }),
-        session.mode === "proportional" && session.status !== "setup" && /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(Stack_default, { spacing: 1, className: "battle-status", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(Stack_default, { direction: "row", spacing: 1, justifyContent: "center", flexWrap: "wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(BattleTimer, { session }),
+        session.mode === "proportional" && session.status !== "setup" && /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
           Chip_default,
           {
             label: `Global damage \xD7${multiplier.toFixed(2)}`,
@@ -60955,14 +59519,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           }
         )
       ] }),
-      session.teamMode && team && /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(Box_default, { sx: { p: 1.5, border: "1px solid #22c55e", borderRadius: 2, bgcolor: "#102b24" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(Typography_default, { fontWeight: 900, children: [
+      session.teamMode && team && /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(Box_default, { sx: { p: 1.5, border: "1px solid #22c55e", borderRadius: 2, bgcolor: "#102b24" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(Typography_default, { fontWeight: 900, children: [
           "Team HP \xB7 ",
           combatNumber(team.hp),
           " / ",
           combatNumber(team.maxHp)
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
           LinearProgress_default,
           {
             "aria-label": "Shared team HP",
@@ -60974,17 +59538,17 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       ] })
     ] });
   }
-  var import_react22, import_battleRules2, import_jsx_runtime94;
+  var import_react19, import_battleRules2, import_jsx_runtime90;
   var init_BattleStatus = __esm({
     "src/TypingBoss/BattleStatus.tsx"() {
       init_define_process_env();
-      import_react22 = __toESM(require_react());
+      import_react19 = __toESM(require_react());
       init_material();
       init_BattleTimer();
       init_CombatCharacter();
       import_battleRules2 = __toESM(require_battleRules());
       init_combatNumbers();
-      import_jsx_runtime94 = __toESM(require_jsx_runtime());
+      import_jsx_runtime90 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -61003,12 +59567,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/InactivityWarning.tsx
   function useTypingActivity(sessionId, credentials, active) {
-    const live = (0, import_react23.useRef)({ credentials, active }), timer = (0, import_react23.useRef)(null), lastSent = (0, import_react23.useRef)(0);
+    const live = (0, import_react20.useRef)({ credentials, active }), timer = (0, import_react20.useRef)(null), lastSent = (0, import_react20.useRef)(0);
     live.current = { credentials, active };
-    (0, import_react23.useEffect)(() => () => {
+    (0, import_react20.useEffect)(() => () => {
       if (timer.current) clearTimeout(timer.current);
     }, []);
-    return (0, import_react23.useCallback)(() => {
+    return (0, import_react20.useCallback)(() => {
       if (!live.current.active || !live.current.credentials.playerToken) return;
       window.dispatchEvent(new CustomEvent(EVENT, { detail: { sessionId, code: live.current.credentials.code } }));
       const send = () => {
@@ -61032,8 +59596,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }, [sessionId]);
   }
   function InactivityWarning({ sessionId, player, active, countdownEndsAt, serverNow }) {
-    const clock = useCombatClock(serverNow), [localAt, setLocalAt] = (0, import_react23.useState)(0), [, tick] = (0, import_react23.useState)(0);
-    (0, import_react23.useEffect)(() => {
+    const clock = useCombatClock(serverNow), [localAt, setLocalAt] = (0, import_react20.useState)(0), [, tick] = (0, import_react20.useState)(0);
+    (0, import_react20.useEffect)(() => {
       const update = (event) => {
         const detail = event.detail;
         if (detail.sessionId === sessionId && detail.code === player.code) setLocalAt(Date.now() + clock.current);
@@ -61041,7 +59605,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       window.addEventListener(EVENT, update);
       return () => window.removeEventListener(EVENT, update);
     }, [sessionId, player.code, clock]);
-    (0, import_react23.useEffect)(() => {
+    (0, import_react20.useEffect)(() => {
       if (!active) return;
       const timer = setInterval(() => tick((value) => value + 1), 250);
       return () => clearInterval(timer);
@@ -61050,27 +59614,27 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const last = Math.max(countdownEndsAt || 0, player.lastTypingAt || 0, player.proneUntil || 0, localAt);
     if (!active || !player.timedOut && (!last || now - last < 1e4)) return null;
     const remaining = Math.max(0, Math.ceil((last + 3e4 - now) / 1e3));
-    return /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(Alert_default, { severity: "warning", role: "alert", sx: { position: "fixed", top: 12, left: "50%", transform: "translateX(-50%)", zIndex: 1400, width: "max-content", maxWidth: "90vw", pointerEvents: "none" }, children: player.timedOut ? "Your character retreated due to inactivity. You are out for this battle." : `Keep typing to stay in the battle. Your character retreats in ${remaining}s and cannot return this battle.` });
+    return /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(Alert_default, { severity: "warning", role: "alert", sx: { position: "fixed", top: 12, left: "50%", transform: "translateX(-50%)", zIndex: 1400, width: "max-content", maxWidth: "90vw", pointerEvents: "none" }, children: player.timedOut ? "Your character retreated due to inactivity. You are out for this battle." : `Keep typing to stay in the battle. Your character retreats in ${remaining}s and cannot return this battle.` });
   }
-  var import_react23, import_jsx_runtime95, EVENT;
+  var import_react20, import_jsx_runtime91, EVENT;
   var init_InactivityWarning = __esm({
     "src/TypingBoss/InactivityWarning.tsx"() {
       init_define_process_env();
-      import_react23 = __toESM(require_react());
+      import_react20 = __toESM(require_react());
       init_material();
       init_CombatCharacter();
       init_api();
-      import_jsx_runtime95 = __toESM(require_jsx_runtime());
+      import_jsx_runtime91 = __toESM(require_jsx_runtime());
       EVENT = "typing-boss-human-typing";
     }
   });
 
   // src/TypingBoss/TimeLimitSettings.tsx
-  var import_jsx_runtime96;
+  var import_jsx_runtime92;
   var init_TimeLimitSettings = __esm({
     "src/TypingBoss/TimeLimitSettings.tsx"() {
       init_define_process_env();
-      import_jsx_runtime96 = __toESM(require_jsx_runtime());
+      import_jsx_runtime92 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -61079,15 +59643,15 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return Boolean(session.countdownEndsAt) && (host || session.networkMode === "wan") && (session.status === "active" || isResult(session.status));
   }
   function BattleMusic({ session, host }) {
-    const policy = (0, import_react24.useRef)({ session, host }), clock = useCombatClock(session.serverNow);
+    const policy = (0, import_react21.useRef)({ session, host }), clock = useCombatClock(session.serverNow);
     policy.current = { session, host };
-    const [blocked, setBlocked] = (0, import_react24.useState)(false);
-    const synchronize = (0, import_react24.useRef)(() => {
+    const [blocked, setBlocked] = (0, import_react21.useState)(false);
+    const synchronize = (0, import_react21.useRef)(() => {
     });
     const battleTrack = session.boss.id === "giantSandWyrm" ? "sand-worms-roar.mp3" : session.boss.id === "kraken" ? "leviathans-roar.mp3" : "dragons-roar.mp3";
-    (0, import_react24.useEffect)(() => {
+    (0, import_react21.useEffect)(() => {
       if (policy.current.session.status !== "setup" && !policy.current.session.countdownEndsAt) return;
-      const media = new Audio(`${ASSETS7}/${battleTrack}`);
+      const media = new Audio(`${ASSETS6}/${battleTrack}`);
       media.loop = true;
       media.preload = "auto";
       media.volume = MUSIC_VOLUME;
@@ -61105,7 +59669,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       const setTrack = (track, loop) => {
         if (currentTrack !== track) {
           media.pause();
-          media.src = `${ASSETS7}/${track}`;
+          media.src = `${ASSETS6}/${track}`;
           currentTrack = track;
           media.load();
         }
@@ -61228,20 +59792,20 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         document.removeEventListener("keydown", gesture, true);
       };
     }, [session.id, battleTrack, clock]);
-    (0, import_react24.useEffect)(() => {
+    (0, import_react21.useEffect)(() => {
       synchronize.current();
     }, [session.status, session.countdownEndsAt, session.closedAt, session.networkMode, host]);
-    return battleMusicEnabled(session, host) && blocked ? /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(Button_default, { className: "battle-music-enable", variant: "contained", onClick: () => synchronize.current(), children: "Enable battle music" }) : null;
+    return battleMusicEnabled(session, host) && blocked ? /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Button_default, { className: "battle-music-enable", variant: "contained", onClick: () => synchronize.current(), children: "Enable battle music" }) : null;
   }
-  var import_react24, import_jsx_runtime97, ASSETS7, MUSIC_VOLUME, MUSIC_FADE_MS, ENDING_MUSIC, isResult;
+  var import_react21, import_jsx_runtime93, ASSETS6, MUSIC_VOLUME, MUSIC_FADE_MS, ENDING_MUSIC, isResult;
   var init_BattleMusic = __esm({
     "src/TypingBoss/BattleMusic.tsx"() {
       init_define_process_env();
-      import_react24 = __toESM(require_react());
+      import_react21 = __toESM(require_react());
       init_material();
       init_CombatCharacter();
-      import_jsx_runtime97 = __toESM(require_jsx_runtime());
-      ASSETS7 = `${"".replace(/\/$/, "")}/assets/typing-boss/music`;
+      import_jsx_runtime93 = __toESM(require_jsx_runtime());
+      ASSETS6 = `${"".replace(/\/$/, "")}/assets/typing-boss/music`;
       MUSIC_VOLUME = 0.65;
       MUSIC_FADE_MS = 3e3;
       ENDING_MUSIC = {
@@ -61261,7 +59825,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/BossAttackNameBar.tsx
   function BossAttackNameBar({ session }) {
-    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react25.useState)(0);
+    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react22.useState)(0);
     const now = Date.now() + clock.current;
     const visible = !["setup", "closed", "expired"].includes(session.status);
     const attacks = visible ? session.projectiles.filter((shot) => shot.source === "boss" && shot.kind === "boss") : [];
@@ -61270,14 +59834,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const at = latest2 ? startedAt(latest2) : void 0;
     const deadline = at === void 0 ? Infinity : at + ATTACK_NAME_MS;
     const nextAt = Math.min(...attacks.filter((shot) => startedAt(shot) > now).map(startedAt), deadline > now ? deadline : Infinity);
-    (0, import_react25.useEffect)(() => {
+    (0, import_react22.useEffect)(() => {
       if (!Number.isFinite(nextAt)) return;
       const timer = setTimeout(() => redraw((value) => value + 1), Math.max(1, nextAt - Date.now() - clock.current));
       return () => clearTimeout(timer);
     }, [nextAt, clock]);
-    const delay = (0, import_react25.useMemo)(() => at === void 0 ? 0 : -Math.max(0, Date.now() + clock.current - at), [at, clock]);
+    const delay = (0, import_react22.useMemo)(() => at === void 0 ? 0 : -Math.max(0, Date.now() + clock.current - at), [at, clock]);
     if (!latest2 || now >= deadline) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
       "div",
       {
         className: "boss-attack-name-bar",
@@ -61286,28 +59850,28 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         "aria-live": "polite",
         "aria-atomic": "true",
         style: { animationDelay: `${delay}ms` },
-        children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("span", { children: latest2.moveLabel })
+        children: /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("span", { children: latest2.moveLabel })
       },
       `${at}:${latest2.moveLabel}`
     );
   }
-  var import_react25, import_jsx_runtime98, ATTACK_NAME_MS;
+  var import_react22, import_jsx_runtime94, ATTACK_NAME_MS;
   var init_BossAttackNameBar = __esm({
     "src/TypingBoss/BossAttackNameBar.tsx"() {
       init_define_process_env();
-      import_react25 = __toESM(require_react());
+      import_react22 = __toESM(require_react());
       init_CombatCharacter();
       init_bossAttackNameBar();
-      import_jsx_runtime98 = __toESM(require_jsx_runtime());
+      import_jsx_runtime94 = __toESM(require_jsx_runtime());
       ATTACK_NAME_MS = 4e3;
     }
   });
 
   // src/TypingBoss/useVictoryCelebration.ts
   function useVictoryCelebration(session) {
-    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react26.useState)(0);
+    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react23.useState)(0);
     const at = partyVictoryAt(session), deadline = at === void 0 ? void 0 : at + VICTORY_CELEBRATION_MS;
-    (0, import_react26.useEffect)(() => {
+    (0, import_react23.useEffect)(() => {
       if (deadline === void 0 || deadline <= Date.now() + clock.current) return;
       let timer;
       const check = () => {
@@ -61320,11 +59884,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }, [deadline, clock]);
     return deadline !== void 0 && Date.now() + clock.current < deadline;
   }
-  var import_react26;
+  var import_react23;
   var init_useVictoryCelebration = __esm({
     "src/TypingBoss/useVictoryCelebration.ts"() {
       init_define_process_env();
-      import_react26 = __toESM(require_react());
+      import_react23 = __toESM(require_react());
       init_CombatCharacter();
       init_victoryAnimation();
     }
@@ -61338,7 +59902,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/useBossVictoryColor.ts
   function useBossVictoryColor(session) {
-    const clock = useCombatClock(session.serverNow), timing = (0, import_react27.useRef)({ key: "", delay: 0 });
+    const clock = useCombatClock(session.serverNow), timing = (0, import_react24.useRef)({ key: "", delay: 0 });
     const key = session.status === "defeat" ? `${session.id}:${session.closedAt || ""}` : "";
     if (key !== timing.current.key) {
       const at = Date.parse(session.closedAt || "");
@@ -61346,11 +59910,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }
     return { className: key ? "boss-victory-color" : "", style: { animationDelay: key ? `${timing.current.delay}ms` : void 0 } };
   }
-  var import_react27;
+  var import_react24;
   var init_useBossVictoryColor = __esm({
     "src/TypingBoss/useBossVictoryColor.ts"() {
       init_define_process_env();
-      import_react27 = __toESM(require_react());
+      import_react24 = __toESM(require_react());
       init_CombatCharacter();
       init_bossVictoryColor();
     }
@@ -61367,29 +59931,29 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return boss ? event.critical || event.hurtTier === "critical" ? 9 : 2 : event.incomingAttack === "bite" ? 12 : event.incomingAttack === "flamethrower" || event.incomingAttack === "tidalWave" ? 2 : 5;
   }
   function useImpactShake(events = NO_ANIMATION_EVENTS, serverNow, boss = false) {
-    const clock = useCombatClock(serverNow), [, redraw] = (0, import_react28.useState)(0), sequence = (0, import_react28.useRef)(0);
+    const clock = useCombatClock(serverNow), [, redraw] = (0, import_react25.useState)(0), sequence = (0, import_react25.useRef)(0);
     const now = Date.now() + clock.current;
     const hit = events.filter((event) => event.state === "hit" && event.at <= now && now < event.at + 420).sort((a, b) => b.at - a.at || impactShakeStrength(b, boss) - impactShakeStrength(a, boss))[0];
     const nextAt = Math.min(...events.filter((event) => event.state === "hit" && event.at > now).map((event) => event.at), hit ? hit.at + 420 : Infinity);
-    (0, import_react28.useEffect)(() => {
+    (0, import_react25.useEffect)(() => {
       if (!Number.isFinite(nextAt)) return;
       const timer = setTimeout(() => redraw((value) => value + 1), Math.max(1, nextAt - Date.now() - clock.current) + 4);
       return () => clearTimeout(timer);
     }, [nextAt, clock]);
     const id = hit?.id, at = hit?.at;
-    const animationName = (0, import_react28.useMemo)(() => id ? `battle-impact-${++sequence.current % 2 ? "a" : "b"}` : void 0, [id]);
-    const delay = (0, import_react28.useMemo)(() => at === void 0 ? 0 : -Math.max(0, Date.now() + clock.current - at), [at, clock]);
+    const animationName = (0, import_react25.useMemo)(() => id ? `battle-impact-${++sequence.current % 2 ? "a" : "b"}` : void 0, [id]);
+    const delay = (0, import_react25.useMemo)(() => at === void 0 ? 0 : -Math.max(0, Date.now() + clock.current - at), [at, clock]);
     return {
       "data-impact-id": id,
       "data-shake-strength": hit ? impactShakeStrength(hit, boss) : void 0,
       style: { animationName, animationDelay: `${delay}ms`, "--impact-distance": `${hit ? impactShakeStrength(hit, boss) : 0}px` }
     };
   }
-  var import_react28;
+  var import_react25;
   var init_useImpactShake = __esm({
     "src/TypingBoss/useImpactShake.ts"() {
       init_define_process_env();
-      import_react28 = __toESM(require_react());
+      import_react25 = __toESM(require_react());
       init_CombatCharacter();
       init_combatAnimation();
       init_impactShake();
@@ -61404,16 +59968,16 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/DragonBattleEnding.tsx
   function dragonEnding(session) {
-    if (["kraken", "giantSandWyrm"].includes(session.boss.id)) return null;
+    if (["kraken", "giantSandWyrm", "ladyOfRot"].includes(session.boss.id)) return null;
     const kind = session.status === "defeat" ? "blast" : session.status === "victory" && session.boss.hp <= 0 ? "collapse" : null;
     const at = session.closedAt ? Date.parse(session.closedAt) : NaN;
     return kind && Number.isFinite(at) ? { kind, at, duration: kind === "blast" ? DRAGON_FINISH_MS : DRAGON_COLLAPSE_MS } : null;
   }
   function useDragonEnding(session) {
-    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react29.useState)(0);
+    const clock = useCombatClock(session.serverNow), [, redraw] = (0, import_react26.useState)(0);
     const ending = dragonEnding(session), deadline = ending ? ending.at + ending.duration : 0;
     const now = Date.now() + clock.current;
-    (0, import_react29.useEffect)(() => {
+    (0, import_react26.useEffect)(() => {
       if (!deadline || deadline <= Date.now() + clock.current) return;
       const timer = setTimeout(() => redraw((value) => value + 1), deadline - Date.now() - clock.current + 8);
       return () => clearTimeout(timer);
@@ -61433,10 +59997,10 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return { id: `party-ko:${session.id}:${session.closedAt || ""}`, state: "defeated", at: 0, duration: 0 };
   }
   function DragonVictoryBlast({ at, now, bossPoint }) {
-    const timing = (0, import_react29.useRef)({ at, delay: -Math.max(0, now - at) });
+    const timing = (0, import_react26.useRef)({ at, delay: -Math.max(0, now - at) });
     if (timing.current.at !== at) timing.current = { at, delay: -Math.max(0, now - at) };
     const delay = timing.current.delay;
-    return /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(
       "div",
       {
         className: "dragon-victory-blast",
@@ -61445,97 +60009,97 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         "aria-label": "The dragon unleashes a final fire blast. The party falls in slow motion.",
         style: { "--finisher-delay": `${delay}ms`, "--blast-origin-x": `${bossPoint.x - 7}%`, "--blast-origin-y": `${bossPoint.y + 6}%` },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("div", { className: "dragon-blast-flash" }),
-          /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)("div", { className: "dragon-blast-cone", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("i", {})
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("div", { className: "dragon-blast-flash" }),
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)("div", { className: "dragon-blast-cone", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("i", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("i", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("i", {})
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("div", { className: "dragon-blast-shockwave" }),
-          Array.from({ length: 24 }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("i", { className: "dragon-blast-ember", style: { "--ember-x": `${7 + index * 37 % 75}%`, "--ember-y": `${35 + index * 17 % 55}%`, "--ember-turn": `${index * 29}deg` } }, index)),
-          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("strong", { className: "dragon-blast-ko", children: "PARTY K.O." })
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("div", { className: "dragon-blast-shockwave" }),
+          Array.from({ length: 24 }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("i", { className: "dragon-blast-ember", style: { "--ember-x": `${7 + index * 37 % 75}%`, "--ember-y": `${35 + index * 17 % 55}%`, "--ember-turn": `${index * 29}deg` } }, index)),
+          /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("strong", { className: "dragon-blast-ko", children: "PARTY K.O." })
         ]
       }
     );
   }
-  var import_react29, import_jsx_runtime99, DRAGON_FINISH_MS, DRAGON_COLLAPSE_MS;
+  var import_react26, import_jsx_runtime95, DRAGON_FINISH_MS, DRAGON_COLLAPSE_MS;
   var init_DragonBattleEnding = __esm({
     "src/TypingBoss/DragonBattleEnding.tsx"() {
       init_define_process_env();
-      import_react29 = __toESM(require_react());
+      import_react26 = __toESM(require_react());
       init_CombatCharacter();
       init_dragonBattleEnding();
-      import_jsx_runtime99 = __toESM(require_jsx_runtime());
+      import_jsx_runtime95 = __toESM(require_jsx_runtime());
       DRAGON_FINISH_MS = 4200;
       DRAGON_COLLAPSE_MS = 1800;
     }
   });
 
   // node_modules/@mui/icons-material/esm/AutoFixHigh.js
-  var import_jsx_runtime100, AutoFixHigh_default;
+  var import_jsx_runtime96, AutoFixHigh_default;
   var init_AutoFixHigh = __esm({
     "node_modules/@mui/icons-material/esm/AutoFixHigh.js"() {
       "use client";
       init_define_process_env();
       init_createSvgIcon2();
-      import_jsx_runtime100 = __toESM(require_jsx_runtime());
-      AutoFixHigh_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime100.jsx)("path", {
+      import_jsx_runtime96 = __toESM(require_jsx_runtime());
+      AutoFixHigh_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime96.jsx)("path", {
         d: "M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a.996.996 0 0 0-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41zm-1.03 5.49-2.12-2.12 2.44-2.44 2.12 2.12z"
       }), "AutoFixHigh");
     }
   });
 
   // node_modules/@mui/icons-material/esm/Bolt.js
-  var import_jsx_runtime101, Bolt_default;
+  var import_jsx_runtime97, Bolt_default;
   var init_Bolt = __esm({
     "node_modules/@mui/icons-material/esm/Bolt.js"() {
       "use client";
       init_define_process_env();
       init_createSvgIcon2();
-      import_jsx_runtime101 = __toESM(require_jsx_runtime());
-      Bolt_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", {
+      import_jsx_runtime97 = __toESM(require_jsx_runtime());
+      Bolt_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime97.jsx)("path", {
         d: "M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66s.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21"
       }), "Bolt");
     }
   });
 
   // node_modules/@mui/icons-material/esm/ExpandMore.js
-  var import_jsx_runtime102, ExpandMore_default;
+  var import_jsx_runtime98, ExpandMore_default;
   var init_ExpandMore = __esm({
     "node_modules/@mui/icons-material/esm/ExpandMore.js"() {
       "use client";
       init_define_process_env();
       init_createSvgIcon2();
-      import_jsx_runtime102 = __toESM(require_jsx_runtime());
-      ExpandMore_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime102.jsx)("path", {
+      import_jsx_runtime98 = __toESM(require_jsx_runtime());
+      ExpandMore_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime98.jsx)("path", {
         d: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
       }), "ExpandMore");
     }
   });
 
   // node_modules/@mui/icons-material/esm/Favorite.js
-  var import_jsx_runtime103, Favorite_default;
+  var import_jsx_runtime99, Favorite_default;
   var init_Favorite = __esm({
     "node_modules/@mui/icons-material/esm/Favorite.js"() {
       "use client";
       init_define_process_env();
       init_createSvgIcon2();
-      import_jsx_runtime103 = __toESM(require_jsx_runtime());
-      Favorite_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime103.jsx)("path", {
+      import_jsx_runtime99 = __toESM(require_jsx_runtime());
+      Favorite_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime99.jsx)("path", {
         d: "m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"
       }), "Favorite");
     }
   });
 
   // node_modules/@mui/icons-material/esm/Shield.js
-  var import_jsx_runtime104, Shield_default;
+  var import_jsx_runtime100, Shield_default;
   var init_Shield = __esm({
     "node_modules/@mui/icons-material/esm/Shield.js"() {
       "use client";
       init_define_process_env();
       init_createSvgIcon2();
-      import_jsx_runtime104 = __toESM(require_jsx_runtime());
-      Shield_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime104.jsx)("path", {
+      import_jsx_runtime100 = __toESM(require_jsx_runtime());
+      Shield_default = createSvgIcon(/* @__PURE__ */ (0, import_jsx_runtime100.jsx)("path", {
         d: "M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"
       }), "Shield");
     }
@@ -61551,6 +60115,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   function combatFeedback(projectile) {
     const amount = combatNumber(projectile.amount || 0);
     const blocked = projectile.blockedAmount || 0;
+    if (projectile.bossAttack === "sleepSpore" && projectile.result === "hit") return { color: "#5eead4", label: "ASLEEP" };
     if (projectile.evadeType === "secondWind") return { color: COMBAT_COLORS.dodge, label: "SECOND WIND \xB7 PROTECTED" };
     if (projectile.evadeType === "prone") return { color: COMBAT_COLORS.dodge, label: "PRONE \xB7 NO DAMAGE" };
     if (projectile.evadeType === "dodge" || projectile.result === "evade") return { color: COMBAT_COLORS.dodge, label: "DODGED!" };
@@ -61594,18 +60159,19 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/ProjectileMotion.tsx
   function ProjectileMotion({ projectile, from: from2, to, art, serverOffset, labelOffset = 0, showName = false, hitPoint, targetOffscreen = false }) {
-    const flight = (0, import_react30.useRef)(null);
-    const fireGradient = import_react30.default.useId().replace(/:/g, "");
-    const offset = (0, import_react30.useRef)(serverOffset);
-    const [, redraw] = (0, import_react30.useState)(0);
+    const flight = (0, import_react27.useRef)(null);
+    const fireGradient = import_react27.default.useId().replace(/:/g, "");
+    const offset = (0, import_react27.useRef)(serverOffset);
+    const [, redraw] = (0, import_react27.useState)(0);
     const now = Date.now() + offset.current;
     const flying = projectile.result === "pending" && now < projectile.impactAt;
     const launched = now >= projectile.startedAt;
     const visibleHit = projectile.resolvedAt && now - projectile.resolvedAt < 2200;
-    const melee = projectile.bossAttack === "bite" || projectile.bossAttack === "tailWhip" || projectile.bossAttack === "tentacleStrike" || projectile.bossAttack === "tentacleSweep";
+    const rot = projectile.bossId === "ladyOfRot" && projectile.kind === "boss";
+    const melee = projectile.bossAttack === "claw" || projectile.bossAttack === "bite" || projectile.bossAttack === "tailWhip" || projectile.bossAttack === "tentacleStrike" || projectile.bossAttack === "tentacleSweep";
     const water = projectile.bossAttack === "tidalWave";
     const goldenShield = projectile.moveId === "goldShield";
-    (0, import_react30.useEffect)(() => {
+    (0, import_react27.useEffect)(() => {
       const elapsed = Date.now() + offset.current - projectile.startedAt;
       const duration2 = projectile.impactAt - projectile.startedAt;
       const animation = flight.current?.animate?.([
@@ -61616,7 +60182,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       return () => animation?.cancel();
     }, [from2.x, from2.y, to.x, to.y, projectile.startedAt, projectile.impactAt]);
     const nextWake = projectile.resolvedAt ? projectile.resolvedAt + 2200 : !launched ? projectile.startedAt : projectile.impactAt;
-    (0, import_react30.useEffect)(() => {
+    (0, import_react27.useEffect)(() => {
       const timer = setTimeout(() => redraw((value) => value + 1), Math.max(0, nextWake - Date.now() - offset.current) + 10);
       return () => clearTimeout(timer);
     }, [nextWake]);
@@ -61626,8 +60192,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const crit = projectile.critical && amount > 0 && !["miss", "evade"].includes(projectile.result);
     const hitAge = projectile.resolvedAt ? Math.max(0, now - projectile.resolvedAt) : 0;
     const angle = Math.atan2(to.y - from2.y, to.x - from2.x) * 180 / Math.PI;
-    return /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-      flying && projectile.kind === "boss" && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+      flying && projectile.kind === "boss" && /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(
         "div",
         {
           className: `dragon-target-warning dragon-target-${projectile.bossAttack || "fireball"}`,
@@ -61635,24 +60201,29 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${Math.max(0, now - projectile.startedAt)}ms` }
         }
       ),
-      flying && launched && projectile.bossAttack === "flamethrower" && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("svg", { className: "dragon-breath-stream", "data-testid": "dragon-breath-stream", "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("linearGradient", { id: fireGradient, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("stop", { stopColor: "#fff7c2" }),
-          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("stop", { offset: ".35", stopColor: "#fbbf24" }),
-          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("stop", { offset: "1", stopColor: "#ef4444", stopOpacity: ".1" })
+      flying && launched && projectile.bossAttack === "flamethrower" && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("svg", { className: "dragon-breath-stream", "data-testid": "dragon-breath-stream", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("linearGradient", { id: fireGradient, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("stop", { stopColor: "#fff7c2" }),
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("stop", { offset: ".35", stopColor: "#fbbf24" }),
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("stop", { offset: "1", stopColor: "#ef4444", stopOpacity: ".1" })
         ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("line", { x1: `${from2.x}%`, y1: `${from2.y}%`, x2: `${to.x}%`, y2: `${to.y}%`, stroke: `url(#${fireGradient})`, strokeWidth: "28", strokeLinecap: "round" }),
-        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("line", { x1: `${from2.x}%`, y1: `${from2.y}%`, x2: `${to.x}%`, y2: `${to.y}%`, stroke: "#fff4bc", strokeWidth: "7", strokeLinecap: "round" })
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("line", { x1: `${from2.x}%`, y1: `${from2.y}%`, x2: `${to.x}%`, y2: `${to.y}%`, stroke: `url(#${fireGradient})`, strokeWidth: "28", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("line", { x1: `${from2.x}%`, y1: `${from2.y}%`, x2: `${to.x}%`, y2: `${to.y}%`, stroke: "#fff4bc", strokeWidth: "7", strokeLinecap: "round" })
       ] }),
-      water && flying && launched && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("div", { className: "kraken-tidal-wave", "aria-hidden": "true", style: { left: `${Math.min(from2.x, to.x)}%`, top: `${Math.min(from2.y, to.y)}%`, width: `${Math.max(12, Math.abs(to.x - from2.x))}%`, animationDuration: `${projectile.impactAt - projectile.startedAt}ms`, animationDelay: `-${Math.max(0, now - projectile.startedAt)}ms` }, children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("svg", { viewBox: "0 0 240 75", children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M0 55Q25 5 55 40T110 35T165 30T240 40V75H0Z", fill: "#0e7490aa", stroke: "#67e8f9", strokeWidth: "3" }) }) }),
-      !melee && !water && !goldenShield && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("div", { ref: flight, className: "boss-projectile", style: { visibility: flying && launched ? "visible" : "hidden", transform: `translate(${to.x}%, ${to.y}%)` }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { className: "boss-projectile-art", children: [
-        projectile.kind === "boss" && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { className: "dragon-fire-trail", style: { transform: `rotate(${angle}deg)` }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("i", {}),
-          /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("b", {})
+      water && flying && launched && /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("div", { className: "kraken-tidal-wave", "aria-hidden": "true", style: { left: `${Math.min(from2.x, to.x)}%`, top: `${Math.min(from2.y, to.y)}%`, width: `${Math.max(12, Math.abs(to.x - from2.x))}%`, animationDuration: `${projectile.impactAt - projectile.startedAt}ms`, animationDelay: `-${Math.max(0, now - projectile.startedAt)}ms` }, children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("svg", { viewBox: "0 0 240 75", children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M0 55Q25 5 55 40T110 35T165 30T240 40V75H0Z", fill: "#0e7490aa", stroke: "#67e8f9", strokeWidth: "3" }) }) }),
+      rot && flying && launched && (projectile.bossAttack === "sporeWave" || projectile.bossAttack === "sleepSpore") && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("svg", { className: "dragon-breath-stream", "data-testid": "rot-spore-wave", "aria-hidden": "true", style: { filter: "drop-shadow(0 0 7px #2dd4bf)", animationDuration: `${projectile.impactAt - projectile.startedAt}ms`, animationDelay: `-${Math.max(0, now - projectile.startedAt)}ms` }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("line", { x1: `${from2.x}%`, y1: `${from2.y}%`, x2: `${to.x}%`, y2: `${to.y}%`, stroke: "#5eead444", strokeWidth: "42", strokeLinecap: "round" }),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("line", { x1: `${from2.x}%`, y1: `${from2.y}%`, x2: `${to.x}%`, y2: `${to.y}%`, stroke: "#b1ffe7", strokeWidth: "6", strokeDasharray: "2 17", strokeLinecap: "round" })
+      ] }),
+      !melee && !water && !goldenShield && /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("div", { ref: flight, className: "boss-projectile", style: { visibility: flying && launched ? "visible" : "hidden", transform: `translate(${to.x}%, ${to.y}%)` }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("div", { className: "boss-projectile-art", children: [
+        projectile.kind === "boss" && !rot && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("div", { className: "dragon-fire-trail", style: { transform: `rotate(${angle}deg)` }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("b", {})
         ] }),
-        art ? /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("img", { src: art.src, alt: "", draggable: false, style: { width: art.size, height: art.size, objectFit: "contain", imageRendering: "pixelated", transform: `rotate(${angle}deg) scale(${projectile.moveId === "strong" ? 1.2 : 1})`, filter: `drop-shadow(0 0 7px ${art.glow})` } }) : /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("div", { style: { width: 20, height: 20, background: color2, borderRadius: "50%" } })
+        rot ? /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("div", { className: "rot-spore-orb", "data-testid": "rot-spore-projectile" }) : art ? /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("img", { src: art.src, alt: "", draggable: false, style: { width: art.size, height: art.size, objectFit: "contain", imageRendering: "pixelated", transform: `rotate(${angle}deg) scale(${projectile.moveId === "strong" ? 1.2 : 1})`, filter: `drop-shadow(0 0 7px ${art.glow})` } }) : /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("div", { style: { width: 20, height: 20, background: color2, borderRadius: "50%" } })
       ] }) }),
-      visibleHit && projectile.kind === "boss" && !dodged && hitAge < 850 && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(
+      rot && visibleHit && !dodged && hitAge < 900 && (melee ? /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("svg", { "data-testid": "rot-claw-impact", className: "rot-claw-slash", style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` }, viewBox: "0 0 80 70", fill: "none", stroke: "currentColor", strokeWidth: "4", children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M12 60Q25 32 57 8M27 65Q40 35 67 13M43 67Q55 39 76 23" }) }) : /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("div", { "data-testid": "rot-spore-impact", className: "rot-spore-cloud", style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms`, width: projectile.bossAttack === "sporeWave" ? 240 : 150 }, children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("i", {}) })),
+      visibleHit && !rot && projectile.kind === "boss" && !dodged && hitAge < 850 && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(
         "div",
         {
           "data-testid": "dragon-player-impact",
@@ -61660,14 +60231,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           className: `dragon-player-impact dragon-impact-${projectile.bossAttack || "fireball"}${projectile.blockedAmount ? " dragon-impact-blocked" : ""}`,
           style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("b", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("em", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("span", {})
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("i", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("b", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("em", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("span", {})
           ]
         }
       ),
-      visibleHit && goldenShield && hitAge < 900 && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(
+      visibleHit && goldenShield && hitAge < 900 && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(
         "svg",
         {
           className: "boss-golden-shield",
@@ -61675,75 +60246,75 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           "aria-hidden": "true",
           style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M50 6Q69 19 91 22V51Q91 79 50 102Q9 79 9 51V22Q31 19 50 6Z", fill: "#60a5fa50", stroke: COMBAT_COLORS.shield, strokeWidth: "5" }),
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M50 17Q65 27 80 30V51Q80 72 50 91Q20 72 20 51V30Q35 27 50 17Z", fill: "none", stroke: "#dbeafe", strokeWidth: "2" }),
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M50 32L55 48L70 53L55 58L50 75L45 58L30 53L45 48Z", fill: "#eff6ff" })
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M50 6Q69 19 91 22V51Q91 79 50 102Q9 79 9 51V22Q31 19 50 6Z", fill: "#60a5fa50", stroke: COMBAT_COLORS.shield, strokeWidth: "5" }),
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M50 17Q65 27 80 30V51Q80 72 50 91Q20 72 20 51V30Q35 27 50 17Z", fill: "none", stroke: "#dbeafe", strokeWidth: "2" }),
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M50 32L55 48L70 53L55 58L50 75L45 58L30 53L45 48Z", fill: "#eff6ff" })
           ]
         }
       ),
-      visibleHit && melee && hitAge < 420 && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+      visibleHit && !rot && melee && hitAge < 420 && /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(
         "div",
         {
           className: `boss-melee-effect ${projectile.bossId === "kraken" ? "kraken-tentacle-impact " : ""}${projectile.bossAttack === "bite" ? "boss-bite-effect" : "boss-tail-effect"}`,
           "aria-hidden": "true",
           style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` },
-          children: projectile.bossId === "kraken" ? /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("svg", { "data-testid": "kraken-tentacle-impact", viewBox: "0 0 100 80", fill: "none", strokeLinecap: "round", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M6 66Q23 72 37 47T80 19Q98 18 86 32", stroke: "#7c3aed", strokeWidth: "13" }),
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M6 66Q23 72 37 47T80 19Q98 18 86 32", stroke: "#5eead4", strokeWidth: "3", strokeDasharray: "2 7" }),
-            projectile.bossAttack === "tentacleSweep" && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M8 36Q30 49 55 29T91 8M19 77Q47 69 63 49T95 39", stroke: "#8b5cf6", strokeWidth: "10" }),
-              /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M8 36Q30 49 55 29T91 8M19 77Q47 69 63 49T95 39", stroke: "#67e8f9", strokeWidth: "2", strokeDasharray: "2 6" })
+          children: projectile.bossId === "kraken" ? /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("svg", { "data-testid": "kraken-tentacle-impact", viewBox: "0 0 100 80", fill: "none", strokeLinecap: "round", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M6 66Q23 72 37 47T80 19Q98 18 86 32", stroke: "#7c3aed", strokeWidth: "13" }),
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M6 66Q23 72 37 47T80 19Q98 18 86 32", stroke: "#5eead4", strokeWidth: "3", strokeDasharray: "2 7" }),
+            projectile.bossAttack === "tentacleSweep" && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(import_jsx_runtime101.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M8 36Q30 49 55 29T91 8M19 77Q47 69 63 49T95 39", stroke: "#8b5cf6", strokeWidth: "10" }),
+              /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M8 36Q30 49 55 29T91 8M19 77Q47 69 63 49T95 39", stroke: "#67e8f9", strokeWidth: "2", strokeDasharray: "2 6" })
             ] })
-          ] }) : projectile.bossAttack === "bite" ? /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("svg", { viewBox: "0 0 92 80", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { className: "boss-bite-upper", d: "M4 33Q46 2 88 33L81 46L72 34L65 49L55 35L46 49L36 35L27 49L19 34L11 46Z" }),
-            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { className: "boss-bite-lower", d: "M4 57Q46 88 88 57L81 44L72 56L65 41L55 55L46 41L36 55L27 41L19 56L11 44Z" })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("svg", { viewBox: "0 0 100 76", children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("path", { d: "M4 66Q50 58 93 11M13 72Q61 62 96 24M3 52Q45 47 76 15", fill: "none", stroke: "#fde68a", strokeWidth: "4", strokeLinecap: "round" }) })
+          ] }) : projectile.bossAttack === "bite" ? /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("svg", { viewBox: "0 0 92 80", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { className: "boss-bite-upper", d: "M4 33Q46 2 88 33L81 46L72 34L65 49L55 35L46 49L36 35L27 49L19 34L11 46Z" }),
+            /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { className: "boss-bite-lower", d: "M4 57Q46 88 88 57L81 44L72 56L65 41L55 55L46 41L36 55L27 41L19 56L11 44Z" })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("svg", { viewBox: "0 0 100 76", children: /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("path", { d: "M4 66Q50 58 93 11M13 72Q61 62 96 24M3 52Q45 47 76 15", fill: "none", stroke: "#fde68a", strokeWidth: "4", strokeLinecap: "round" }) })
         }
       ),
-      visibleHit && crit && hitAge < 600 && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { "aria-hidden": "true", "data-testid": "critical-impact-flash", className: "boss-crit-impact", style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("i", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("b", {})
+      visibleHit && crit && hitAge < 600 && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("div", { "aria-hidden": "true", "data-testid": "critical-impact-flash", className: "boss-crit-impact", style: { left: `${to.x}%`, top: `${to.y}%`, animationDelay: `-${hitAge}ms` }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("b", {})
       ] }),
-      visibleHit && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { className: `boss-impact${projectile.promoted ? " boss-impact-promoted" : ""}${crit ? " boss-impact-crit" : ""}`, style: { left: `${(hitPoint || to).x}%`, top: `${(hitPoint || to).y + labelOffset}%`, zIndex: 10, color: color2, animationDelay: `-${hitAge}ms` }, children: [
-        crit && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("span", { className: "boss-crit-label", children: "CRIT!" }),
+      visibleHit && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("div", { className: `boss-impact${projectile.promoted ? " boss-impact-promoted" : ""}${crit ? " boss-impact-crit" : ""}`, style: { left: `${(hitPoint || to).x}%`, top: `${(hitPoint || to).y + labelOffset}%`, zIndex: 10, color: color2, animationDelay: `-${hitAge}ms` }, children: [
+        crit && /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("span", { className: "boss-crit-label", children: "CRIT!" }),
         showName && projectile.kind === "damage" && `${projectile.sourceName || "Player"} `,
         label,
         projectile.moveId === "strong" && !dodged && " \u2605",
-        targetOffscreen && /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("span", { className: "boss-impact-recipient", children: [
+        targetOffscreen && /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("span", { className: "boss-impact-recipient", children: [
           "\u2192 ",
           projectile.targetName || "Ally"
         ] }),
-        !!projectile.blockedAmount && amount > 0 && !dodged && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("span", { className: "boss-impact-blocked", style: { color: COMBAT_COLORS.shield }, children: "BLOCKED" })
+        !!projectile.blockedAmount && amount > 0 && !dodged && /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("span", { className: "boss-impact-blocked", style: { color: COMBAT_COLORS.shield }, children: "BLOCKED" })
       ] })
     ] });
   }
-  var import_react30, import_jsx_runtime105;
+  var import_react27, import_jsx_runtime101;
   var init_ProjectileMotion = __esm({
     "src/TypingBoss/ProjectileMotion.tsx"() {
       init_define_process_env();
-      import_react30 = __toESM(require_react());
+      import_react27 = __toESM(require_react());
       init_continuousBattle();
       init_combatFeedback();
-      import_jsx_runtime105 = __toESM(require_jsx_runtime());
+      import_jsx_runtime101 = __toESM(require_jsx_runtime());
     }
   });
 
   // src/TypingBoss/AttackProgress.tsx
   function usePublishAttackProgress(sessionId, credentials, active) {
     const actor = credentials.hostToken ? "boss" : credentials.code || "";
-    const latest2 = (0, import_react31.useRef)(null);
-    const timer = (0, import_react31.useRef)(null);
-    const sending = (0, import_react31.useRef)(false);
-    const lastSent = (0, import_react31.useRef)(0);
-    const live = (0, import_react31.useRef)(active);
-    const auth = (0, import_react31.useRef)(credentials);
+    const latest2 = (0, import_react28.useRef)(null);
+    const timer = (0, import_react28.useRef)(null);
+    const sending = (0, import_react28.useRef)(false);
+    const lastSent = (0, import_react28.useRef)(0);
+    const live = (0, import_react28.useRef)(active);
+    const auth = (0, import_react28.useRef)(credentials);
     auth.current = credentials;
     live.current = active;
-    (0, import_react31.useEffect)(() => () => {
+    (0, import_react28.useEffect)(() => () => {
       live.current = false;
       if (timer.current) clearTimeout(timer.current);
     }, []);
-    (0, import_react31.useEffect)(() => {
+    (0, import_react28.useEffect)(() => {
       live.current = active;
       if (!active) {
         latest2.current = null;
@@ -61751,7 +60322,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         timer.current = null;
       }
     }, [active]);
-    const publish = (0, import_react31.useCallback)((wordIndex, characters2, progress, released) => {
+    const publish = (0, import_react28.useCallback)((wordIndex, characters2, progress, released) => {
       window.dispatchEvent(new CustomEvent(EVENT2, { detail: { key: `${sessionId}:${actor}`, progress } }));
       if (released) {
         latest2.current = null;
@@ -61783,8 +60354,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return publish;
   }
   function AttackProgressBar({ sessionId, actor, progress = 0, label, compact = false, dense = false }) {
-    const [local, setLocal] = (0, import_react31.useState)(null);
-    (0, import_react31.useEffect)(() => {
+    const [local, setLocal] = (0, import_react28.useState)(null);
+    (0, import_react28.useEffect)(() => {
       setLocal(null);
       const update = (event) => {
         const detail = event.detail;
@@ -61793,7 +60364,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       window.addEventListener(EVENT2, update);
       return () => window.removeEventListener(EVENT2, update);
     }, [actor, sessionId]);
-    return /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Box_default, { sx: { mb: dense ? 0.25 : 0.5 }, title: `${label}: ${Math.round(local ?? progress)}%`, children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(Box_default, { sx: { mb: dense ? 0.25 : 0.5 }, title: `${label}: ${Math.round(local ?? progress)}%`, children: /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(
       LinearProgress_default,
       {
         "aria-label": label,
@@ -61803,14 +60374,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       }
     ) });
   }
-  var import_react31, import_jsx_runtime106, EVENT2;
+  var import_react28, import_jsx_runtime102, EVENT2;
   var init_AttackProgress = __esm({
     "src/TypingBoss/AttackProgress.tsx"() {
       init_define_process_env();
-      import_react31 = __toESM(require_react());
+      import_react28 = __toESM(require_react());
       init_material();
       init_api();
-      import_jsx_runtime106 = __toESM(require_jsx_runtime());
+      import_jsx_runtime102 = __toESM(require_jsx_runtime());
       EVENT2 = "typing-boss-local-progress";
     }
   });
@@ -61818,6 +60389,21 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   // src/TypingBoss/promotion.css
   var init_promotion2 = __esm({
     "src/TypingBoss/promotion.css"() {
+    }
+  });
+
+  // src/TypingBoss/SleepStatus.tsx
+  function sleepPose(player) {
+    return player.sleeping ? { state: "defeated", id: `sleep:${player.sleepAt}`, at: player.sleepAt || 0, duration: 0 } : void 0;
+  }
+  function SleepStatus() {
+    return /* @__PURE__ */ (0, import_jsx_runtime103.jsx)("span", { className: "rot-sleep-status", role: "status", "aria-label": "Asleep \u2014 keep typing to wake up", children: "Zzz" });
+  }
+  var import_jsx_runtime103;
+  var init_SleepStatus = __esm({
+    "src/TypingBoss/SleepStatus.tsx"() {
+      init_define_process_env();
+      import_jsx_runtime103 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -61843,6 +60429,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   }
   function wordReward(before, after, word, correct, color2) {
     const base = { id: before.nextWord, word, correct };
+    if ((before.sleepTurns || 0) > 0) return { ...base, label: (0, import_proportionalRules.typingWord)(before).summonSlot !== void 0 ? "Zombie strikes" : "Letters stored \xB7 keep typing", color: "#2dd4bf", bonus: false };
     if ((0, import_proportionalRules.typingWord)(before).summonSlot !== void 0) return { ...base, label: correct ? "Zombie attacks!" : "Summon word missed", color: "#71952c", bonus: false };
     if (!correct) return { ...base, label: "Entered \xB7 no bonus", color: "#94a3b8", bonus: false };
     if (color2 === "gold") return { ...base, label: "Special charged!", color: "#fde047", bonus: true };
@@ -61891,6 +60478,1591 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }
   });
 
+  // src/TypingBoss/BossFormSprite.tsx
+  function BossFormSprite({ boss, pose, width: width2, clock, cast, inspectFrame }) {
+    const [, tick] = (0, import_react29.useState)(0), now = Date.now() + (clock?.current || 0), action = pose.action || pose;
+    const wyrm = boss.id === "giantSandWyrm", form = wyrm ? boss.formStage === 0 ? "duneling" : "dunereaver" : boss.formStage === 0 ? "tidelet" : "stormcoil";
+    const visual = wyrm ? wyrmVisual(boss, pose, now) : null;
+    let row = visual?.row ?? (pose.state === "death" || pose.state === "defeated" ? 11 : pose.hurtTier ? pose.hurtTier === "critical" ? 10 : pose.hurtTier === "power" ? 9 : 8 : cast && now < cast.until ? 4 : action.krakenAttack === "tentacleSweep" ? 2 : action.krakenAttack === "tidalWave" ? 3 : action.state === "bite" ? 1 : action.state === "tailWhip" ? 2 : action.state === "weakAttack" || action.state === "strongAttack" ? 3 : 0);
+    const at = visual?.at || cast?.at || pose.at, duration2 = visual?.duration || (cast ? cast.until - cast.at : pose.duration) || 1500;
+    const end = visual?.deadline ?? (row !== 0 && row !== 11 ? at + duration2 : void 0);
+    (0, import_react29.useEffect)(() => {
+      if (end === void 0 || inspectFrame !== void 0) return;
+      const timer = setTimeout(() => tick((v) => v + 1), Math.max(1, end - Date.now() - (clock?.current || 0)) + 8);
+      return () => clearTimeout(timer);
+    }, [end, clock, inspectFrame]);
+    if (!wyrm && row !== 11 && now >= at + duration2 && inspectFrame === void 0) row = 0;
+    const held = pose.state === "defeated" || visual?.held, frame = inspectFrame === void 0 ? held ? 5 : void 0 : Math.min(5, Math.max(0, inspectFrame));
+    return /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(Box_default, { "data-testid": "boss-form-animation", "data-form": form, "data-row": row, className: wyrm ? `wyrm-sprite wyrm-${visual?.state}` : `wyrm-sprite ${pose.state === "dodge" ? "wyrm-dodge" : pose.state === "block" ? "wyrm-block" : ""}`, sx: { width: width2, aspectRatio: "1", position: "relative" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("span", { className: "wyrm-motion", style: { animationDelay: `-${Math.max(0, now - at)}ms` }, children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("span", { className: "wyrm-frames", style: { backgroundImage: `url("${""}/assets/typing-boss/forms/${form}.webp")`, backgroundPositionY: `${row / 11 * 100}%`, backgroundPositionX: frame === void 0 ? void 0 : `${frame / 5 * 100}%`, animationName: frame === void 0 ? void 0 : "none", animationDuration: `${row === 0 ? 1500 : duration2}ms`, animationIterationCount: row === 0 ? "infinite" : 1, animationDelay: row === 0 ? "0ms" : `-${Math.max(0, now - at)}ms` } }, `${row}:${at}`) }),
+      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(CombatEffects, { pose, clock: clock || { current: 0 } })
+    ] });
+  }
+  var import_react29, import_jsx_runtime104;
+  var init_BossFormSprite = __esm({
+    "src/TypingBoss/BossFormSprite.tsx"() {
+      init_define_process_env();
+      import_react29 = __toESM(require_react());
+      init_material();
+      init_WyrmVisuals();
+      init_CombatCharacter();
+      init_wyrm();
+      import_jsx_runtime104 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/dragonAnimation.ts
+  function dragonSpriteAction(pose) {
+    if (pose.action?.state === "flamethrower") return pose.action;
+    if (pose.state === "flamethrower") return pose;
+    if (pose.hurtTier === "power" || pose.hurtTier === "critical") return void 0;
+    if (pose.action && DRAGON_ATTACK_ROWS[pose.action.state] !== void 0) return pose.action;
+    return DRAGON_ATTACK_ROWS[pose.state] !== void 0 ? pose : void 0;
+  }
+  function dragonSpriteDelay(at, duration2, now) {
+    return -Math.max(0, Math.min(duration2, now - at));
+  }
+  var DRAGON_ATTACK_ROWS;
+  var init_dragonAnimation = __esm({
+    "src/TypingBoss/dragonAnimation.ts"() {
+      init_define_process_env();
+      DRAGON_ATTACK_ROWS = {
+        bite: 0,
+        weakAttack: 1,
+        strongAttack: 1,
+        tailWhip: 2,
+        flamethrower: 3
+      };
+    }
+  });
+
+  // src/TypingBoss/dragonRegistration.ts
+  var registration3, dragonRegistration_default;
+  var init_dragonRegistration = __esm({
+    "src/TypingBoss/dragonRegistration.ts"() {
+      init_define_process_env();
+      registration3 = {
+        "infernalDragon": {
+          "cell": 256,
+          "camera": {
+            "size": 261,
+            "left": 9.945521650000046,
+            "top": -22.460000000000008
+          },
+          "rows": [
+            [
+              {
+                "scaleX": 1,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9814815,
+                "x": 5.2037037,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9464286,
+                "x": 12.2142857,
+                "y": 0
+              },
+              {
+                "scaleX": 1.06,
+                "x": 1.16,
+                "y": -1
+              },
+              {
+                "scaleX": 1.0392157,
+                "x": 1.4509804,
+                "y": 0
+              },
+              {
+                "scaleX": 1.1777778,
+                "x": -11.0888889,
+                "y": -1
+              }
+            ],
+            [
+              {
+                "scaleX": 1.06,
+                "x": -4.14,
+                "y": -1
+              },
+              {
+                "scaleX": 1.0927835,
+                "x": -3.1237113,
+                "y": -1
+              },
+              {
+                "scaleX": 1.1276596,
+                "x": -3.1702128,
+                "y": -1
+              },
+              {
+                "scaleX": 1.1397849,
+                "x": -8.5053763,
+                "y": -1
+              },
+              {
+                "scaleX": 1.1397849,
+                "x": -5.0860215,
+                "y": -1
+              },
+              {
+                "scaleX": 1.1397849,
+                "x": -5.0860215,
+                "y": 0
+              }
+            ],
+            [
+              {
+                "scaleX": 0.9814815,
+                "x": -10.5,
+                "y": -7
+              },
+              {
+                "scaleX": 0.9137931,
+                "x": 10.5172414,
+                "y": -9
+              },
+              {
+                "scaleX": 0.8833333,
+                "x": 30.1333333,
+                "y": -9
+              },
+              {
+                "scaleX": 0.9222222,
+                "x": -0.1666667,
+                "y": -8
+              },
+              {
+                "scaleX": 0.9611111,
+                "x": 15.1777778,
+                "y": -9
+              },
+              {
+                "scaleX": 1,
+                "x": 19,
+                "y": -7
+              }
+            ],
+            [
+              {
+                "scaleX": 1.0095238,
+                "x": -12.7714286,
+                "y": -7
+              },
+              {
+                "scaleX": 1.0192308,
+                "x": 5.8076923,
+                "y": -8
+              },
+              {
+                "scaleX": 0.9814815,
+                "x": 19.9259259,
+                "y": -7
+              },
+              {
+                "scaleX": 0.9724771,
+                "x": -9.7706422,
+                "y": -8
+              },
+              {
+                "scaleX": 0.9636364,
+                "x": 3.4727273,
+                "y": -8
+              },
+              {
+                "scaleX": 0.9814815,
+                "x": 17.962963,
+                "y": -9
+              }
+            ]
+          ]
+        },
+        "cindermaw": {
+          "cell": 256,
+          "camera": {
+            "size": 227,
+            "left": 18.85711384999999,
+            "top": 3.780000000000001
+          },
+          "rows": [
+            [
+              {
+                "scaleX": 1,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "scaleX": 0.91,
+                "x": 23.57,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9578947,
+                "x": 21.9894737,
+                "y": 0
+              },
+              {
+                "scaleX": 0.8053097,
+                "x": 30.4070796,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9479167,
+                "x": 17.0104167,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9381443,
+                "x": 24.3298969,
+                "y": 0
+              }
+            ],
+            [
+              {
+                "scaleX": 1,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "scaleX": 0.91,
+                "x": 24.48,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9479167,
+                "x": 24.59375,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9381443,
+                "x": 11.1958763,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9009901,
+                "x": 28.7326733,
+                "y": 0
+              },
+              {
+                "scaleX": 1,
+                "x": 19,
+                "y": 0
+              }
+            ],
+            [
+              {
+                "scaleX": 0.9285714,
+                "x": 12,
+                "y": 1
+              },
+              {
+                "scaleX": 0.9381443,
+                "x": 24.3298969,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9479167,
+                "x": 26.4895833,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9191919,
+                "x": 16.4646465,
+                "y": 2
+              },
+              {
+                "scaleX": 0.91,
+                "x": 13.56,
+                "y": 3
+              },
+              {
+                "scaleX": 1,
+                "x": 14,
+                "y": 4
+              }
+            ],
+            [
+              {
+                "scaleX": 0.9891304,
+                "x": 5.923913,
+                "y": 1
+              },
+              {
+                "scaleX": 0.9784946,
+                "x": 17.5913978,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9891304,
+                "x": 21.75,
+                "y": 1
+              },
+              {
+                "scaleX": 0.9680851,
+                "x": 7.712766,
+                "y": 4
+              },
+              {
+                "scaleX": 0.9784946,
+                "x": 10.7419355,
+                "y": 4
+              },
+              {
+                "scaleX": 0.9891304,
+                "x": 14.826087,
+                "y": 4
+              }
+            ]
+          ]
+        },
+        "emberWhelp": {
+          "cell": 256,
+          "camera": {
+            "size": 232,
+            "left": 13.987809150000004,
+            "top": 5.47999999999999
+          },
+          "rows": [
+            [
+              {
+                "scaleX": 1,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9659091,
+                "x": 12.1704545,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9042553,
+                "x": 21.5212766,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9550562,
+                "x": 5.5393258,
+                "y": 2
+              },
+              {
+                "scaleX": 0.9659091,
+                "x": 11.2045455,
+                "y": 2
+              },
+              {
+                "scaleX": 1.0240964,
+                "x": 10.8554217,
+                "y": 2
+              }
+            ],
+            [
+              {
+                "scaleX": 1,
+                "x": 0,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9444444,
+                "x": 23.6111111,
+                "y": 1
+              },
+              {
+                "scaleX": 0.8854167,
+                "x": 24.0833333,
+                "y": 1
+              },
+              {
+                "scaleX": 0.9550562,
+                "x": 1.7191011,
+                "y": 2
+              },
+              {
+                "scaleX": 0.9659091,
+                "x": 11.2045455,
+                "y": 2
+              },
+              {
+                "scaleX": 1.0240964,
+                "x": 10.8554217,
+                "y": 2
+              }
+            ],
+            [
+              {
+                "scaleX": 1.0759494,
+                "x": 0.8607595,
+                "y": -1
+              },
+              {
+                "scaleX": 1.0365854,
+                "x": 10.7804878,
+                "y": -1
+              },
+              {
+                "scaleX": 1,
+                "x": 17,
+                "y": -2
+              },
+              {
+                "scaleX": 1.0240964,
+                "x": -7.5783133,
+                "y": 0
+              },
+              {
+                "scaleX": 0.9659091,
+                "x": 9.2727273,
+                "y": 0
+              },
+              {
+                "scaleX": 1.0493827,
+                "x": 12.8024691,
+                "y": 0
+              }
+            ],
+            [
+              {
+                "scaleX": 1.0759494,
+                "x": 0.8607595,
+                "y": -1
+              },
+              {
+                "scaleX": 1.0759494,
+                "x": 8.3924051,
+                "y": 0
+              },
+              {
+                "scaleX": 1.0365854,
+                "x": 11.8170732,
+                "y": 0
+              },
+              {
+                "scaleX": 1.0365854,
+                "x": -8.9146341,
+                "y": -1
+              },
+              {
+                "scaleX": 1.0240964,
+                "x": -6.5542169,
+                "y": 0
+              },
+              {
+                "scaleX": 1.0493827,
+                "x": 12.8024691,
+                "y": 0
+              }
+            ]
+          ]
+        }
+      };
+      dragonRegistration_default = registration3;
+    }
+  });
+
+  // src/TypingBoss/dragonHurtRegistration.ts
+  var registration4, dragonHurtRegistration_default;
+  var init_dragonHurtRegistration = __esm({
+    "src/TypingBoss/dragonHurtRegistration.ts"() {
+      init_define_process_env();
+      registration4 = {
+        "infernalDragon": {
+          "cell": 256,
+          "camera": {
+            "size": 261,
+            "left": 9.945521650000046,
+            "top": -22.460000000000008
+          },
+          "tiers": {
+            "basic": [
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 54.24170616113743,
+                "y": -7.7262569832402335
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 56.099526066350705,
+                "y": -7.7262569832402335
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 56.099526066350705,
+                "y": -6.75977653631287
+              }
+            ],
+            "power": [
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 60.744075829383874,
+                "y": -7.7262569832402335
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 63.53080568720378,
+                "y": -6.75977653631287
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 57.95734597156398,
+                "y": -4.826815642458115
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 54.24170616113743,
+                "y": -5.793296089385478
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 57.028436018957336,
+                "y": -5.793296089385478
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 60.744075829383874,
+                "y": -5.793296089385478
+              }
+            ],
+            "critical": [
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 58.88625592417061,
+                "y": -4.826815642458115
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 52.38388625592417,
+                "y": 3.871508379888269
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 51.45497630331754,
+                "y": 2.905027932960877
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 55.170616113744074,
+                "y": 3.871508379888269
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 58.88625592417061,
+                "y": 3.871508379888269
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 59.81516587677724,
+                "y": 3.871508379888269
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 52.38388625592417,
+                "y": 3.871508379888269
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 52.38388625592417,
+                "y": 3.871508379888269
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 53.3127962085308,
+                "y": 3.871508379888269
+              },
+              {
+                "scaleX": 0.9289099526066351,
+                "scaleY": 0.9664804469273743,
+                "x": 58.88625592417061,
+                "y": 3.871508379888269
+              }
+            ]
+          }
+        },
+        "cindermaw": {
+          "cell": 256,
+          "camera": {
+            "size": 227,
+            "left": 18.85711384999999,
+            "top": 3.780000000000001
+          },
+          "tiers": {
+            "basic": [
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 27.673267326732685,
+                "y": 3.734693877551024
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 31.198019801980195,
+                "y": 3.734693877551024
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 35.60396039603961,
+                "y": 3.734693877551024
+              }
+            ],
+            "power": [
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 39.12871287128712,
+                "y": 3.734693877551024
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 41.77227722772278,
+                "y": 3.734693877551024
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 30.316831683168317,
+                "y": 8.428571428571416
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 32.07920792079207,
+                "y": 8.428571428571416
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 35.60396039603961,
+                "y": 8.428571428571416
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 42.65346534653466,
+                "y": 8.428571428571416
+              }
+            ],
+            "critical": [
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 40.891089108910904,
+                "y": 8.428571428571416
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 27.673267326732685,
+                "y": 12.183673469387742
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 34.72277227722773,
+                "y": 11.244897959183675
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 36.48514851485149,
+                "y": 12.183673469387742
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 40.009900990099,
+                "y": 12.183673469387742
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 35.60396039603961,
+                "y": 10.306122448979579
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 25.9108910891089,
+                "y": 11.244897959183675
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 36.48514851485149,
+                "y": 11.244897959183675
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 39.12871287128712,
+                "y": 11.244897959183675
+              },
+              {
+                "scaleX": 0.8811881188118812,
+                "scaleY": 0.9387755102040817,
+                "x": 43.53465346534654,
+                "y": 11.244897959183675
+              }
+            ]
+          }
+        },
+        "emberWhelp": {
+          "cell": 256,
+          "camera": {
+            "size": 232,
+            "left": 13.987809150000004,
+            "top": 5.47999999999999
+          },
+          "tiers": {
+            "basic": [
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 18.65957446808511,
+                "y": -8.458823529411745
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 22.319148936170222,
+                "y": -8.458823529411745
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 25.063829787234056,
+                "y": -8.458823529411745
+              }
+            ],
+            "power": [
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 25.978723404255334,
+                "y": -8.458823529411745
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 28.72340425531914,
+                "y": -8.458823529411745
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 18.65957446808511,
+                "y": -1.7882352941176407
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 19.57446808510639,
+                "y": -0.8352941176470381
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 24.148936170212778,
+                "y": -1.7882352941176407
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 26.89361702127661,
+                "y": -0.8352941176470381
+              }
+            ],
+            "critical": [
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 29.638297872340416,
+                "y": -0.8352941176470381
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 18.65957446808511,
+                "y": 8.694117647058846
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 19.57446808510639,
+                "y": 7.741176470588243
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 24.148936170212778,
+                "y": 8.694117647058846
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 33.29787234042553,
+                "y": 9.64705882352942
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 27.80851063829786,
+                "y": 9.64705882352942
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 11.340425531914889,
+                "y": 5.8352941176470665
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 19.57446808510639,
+                "y": 4.882352941176492
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 24.148936170212778,
+                "y": 4.882352941176492
+              },
+              {
+                "scaleX": 0.9148936170212766,
+                "scaleY": 0.9529411764705882,
+                "x": 26.89361702127661,
+                "y": 4.882352941176492
+              }
+            ]
+          }
+        }
+      };
+      dragonHurtRegistration_default = registration4;
+    }
+  });
+
+  // src/TypingBoss/dragonHurt.css
+  var init_dragonHurt = __esm({
+    "src/TypingBoss/dragonHurt.css"() {
+    }
+  });
+
+  // src/TypingBoss/DragonHurtSprite.tsx
+  function DragonHurtSprite({ bossId, tier, src, duration: duration2, delay, inspectFrame }) {
+    const geometry = dragonHurtRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], frames = geometry.tiers[tier];
+    const transform = (index) => {
+      const frame = frames[index];
+      return `translate(${frame.x / geometry.cell * 100}%,${frame.y / geometry.cell * 100}%) scale(${frame.scaleX},${frame.scaleY})`;
+    };
+    const variables = Object.fromEntries(frames.map((_, index) => [`--hurt-transform-${index}`, transform(index)]));
+    const frozen = inspectFrame === void 0 ? void 0 : Math.min(frames.length - 1, Math.max(0, Math.trunc(inspectFrame)));
+    const peak = tier === "basic" ? 1 : tier === "power" ? 2 : 4;
+    return /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("span", { className: "dragon-sprite-viewport dragon-hurt-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+      "span",
+      {
+        "data-testid": "dragon-sprite-cell",
+        "data-frame-count": frames.length,
+        "aria-hidden": "true",
+        className: `dragon-hurt-cell dragon-hurt-${tier}`,
+        style: {
+          ...variables,
+          "--hurt-still-position": `${peak / 9 * 100}%`,
+          "--hurt-still-transform": transform(peak),
+          width: `${geometry.cell / camera.size * 100}%`,
+          height: `${geometry.cell / camera.size * 100}%`,
+          left: `${-camera.left / camera.size * 100}%`,
+          top: `${-camera.top / camera.size * 100}%`,
+          backgroundImage: `url("${src}")`,
+          backgroundPositionY: `${tier === "basic" ? 0 : tier === "power" ? 50 : 100}%`,
+          backgroundPositionX: frozen === void 0 ? void 0 : `${frozen / 9 * 100}%`,
+          animationName: frozen === void 0 ? void 0 : "none",
+          transform: frozen === void 0 ? void 0 : transform(frozen),
+          animationDuration: `${duration2}ms`,
+          animationDelay: `${delay}ms`
+        }
+      }
+    ) });
+  }
+  var import_jsx_runtime105;
+  var init_DragonHurtSprite = __esm({
+    "src/TypingBoss/DragonHurtSprite.tsx"() {
+      init_define_process_env();
+      init_bossVisualRegistration();
+      init_dragonHurtRegistration();
+      init_dragonHurt();
+      import_jsx_runtime105 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/dragonFlameRegistration.ts
+  var registration5, dragonFlameRegistration_default;
+  var init_dragonFlameRegistration = __esm({
+    "src/TypingBoss/dragonFlameRegistration.ts"() {
+      init_define_process_env();
+      registration5 = {
+        "infernalDragon": {
+          "cell": 320,
+          "camera": {
+            "size": 261,
+            "left": 9.945521650000046,
+            "top": -22.460000000000008
+          },
+          "frames": [
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -34.226993865030664,
+              "y": -83.9795918367347
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -41.44171779141104,
+              "y": -83.9795918367347
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -17.392638036809814,
+              "y": -83.9795918367347
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -5.368098159509202,
+              "y": -82.80272108843536
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -18.595092024539866,
+              "y": -82.80272108843536
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -34.226993865030664,
+              "y": -73.38775510204079
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -31.82208588957053,
+              "y": -73.38775510204079
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -28.214723926380344,
+              "y": -73.38775510204079
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -17.392638036809814,
+              "y": -73.38775510204079
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -17.392638036809814,
+              "y": -19.25170068027211
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -55.871165644171754,
+              "y": -61.61904761904759
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -51.061349693251515,
+              "y": -61.61904761904759
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -40.239263803680984,
+              "y": -60.44217687074831
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -25.80981595092024,
+              "y": -61.61904761904759
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -22.202453987730053,
+              "y": -60.44217687074831
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -52.263803680981596,
+              "y": -62.79591836734693
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -40.239263803680984,
+              "y": -62.79591836734693
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -22.202453987730053,
+              "y": -63.972789115646265
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -6.570552147239255,
+              "y": -63.972789115646265
+            },
+            {
+              "scaleX": 1.2024539877300613,
+              "scaleY": 1.1768707482993197,
+              "x": -5.368098159509202,
+              "y": -65.14965986394554
+            }
+          ]
+        },
+        "cindermaw": {
+          "cell": 320,
+          "camera": {
+            "size": 227,
+            "left": 18.85711384999999,
+            "top": 3.780000000000001
+          },
+          "frames": [
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -81.25333333333333,
+              "y": -104.0841121495327
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -69.38666666666668,
+              "y": -105.37383177570092
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -49.21333333333334,
+              "y": -105.37383177570092
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -30.226666666666688,
+              "y": -105.37383177570092
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -24.29333333333335,
+              "y": -104.0841121495327
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -81.25333333333333,
+              "y": -82.15887850467288
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -74.13333333333335,
+              "y": -82.15887850467288
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -59.893333333333345,
+              "y": -82.15887850467288
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -43.28000000000003,
+              "y": -80.86915887850466
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -56.33333333333334,
+              "y": -80.86915887850466
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -104.98666666666668,
+              "y": -53.785046728971935
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -97.86666666666667,
+              "y": -53.785046728971935
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -78.88,
+              "y": -53.785046728971935
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -57.52000000000001,
+              "y": -53.785046728971935
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -52.77333333333334,
+              "y": -52.495327102803714
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -97.86666666666667,
+              "y": -42.177570093457916
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -70.57333333333335,
+              "y": -40.887850467289695
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -50.400000000000006,
+              "y": -44.75700934579439
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -33.78666666666669,
+              "y": -44.75700934579439
+            },
+            {
+              "scaleX": 1.1866666666666668,
+              "scaleY": 1.2897196261682242,
+              "x": -25.480000000000018,
+              "y": -46.04672897196261
+            }
+          ]
+        },
+        "emberWhelp": {
+          "cell": 320,
+          "camera": {
+            "size": 232,
+            "left": 13.987809150000004,
+            "top": 5.47999999999999
+          },
+          "frames": [
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -98.33333333333331,
+              "y": -88.31818181818181
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -85,
+              "y": -89.54545454545456
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -78.33333333333331,
+              "y": -89.54545454545456
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -66.33333333333331,
+              "y": -89.54545454545456
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -63.66666666666666,
+              "y": -87.09090909090912
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -102.33333333333331,
+              "y": -73.59090909090912
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -93,
+              "y": -73.59090909090912
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -87.66666666666663,
+              "y": -73.59090909090912
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -79.66666666666663,
+              "y": -73.59090909090912
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -82.33333333333331,
+              "y": -73.59090909090912
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -122.33333333333331,
+              "y": -55.18181818181819
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -111.66666666666663,
+              "y": -55.18181818181819
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -102.33333333333331,
+              "y": -55.18181818181819
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -90.33333333333331,
+              "y": -55.18181818181819
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -89,
+              "y": -53.95454545454544
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -119.66666666666663,
+              "y": -46.59090909090909
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -101,
+              "y": -46.59090909090909
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -83.66666666666663,
+              "y": -46.59090909090909
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -71.66666666666663,
+              "y": -46.59090909090909
+            },
+            {
+              "scaleX": 1.3333333333333333,
+              "scaleY": 1.2272727272727273,
+              "x": -66.33333333333331,
+              "y": -46.59090909090909
+            }
+          ]
+        }
+      };
+      dragonFlameRegistration_default = registration5;
+    }
+  });
+
+  // src/TypingBoss/dragonFlame.css
+  var init_dragonFlame = __esm({
+    "src/TypingBoss/dragonFlame.css"() {
+    }
+  });
+
+  // src/TypingBoss/DragonFlameSprite.tsx
+  function DragonFlameSprite({ bossId, src, duration: duration2, delay, inspectFrame }) {
+    const geometry = dragonFlameRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], frames = geometry.frames;
+    const transform = (index) => {
+      const frame = frames[index];
+      return `translate(${frame.x / geometry.cell * 100}%,${frame.y / geometry.cell * 100}%) scale(${frame.scaleX},${frame.scaleY})`;
+    };
+    const variables = Object.fromEntries(frames.map((_, index) => [`--flame-transform-${index}`, transform(index)]));
+    const frozen = inspectFrame === void 0 ? void 0 : Math.min(19, Math.max(0, Math.trunc(inspectFrame)));
+    return /* @__PURE__ */ (0, import_jsx_runtime106.jsx)("span", { className: "dragon-sprite-viewport dragon-flame-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      "span",
+      {
+        "data-testid": "dragon-sprite-cell",
+        "data-frame-count": frames.length,
+        "aria-hidden": "true",
+        className: "dragon-flame-cell",
+        style: {
+          ...variables,
+          "--flame-still-transform": transform(11),
+          width: `${geometry.cell / camera.size * 100}%`,
+          height: `${geometry.cell / camera.size * 100}%`,
+          left: `${-camera.left / camera.size * 100}%`,
+          top: `${-camera.top / camera.size * 100}%`,
+          backgroundImage: `url("${src}")`,
+          backgroundPosition: frozen === void 0 ? void 0 : `${frozen % 5 / 4 * 100}% ${Math.floor(frozen / 5) / 3 * 100}%`,
+          animationName: frozen === void 0 ? void 0 : "none",
+          transform: frozen === void 0 ? void 0 : transform(frozen),
+          animationDuration: `${duration2}ms`,
+          animationDelay: `${delay}ms`
+        }
+      }
+    ) });
+  }
+  var import_jsx_runtime106;
+  var init_DragonFlameSprite = __esm({
+    "src/TypingBoss/DragonFlameSprite.tsx"() {
+      init_define_process_env();
+      init_bossVisualRegistration();
+      init_dragonFlameRegistration();
+      init_dragonFlame();
+      import_jsx_runtime106 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/dragonCollapse.css
+  var init_dragonCollapse = __esm({
+    "src/TypingBoss/dragonCollapse.css"() {
+    }
+  });
+
+  // src/TypingBoss/DragonCollapseSprite.tsx
+  function DragonCollapseSprite({ bossId, src, duration: duration2, delay, held, inspectFrame }) {
+    const { cell } = dragonRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], row = { infernalDragon: 0, cindermaw: 1, emberWhelp: 2 }[bossId];
+    const frame = held ? 5 : inspectFrame;
+    return /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "dragon-sprite-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
+      "span",
+      {
+        "data-testid": "dragon-collapse-cell",
+        "aria-hidden": "true",
+        className: "dragon-collapse-cell",
+        style: {
+          width: `${cell / camera.size * 100}%`,
+          height: `${cell / camera.size * 100}%`,
+          left: `${-camera.left / camera.size * 100}%`,
+          top: `${-camera.top / camera.size * 100}%`,
+          backgroundImage: `url("${src}")`,
+          backgroundPositionY: `${row / 2 * 100}%`,
+          backgroundPositionX: frame === void 0 ? void 0 : `${frame / 5 * 100}%`,
+          animationName: frame === void 0 ? void 0 : "none",
+          animationDuration: `${duration2}ms`,
+          animationDelay: `${delay}ms`
+        }
+      }
+    ) });
+  }
+  var import_jsx_runtime107;
+  var init_DragonCollapseSprite = __esm({
+    "src/TypingBoss/DragonCollapseSprite.tsx"() {
+      init_define_process_env();
+      init_bossVisualRegistration();
+      init_dragonRegistration();
+      init_dragonCollapse();
+      import_jsx_runtime107 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/dragonAnimation.css
+  var init_dragonAnimation2 = __esm({
+    "src/TypingBoss/dragonAnimation.css"() {
+    }
+  });
+
+  // src/TypingBoss/DragonCombatSprite.tsx
+  function DragonSprite({ bossId, width: width2, pose, clock: providedClock, inspectFrame }) {
+    const localClock = (0, import_react30.useRef)(0), clock = providedClock || localClock;
+    const [readyAtlas, setReadyAtlas] = (0, import_react30.useState)("");
+    const [readyHurt, setReadyHurt] = (0, import_react30.useState)("");
+    const [readyFlame, setReadyFlame] = (0, import_react30.useState)("");
+    const [readyCollapse, setReadyCollapse] = (0, import_react30.useState)("");
+    const collapseSrc = `${ASSETS7}/dragons/forward-collapse.webp`;
+    const collapsing = pose.state === "death" || pose.state === "defeated";
+    const collapseReady = readyCollapse === collapseSrc;
+    const config = DRAGONS[bossId];
+    const src = `${ASSETS7}/dragons/${config.atlas}-v2.webp`;
+    const ready = readyAtlas === src;
+    const action = dragonSpriteAction(pose);
+    const isFlame = action?.state === "flamethrower";
+    const flameSrc = `${ASSETS7}/dragons/${config.atlas.replace("-attacks", "-flame-20-v2")}.webp`;
+    const flameReady = readyFlame === flameSrc;
+    const hurtTier = action ? void 0 : pose.hurtTier;
+    const hurtSrc = `${ASSETS7}/dragons/${config.atlas.replace("-attacks", "-hurt")}.webp`;
+    const hurtReady = readyHurt === hurtSrc;
+    const row = action && !isFlame ? DRAGON_ATTACK_ROWS[action.state] : 0;
+    const animation = collapsing ? pose : hurtTier ? pose : action;
+    const actionId = animation?.id, actionAt = animation?.at, actionDuration = animation?.duration || 1;
+    const animationReady = collapsing ? collapseReady : isFlame ? flameReady : hurtTier ? hurtReady : ready;
+    const delay = (0, import_react30.useMemo)(
+      () => !animationReady || !actionId || actionAt === void 0 ? 0 : dragonSpriteDelay(actionAt, actionDuration, Date.now() + clock.current),
+      [actionId, actionAt, actionDuration, clock, animationReady]
+    );
+    const frozen = inspectFrame === void 0 ? void 0 : Math.min(isFlame ? import_dragonHurtRules2.DRAGON_FLAME.frames - 1 : hurtTier ? import_dragonHurtRules2.DRAGON_HURT[hurtTier].frames - 1 : 5, Math.max(0, Math.trunc(inspectFrame)));
+    const geometry = dragonRegistration_default[bossId], camera = bossVisualRegistration_default.cameras[bossId], frames = geometry.rows[row];
+    const frameVariables = Object.fromEntries(frames.flatMap((frame, index) => [
+      [`--dragon-scale-${index}`, frame.scaleX],
+      [`--dragon-x-${index}`, `${frame.x / geometry.cell * 100}%`],
+      [`--dragon-y-${index}`, `${frame.y / geometry.cell * 100}%`]
+    ]));
+    const attackFrozen = frozen === void 0 ? void 0 : Math.min(5, frozen);
+    const frozenPose = attackFrozen === void 0 ? void 0 : frames[attackFrozen];
+    return /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(
+      Box_default,
+      {
+        "data-testid": "dragon-animation",
+        "data-animation": pose.state,
+        "data-sprite-state": collapsing && collapseReady ? pose.state === "defeated" ? "collapsed" : "forward-collapse" : isFlame && flameReady ? "flamethrower" : hurtTier && hurtReady ? `hurt-${hurtTier}` : ready ? (isFlame ? "idle" : action?.state) || "idle" : "fallback",
+        "data-hurt-tier": hurtTier,
+        "data-dragon": bossId,
+        "data-sprite-row": ready ? row : void 0,
+        className: `dragon-pose${pose.state === "idle" ? " boss-is-idle" : ""} dragon-pose-${pose.state}${collapsing && collapseReady ? " dragon-collapse-ready" : ""}${ready || flameReady ? " dragon-sheet-ready" : ""}${animationReady && action ? " dragon-sheet-attacking" : ""}${frozen === void 0 ? "" : " dragon-inspecting"}`,
+        sx: { width: width2, aspectRatio: "1", flexShrink: 0 },
+        style: { "--pose-ms": `${pose.duration || 900}ms` },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
+            "img",
+            {
+              "data-testid": "dragon-atlas-preload",
+              className: "dragon-atlas-preload",
+              src,
+              alt: "",
+              "aria-hidden": "true",
+              onLoad: () => setReadyAtlas(src)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
+            "img",
+            {
+              "data-testid": "dragon-hurt-preload",
+              className: "dragon-atlas-preload",
+              src: hurtSrc,
+              alt: "",
+              "aria-hidden": "true",
+              onLoad: () => setReadyHurt(hurtSrc)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
+            "img",
+            {
+              "data-testid": "dragon-flame-preload",
+              className: "dragon-atlas-preload",
+              src: flameSrc,
+              alt: "",
+              "aria-hidden": "true",
+              onLoad: () => setReadyFlame(flameSrc)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("img", { "data-testid": "dragon-collapse-preload", className: "dragon-atlas-preload", src: collapseSrc, alt: "", "aria-hidden": "true", onLoad: () => setReadyCollapse(collapseSrc) }),
+          collapsing && collapseReady && /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(DragonCollapseSprite, { bossId, src: collapseSrc, duration: actionDuration, delay, held: pose.state === "defeated", inspectFrame: frozen }, pose.id),
+          !(collapsing && collapseReady) && (isFlame && flameReady ? /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(DragonFlameSprite, { bossId, src: flameSrc, duration: actionDuration, delay, inspectFrame: frozen }, actionId) : hurtTier && hurtReady ? /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(DragonHurtSprite, { bossId, tier: hurtTier, src: hurtSrc, duration: actionDuration, delay, inspectFrame: frozen }, pose.id) : ready ? /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("span", { className: "dragon-sprite-viewport", children: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
+            "span",
+            {
+              className: `dragon-sprite-cell${action && !isFlame ? " dragon-sprite-playing" : ""}`,
+              "data-testid": "dragon-sprite-cell",
+              "aria-hidden": "true",
+              style: {
+                ...frameVariables,
+                width: `${geometry.cell / camera.size * 100}%`,
+                height: `${geometry.cell / camera.size * 100}%`,
+                left: `${-camera.left / camera.size * 100}%`,
+                top: `${-camera.top / camera.size * 100}%`,
+                backgroundImage: `url("${src}")`,
+                backgroundPositionY: `${row / 3 * 100}%`,
+                backgroundPositionX: attackFrozen === void 0 ? void 0 : `${attackFrozen / 5 * 100}%`,
+                animationName: attackFrozen === void 0 ? void 0 : "none",
+                transform: frozenPose ? `translate(${frozenPose.x / geometry.cell * 100}%,${frozenPose.y / geometry.cell * 100}%) scaleX(${frozenPose.scaleX})` : void 0,
+                animationDuration: `${actionDuration}ms`,
+                animationDelay: `${delay}ms`
+              }
+            },
+            `${actionId || "idle"}:${row}`
+          ) }) : /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("img", { className: "dragon-static-fallback", src: `${ASSETS7}/${config.fallback}`, alt: "", "aria-hidden": "true", draggable: false })),
+          pose.state === "idle" && /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(BossIdleSprite, { bossId, inspectFrame }),
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(CombatEffects, { pose, clock })
+        ]
+      }
+    );
+  }
+  function DragonCombatSprite(props) {
+    if (props.bossId === "ladyOfRot") return /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(RotSprite, { pose: props.pose, width: props.width, inspectFrame: props.inspectFrame, clock: props.clock });
+    if (props.bossState && (props.bossState.formStage === 0 || props.bossState.formStage === 1) && ["kraken", "giantSandWyrm"].includes(props.bossId)) return /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(BossFormSprite, { boss: props.bossState, pose: props.pose, width: props.width, clock: props.clock, cast: props.krakenCast, inspectFrame: props.inspectFrame });
+    return props.bossId === "giantSandWyrm" ? /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(WyrmSprite, { boss: props.bossState || {}, pose: props.pose, width: props.width, clock: props.clock }) : props.bossId === "kraken" ? /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(KrakenAtlasSprite, { width: props.width, pose: props.pose, clock: props.clock, cast: props.krakenCast, quiet: props.inspectFrame === 0 }) : /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(DragonSprite, { ...props, bossId: props.bossId });
+  }
+  var import_react30, import_dragonHurtRules2, import_jsx_runtime108, ASSETS7, DRAGONS;
+  var init_DragonCombatSprite = __esm({
+    "src/TypingBoss/DragonCombatSprite.tsx"() {
+      init_define_process_env();
+      init_BossFormSprite();
+      init_RotSprite();
+      init_bossVisualRegistration();
+      init_WyrmVisuals();
+      init_BossIdleSprite();
+      init_KrakenVisuals();
+      import_react30 = __toESM(require_react());
+      init_material();
+      init_CombatCharacter();
+      init_dragonAnimation();
+      init_dragonRegistration();
+      init_DragonHurtSprite();
+      init_DragonFlameSprite();
+      init_DragonCollapseSprite();
+      import_dragonHurtRules2 = __toESM(require_dragonHurtRules());
+      init_dragonAnimation2();
+      import_jsx_runtime108 = __toESM(require_jsx_runtime());
+      ASSETS7 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
+      DRAGONS = {
+        infernalDragon: { atlas: "ancient-red-dragon-attacks", fallback: "ancient-red-dragon-sprite.png" },
+        cindermaw: { atlas: "cindermaw-attacks", fallback: "red-dragon-sprite.png" },
+        emberWhelp: { atlas: "ember-whelp-attacks", fallback: "ember-whelp-sprite.png" }
+      };
+    }
+  });
+
   // src/TypingBoss/useDragonCombatAnimation.ts
   function legacyHurt(events, now) {
     let hurt = null;
@@ -61934,21 +62106,21 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return { ...reaction, reaction, block: base.block, nextAt: hurt.until };
   }
   function useDragonCombatAnimation(events, hurt, defeated, clock, flameBreath) {
-    const [, redraw] = (0, import_react32.useState)(0);
+    const [, redraw] = (0, import_react31.useState)(0);
     const pose = selectDragonCombatAnimation(events, hurt, Date.now() + clock.current, defeated, flameBreath);
     const deadline = pose.nextAt;
-    (0, import_react32.useEffect)(() => {
+    (0, import_react31.useEffect)(() => {
       if (deadline === void 0) return;
       const timer = window.setTimeout(() => redraw((value) => value + 1), Math.max(1, deadline - Date.now() - clock.current) + 8);
       return () => window.clearTimeout(timer);
     }, [deadline, clock]);
     return pose;
   }
-  var import_react32, import_dragonHurtRules3;
+  var import_react31, import_dragonHurtRules3;
   var init_useDragonCombatAnimation = __esm({
     "src/TypingBoss/useDragonCombatAnimation.ts"() {
       init_define_process_env();
-      import_react32 = __toESM(require_react());
+      import_react31 = __toESM(require_react());
       init_combatAnimation();
       import_dragonHurtRules3 = __toESM(require_dragonHurtRules());
     }
@@ -61971,20 +62143,20 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // src/TypingBoss/TypingPortrait.tsx
   function FittedNumber({ children }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("svg", { className: "portrait-fitted-number", viewBox: `0 0 ${Math.max(1, children.length) * 64} 120`, preserveAspectRatio: "xMinYMid meet", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("text", { x: "0", y: "96", fontSize: "100", fontFamily: "monospace", fill: "currentColor", children }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("svg", { className: "portrait-fitted-number", viewBox: `0 0 ${Math.max(1, children.length) * 64} 120`, preserveAspectRatio: "xMinYMid meet", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("text", { x: "0", y: "96", fontSize: "100", fontFamily: "monospace", fill: "currentColor", children }) });
   }
   function PortraitPower({ state }) {
     if (!state) return null;
     if (state.balanced && state.ability === "cleric") return null;
     const power = state.balanced ? (state.balancedOrangePower || 0) * (0, import_promotionRules2.promotionDamageMultiplier)(state) : ((state.orange || 0) + (state.growth || 0)) * 100;
     const label = `+${state.balanced ? combatNumber(power) : Number(power.toFixed(2))}${state.balanced ? "" : "%"}`;
-    return /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-power", "aria-label": `Power bonus: +${state.balanced ? combatNumber(power) : Number(power.toFixed(2))}${state.balanced ? "" : "%"}`, children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(FittedNumber, { children: label }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-power", "aria-label": `Power bonus: +${state.balanced ? combatNumber(power) : Number(power.toFixed(2))}${state.balanced ? "" : "%"}`, children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(FittedNumber, { children: label }) });
   }
   function PortraitHealth({ hp, maxHp, name, boss = false }) {
     const ratio = maxHp > 0 ? Math.max(0, Math.min(1, hp / maxHp)) : 0;
     const color2 = hp <= 0 ? "#64748b" : ratio < 0.15 ? "#ef4444" : ratio < 0.5 ? "#f97316" : "#22c55e";
-    return /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(import_jsx_runtime107.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(
         "div",
         {
           className: "portrait-health",
@@ -61993,22 +62165,22 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           "aria-valuemin": 0,
           "aria-valuemax": 100,
           "aria-valuenow": Math.round(ratio * 100),
-          children: boss ? /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(BossHealthFill, { hp, maxHp, color: color2 }) : /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { style: { width: `${ratio * 100}%`, backgroundColor: color2 } })
+          children: boss ? /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(BossHealthFill, { hp, maxHp, color: color2 }) : /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { style: { width: `${ratio * 100}%`, backgroundColor: color2 } })
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-health-value", "aria-label": `${name} HP: ${combatNumber(hp)} / ${combatNumber(maxHp)}`, children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(FittedNumber, { children: `${combatNumber(hp)} / ${combatNumber(maxHp)}` }) })
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-health-value", "aria-label": `${name} HP: ${combatNumber(hp)} / ${combatNumber(maxHp)}`, children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(FittedNumber, { children: `${combatNumber(hp)} / ${combatNumber(maxHp)}` }) })
     ] });
   }
   function HostHitFeedback({ events, clock }) {
-    const [, redraw] = (0, import_react33.useState)(0), now = Date.now() + clock.current;
+    const [, redraw] = (0, import_react32.useState)(0), now = Date.now() + clock.current;
     const hits = events.filter((event) => event.state === "hit" && event.at <= now && now < event.at + 460);
     const deadline = hits.length ? Math.min(...hits.map((hit) => hit.at + 460)) : void 0;
-    (0, import_react33.useEffect)(() => {
+    (0, import_react32.useEffect)(() => {
       if (deadline === void 0) return;
       const timer = setTimeout(() => redraw((value) => value + 1), Math.max(1, deadline - Date.now() - clock.current) + 8);
       return () => clearTimeout(timer);
     }, [deadline, clock]);
-    return /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(import_jsx_runtime107.Fragment, { children: hits.map((hit) => /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(import_jsx_runtime109.Fragment, { children: hits.map((hit) => /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
       "span",
       {
         "data-testid": "host-profile-hit",
@@ -62016,8 +62188,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         className: `host-profile-hit host-profile-hit-${hit.hurtTier || "basic"}`,
         style: { animationDelay: `-${Math.max(0, now - hit.at)}ms` },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("b", {})
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("b", {})
         ]
       },
       hit.id
@@ -62031,67 +62203,68 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const crit = profileState?.balanced ? (profileState.balancedCritBonus || 0) * 100 : 0;
     const special = (profileState?.gold || 0) > 0;
     const defense = profileState ? portraitDefense(profileState, boss.maxHp) : null;
-    return /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { ref: anchorRef, className: `typing-portrait typing-dragon-portrait${special ? " typing-portrait-charged" : ""}`, "data-testid": state ? "host-dragon-portrait" : "dragon-portrait", "aria-label": `${boss.name} ${state ? "host typing" : "personal opponent"} profile`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("div", { className: "portrait-scenery", "aria-hidden": "true" }),
-      crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { className: "portrait-crit-aura", "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {})
+    return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { ref: anchorRef, "data-boss-id": boss.id, style: { "--boss-portrait-bg": `url("${boss.id === "ladyOfRot" ? ROT_SCENERY.distance : `${""}/assets/typing-boss/kraken-concept-v1/background.png`}")` }, className: `typing-portrait typing-dragon-portrait${special ? " typing-portrait-charged" : ""}`, "data-testid": state ? "host-dragon-portrait" : "dragon-portrait", "aria-label": `${boss.name} ${state ? "host typing" : "personal opponent"} profile`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("div", { className: "portrait-scenery", "aria-hidden": "true", style: boss.id === "kraken" ? { backgroundImage: `url("${""}/assets/typing-boss/kraken-concept-v1/background.png")`, backgroundSize: "cover", backgroundPosition: "center" } : void 0 }),
+      crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { className: "portrait-crit-aura", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {})
       ] }),
-      special && /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { className: "portrait-special", "aria-hidden": "true", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {})
+      special && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { className: "portrait-special", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {})
       ] }),
-      defense && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("div", { className: "portrait-dodge", style: { opacity: Math.sqrt(defense.dodge) }, "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("div", { className: "portrait-dragon", children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(DragonCombatSprite, { bossId: boss.id, bossState: boss, krakenCast: boss.krakenCast, width: bossPortraitWidth(boss.id), glow: boss.glow, pose, clock }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(HostHitFeedback, { events, clock }),
-      defense && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("div", { className: "portrait-shield", style: { opacity: Math.sqrt(defense.shield) }, "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { className: "portrait-attack", title: "Dragon attack charge", "aria-label": `Dragon attack power: ${combatNumber(letters)}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { children: "ATK" }),
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("strong", { style: { fontSize: `${21 + Math.min(22, letters * 0.24)}px` }, children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(FittedNumber, { children: combatNumber(letters) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(PortraitPower, { state: profileState })
+      defense && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("div", { className: "portrait-dodge", style: { opacity: Math.sqrt(defense.dodge) }, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("div", { className: "portrait-dragon", children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(DragonCombatSprite, { bossId: boss.id, bossState: boss, krakenCast: boss.krakenCast, width: bossPortraitWidth(boss.id), glow: boss.glow, pose, clock }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(HostHitFeedback, { events, clock }),
+      defense && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("div", { className: "portrait-shield", style: { opacity: Math.sqrt(defense.shield) }, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { className: "portrait-attack", title: "Dragon attack charge", "aria-label": `Dragon attack power: ${combatNumber(letters)}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { children: "ATK" }),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("strong", { style: { fontSize: `${21 + Math.min(22, letters * 0.24)}px` }, children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(FittedNumber, { children: combatNumber(letters) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(PortraitPower, { state: profileState })
       ] }),
-      crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { className: "portrait-crit-badge", role: "status", "aria-label": `Crit ready: +${Number(crit.toFixed(2))}%`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { children: "CRIT" }),
-        /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("strong", { children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(FittedNumber, { children: `+${Number(crit.toFixed(2))}%` }) })
+      crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { className: "portrait-crit-badge", role: "status", "aria-label": `Crit ready: +${Number(crit.toFixed(2))}%`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { children: "CRIT" }),
+        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("strong", { children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(FittedNumber, { children: `+${Number(crit.toFixed(2))}%` }) })
       ] }),
-      special && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-special-label", children: "SPECIAL" }),
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-name", title: boss.name, children: boss.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(PortraitHealth, { hp: boss.hp, maxHp: boss.maxHp, name: boss.name, boss: true })
+      special && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-special-label", children: "SPECIAL" }),
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-name", title: boss.name, children: boss.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(PortraitHealth, { hp: boss.hp, maxHp: boss.maxHp, name: boss.name, boss: true })
     ] });
   }
   function TypingPortrait({ player, events, serverNow, anchorRef, state, letters, teamMode, victoryAt, battleDefeatPose }) {
     const clock = useCombatClock(serverNow);
     const combatPose = useCombatAnimation(events, player.defeated, clock);
-    const pose = battleDefeatPose || playerVictoryPose(player, victoryAt) || combatPose;
-    const knockedOut = pose.state === "death" || pose.state === "defeated";
+    const asleep = (state.sleepTurns || 0) > 0 && !battleDefeatPose && !victoryAt;
+    const pose = battleDefeatPose || playerVictoryPose(player, victoryAt) || sleepPose({ ...player, sleeping: asleep, sleepAt: state.sleepAt }) || combatPose;
+    const knockedOut = !asleep && (pose.state === "death" || pose.state === "defeated");
     const level = (0, import_promotionRules2.promotionLevel)(player);
     const defense = portraitDefense(state, player.maxHp);
     const prone = useBattleCountdown(player.proneUntil, serverNow) > 0 && pose.state !== "victory" && !knockedOut;
-    const previous = (0, import_react33.useRef)(letters);
-    const [pulse, setPulse] = (0, import_react33.useState)(0);
-    (0, import_react33.useEffect)(() => {
+    const previous = (0, import_react32.useRef)(letters);
+    const [pulse, setPulse] = (0, import_react32.useState)(0);
+    (0, import_react32.useEffect)(() => {
       if (letters > previous.current) setPulse((value) => value + 1);
       previous.current = letters;
     }, [letters]);
-    const special = !knockedOut && (state.gold || 0) > 0;
-    const crit = !knockedOut && state.balanced ? (state.balancedCritBonus || 0) * 100 : 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(
+    const special = !asleep && !knockedOut && (state.gold || 0) > 0;
+    const crit = !asleep && !knockedOut && state.balanced ? (state.balancedCritBonus || 0) * 100 : 0;
+    return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
       "div",
       {
         ref: anchorRef,
-        className: `typing-portrait${knockedOut ? " typing-portrait-ko" : ""}${battleDefeatPose?.state === "death" ? " dragon-finishing-party" : ""}${level > 0 ? " typing-portrait-promoted" : ""}${level === 2 ? " typing-portrait-double-promoted" : ""}${prone ? " typing-portrait-prone" : ""}${special ? " typing-portrait-charged" : ""}`,
+        className: `typing-portrait${asleep ? " typing-portrait-sleeping" : ""}${knockedOut ? " typing-portrait-ko" : ""}${battleDefeatPose?.state === "death" ? " dragon-finishing-party" : ""}${level > 0 ? " typing-portrait-promoted" : ""}${level === 2 ? " typing-portrait-double-promoted" : ""}${prone ? " typing-portrait-prone" : ""}${special ? " typing-portrait-charged" : ""}`,
         "data-testid": "typing-portrait",
         "aria-label": `${player.name} typing profile`,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("div", { className: "portrait-scenery", "aria-hidden": "true" }),
-          crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { className: "portrait-crit-aura", "data-testid": "portrait-crit-aura", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {})
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("div", { className: "portrait-scenery", "aria-hidden": "true" }),
+          crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { className: "portrait-crit-aura", "data-testid": "portrait-crit-aura", "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {})
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
             "div",
             {
               className: "portrait-special",
@@ -62100,13 +62273,13 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
               style: { opacity: special ? 1 : 0 },
               "aria-hidden": "true",
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-                /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {}),
-                /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("i", {})
+                /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+                /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {}),
+                /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("i", {})
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(
             "div",
             {
               className: "portrait-dodge",
@@ -62116,13 +62289,13 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
               "aria-hidden": "true"
             }
           ),
-          teamMode && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(SummonParty, { portrait: true, summons: player.summons, clock, defeatPose: battleDefeatPose, victoryAt }),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("div", { className: `portrait-character ${promotionVisualClass(player)}`, children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(CombatCharacter, { classId: player.classId, color: player.color, size: 78, pose, clock, kneeling: Boolean(teamMode && (player.secondWindWordsRemaining || 0) > 0) }) }),
-          !knockedOut && (player.secondWindWordsRemaining || 0) > 0 && /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { className: "portrait-recovery", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { children: "Second Wind" }),
-            /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(RecoveryBar, { player, clock, profile: true })
+          teamMode && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(SummonParty, { portrait: true, summons: player.summons, clock, defeatPose: battleDefeatPose, victoryAt }),
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("div", { className: `portrait-character ${promotionVisualClass(player)}`, children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(CombatCharacter, { classId: player.classId, color: player.color, size: 78, pose, clock, kneeling: Boolean(teamMode && (player.secondWindWordsRemaining || 0) > 0) }) }),
+          !knockedOut && (player.secondWindWordsRemaining || 0) > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { className: "portrait-recovery", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { children: "Second Wind" }),
+            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(RecoveryBar, { player, clock, profile: true })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(
             "div",
             {
               className: "portrait-shield",
@@ -62132,7 +62305,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
               "aria-hidden": "true"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
             "div",
             {
               className: `portrait-attack${pulse ? " portrait-attack-pulse" : ""}`,
@@ -62140,38 +62313,41 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
               title: "Earned attack charge",
               "aria-label": `Attack power: ${combatNumber(letters)}`,
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { children: "ATK" }),
-                /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("strong", { style: { fontSize: `${21 + Math.min(22, letters * 0.12)}px` }, children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(FittedNumber, { children: combatNumber(letters) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(PortraitPower, { state })
+                /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { children: "ATK" }),
+                /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("strong", { style: { fontSize: `${21 + Math.min(22, letters * 0.12)}px` }, children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(FittedNumber, { children: combatNumber(letters) }) }),
+                !asleep && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(PortraitPower, { state })
               ]
             },
             pulse
           ),
-          special && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-special-label", children: "SPECIAL" }),
-          crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)("div", { className: "portrait-crit-badge", "data-testid": "portrait-crit-badge", role: "status", "aria-label": `Crit ready: +${Number(crit.toFixed(2))}%`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { children: "CRIT" }),
-            /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("strong", { children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(FittedNumber, { children: `+${Number(crit.toFixed(2))}%` }) })
+          special && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-special-label", children: "SPECIAL" }),
+          crit > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { className: "portrait-crit-badge", "data-testid": "portrait-crit-badge", role: "status", "aria-label": `Crit ready: +${Number(crit.toFixed(2))}%`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { children: "CRIT" }),
+            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("strong", { children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(FittedNumber, { children: `+${Number(crit.toFixed(2))}%` }) })
           ] }),
-          level > 0 && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-promotion", "aria-label": level === 2 ? "Double promoted hero" : "Promoted hero", children: level === 2 ? "\u2605\u2605" : "\u2605" }),
-          !knockedOut && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(KrakenStatus, { player, serverNow }),
-          knockedOut && /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-ko-label", role: "status", "aria-label": `${player.name} knocked out`, children: "KO" }),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)("span", { className: "portrait-name", title: player.name, children: player.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(PortraitHealth, { hp: player.hp, maxHp: player.maxHp, name: player.name })
+          level > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-promotion", "aria-label": level === 2 ? "Double promoted hero" : "Promoted hero", children: level === 2 ? "\u2605\u2605" : "\u2605" }),
+          !knockedOut && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(KrakenStatus, { player, serverNow }),
+          knockedOut && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-ko-label", role: "status", "aria-label": `${player.name} knocked out`, children: "KO" }),
+          asleep && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(SleepStatus, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { className: "portrait-name", title: player.name, children: player.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(PortraitHealth, { hp: player.hp, maxHp: player.maxHp, name: player.name })
         ]
       }
     );
   }
-  var import_react33, import_jsx_runtime107;
+  var import_react32, import_jsx_runtime109;
   var init_TypingPortrait = __esm({
     "src/TypingBoss/TypingPortrait.tsx"() {
       init_define_process_env();
       init_promotion2();
+      init_SleepStatus();
+      init_RotScenery();
       init_KrakenVisuals();
       init_BattleCountdown();
       init_combatNumbers();
       init_RecoveryBar();
       init_BossHealthFill();
-      import_react33 = __toESM(require_react());
+      import_react32 = __toESM(require_react());
       init_CombatCharacter();
       init_typingFeedback();
       init_DragonCombatSprite();
@@ -62181,23 +62357,23 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       init_promotion();
       init_SummonSprites();
       init_bossPortraitLayout();
-      import_jsx_runtime107 = __toESM(require_jsx_runtime());
+      import_jsx_runtime109 = __toESM(require_jsx_runtime());
     }
   });
 
   // src/TypingBoss/TeamActivityCue.tsx
-  var import_react34, import_jsx_runtime108, TeamActivityCue_default;
+  var import_react33, import_jsx_runtime110, TeamActivityCue_default;
   var init_TeamActivityCue = __esm({
     "src/TypingBoss/TeamActivityCue.tsx"() {
       init_define_process_env();
       init_combatNumbers();
-      import_react34 = __toESM(require_react());
+      import_react33 = __toESM(require_react());
       init_material();
-      import_jsx_runtime108 = __toESM(require_jsx_runtime());
-      TeamActivityCue_default = import_react34.default.memo(function TeamActivityCue({ activity }) {
-        const previous = (0, import_react34.useRef)(activity);
-        const [cue, setCue] = (0, import_react34.useState)(null);
-        (0, import_react34.useEffect)(() => {
+      import_jsx_runtime110 = __toESM(require_jsx_runtime());
+      TeamActivityCue_default = import_react33.default.memo(function TeamActivityCue({ activity }) {
+        const previous = (0, import_react33.useRef)(activity);
+        const [cue, setCue] = (0, import_react33.useState)(null);
+        (0, import_react33.useEffect)(() => {
           const before = previous.current;
           previous.current = activity;
           if (!before || !activity) return;
@@ -62206,12 +62382,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           const parts = [damage > 0 ? `Team dealt ${combatNumber(damage)} damage` : "", healing > 0 ? `Team healed ${combatNumber(healing)} HP` : "", revives > 0 ? `Team revived ${num2(revives)}` : ""].filter(Boolean);
           if (parts.length) setCue({ id: Date.now(), text: parts.join(" \xB7 ") });
         }, [activity]);
-        (0, import_react34.useEffect)(() => {
+        (0, import_react33.useEffect)(() => {
           if (!cue) return;
           const timer = setTimeout(() => setCue(null), 1400);
           return () => clearTimeout(timer);
         }, [cue]);
-        return /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
+        return /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(
           Typography_default,
           {
             role: "status",
@@ -62232,11 +62408,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     return [...new Map([...a || [], ...b || []].map((word) => [word.index, word])).values()].filter((word) => word.index >= start);
   }
   function WordRewardBurst({ reward, onDone }) {
-    (0, import_react35.useEffect)(() => {
+    (0, import_react34.useEffect)(() => {
       const timer = window.setTimeout(() => onDone(reward.id), 1100);
       return () => window.clearTimeout(timer);
     }, [reward.id, onDone]);
-    return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(
       "div",
       {
         className: "typing-word-reward",
@@ -62247,12 +62423,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           if (event.target === event.currentTarget) onDone(reward.id);
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("strong", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)("strong", { children: [
             reward.word,
             " ",
             reward.correct ? "\u2713" : "\xB7"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { children: reward.label })
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("span", { children: reward.label })
         ]
       }
     );
@@ -62260,41 +62436,41 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   function ContinuousTyping({ sessionId, credentials, state, active, profile, dragonProfile, hostProfile, healingPool = 0, countdownEndsAt, serverNow, teamActivity }) {
     const seconds = useBattleCountdown(countdownEndsAt, serverNow), proneSeconds = useBattleCountdown(profile?.player.proneUntil, serverNow), canType = active && !profile?.player.timedOut && seconds === 0 && proneSeconds === 0;
     const shake = useImpactShake(hostProfile?.events || profile?.events, serverNow, Boolean(hostProfile));
-    const model = (0, import_react35.useRef)({ ...state });
-    const queue = (0, import_react35.useRef)([]);
-    const acknowledged = (0, import_react35.useRef)(state.nextWord);
-    const inFlight = (0, import_react35.useRef)(false);
-    const retryTimer = (0, import_react35.useRef)(null);
-    const mounted = (0, import_react35.useRef)(true);
-    const input = (0, import_react35.useRef)(null);
-    const wordDescriptionId = import_react35.default.useId();
-    const typed = (0, import_react35.useRef)("");
-    const awaitingSpace = (0, import_react35.useRef)(false);
-    const completedText = (0, import_react35.useRef)({});
-    const timing = (0, import_react35.useRef)({ count: 0, sum: 0, squares: 0, mistakes: 0, last: null, transitionMs: void 0, gaps: [] });
+    const model = (0, import_react34.useRef)({ ...state });
+    const queue = (0, import_react34.useRef)([]);
+    const acknowledged = (0, import_react34.useRef)(state.nextWord);
+    const inFlight = (0, import_react34.useRef)(false);
+    const retryTimer = (0, import_react34.useRef)(null);
+    const mounted = (0, import_react34.useRef)(true);
+    const input = (0, import_react34.useRef)(null);
+    const wordDescriptionId = import_react34.default.useId();
+    const typed = (0, import_react34.useRef)("");
+    const awaitingSpace = (0, import_react34.useRef)(false);
+    const completedText = (0, import_react34.useRef)({});
+    const timing = (0, import_react34.useRef)({ count: 0, sum: 0, squares: 0, mistakes: 0, last: null, transitionMs: void 0, gaps: [] });
     const publishProgress = usePublishAttackProgress(sessionId, credentials, canType);
     const recordActivity = useTypingActivity(sessionId, credentials, canType);
-    const [, redraw] = (0, import_react35.useState)(0);
-    const [error, setError] = (0, import_react35.useState)("");
-    const [focused, setFocused] = (0, import_react35.useState)(false);
-    const [wrongLetter, setWrongLetter] = (0, import_react35.useState)(null);
-    const [rewards, setRewards] = (0, import_react35.useState)([]);
-    const clearReward = import_react35.default.useCallback((id) => setRewards((items) => items.filter((item) => item.id !== id)), []);
-    const credentialsRef = (0, import_react35.useRef)(credentials);
+    const [, redraw] = (0, import_react34.useState)(0);
+    const [error, setError] = (0, import_react34.useState)("");
+    const [focused, setFocused] = (0, import_react34.useState)(false);
+    const [wrongLetter, setWrongLetter] = (0, import_react34.useState)(null);
+    const [rewards, setRewards] = (0, import_react34.useState)([]);
+    const clearReward = import_react34.default.useCallback((id) => setRewards((items) => items.filter((item) => item.id !== id)), []);
+    const credentialsRef = (0, import_react34.useRef)(credentials);
     credentialsRef.current = credentials;
-    const activeRef = (0, import_react35.useRef)(canType);
+    const activeRef = (0, import_react34.useRef)(canType);
     activeRef.current = canType && !profile?.player.timedOut;
-    (0, import_react35.useEffect)(() => {
+    (0, import_react34.useEffect)(() => {
       if (canType) input.current?.focus({ preventScroll: true });
     }, [canType]);
-    (0, import_react35.useEffect)(() => {
+    (0, import_react34.useEffect)(() => {
       mounted.current = true;
       return () => {
         mounted.current = false;
         if (retryTimer.current) clearTimeout(retryTimer.current);
       };
     }, []);
-    (0, import_react35.useEffect)(() => {
+    (0, import_react34.useEffect)(() => {
       if (state.nextWord < acknowledged.current || state.nextWord > model.current.nextWord) return;
       const attackStart = state.nextWord - state.wordsInAttack;
       const previewWords = [...new Map([...state.previewWords || [], ...model.current.previewWords || []].map((word2) => [word2.index, word2])).values()].filter((word2) => word2.index >= attackStart);
@@ -62309,14 +62485,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       model.current = next2;
       redraw((value) => value + 1);
     }, [state]);
-    const lastCurseKey = (0, import_react35.useRef)(void 0);
+    const lastCurseKey = (0, import_react34.useRef)(void 0);
     const curseKey = profile?.player.curseKey;
-    const pauseStarted = (0, import_react35.useRef)(null);
-    const flushAfterPause = (0, import_react35.useRef)(async () => {
+    const pauseStarted = (0, import_react34.useRef)(null);
+    const flushAfterPause = (0, import_react34.useRef)(async () => {
     });
-    const keyDownRef = (0, import_react35.useRef)(keyDown);
+    const keyDownRef = (0, import_react34.useRef)(keyDown);
     keyDownRef.current = keyDown;
-    (0, import_react35.useEffect)(() => {
+    (0, import_react34.useEffect)(() => {
       if (!curseKey || lastCurseKey.current === curseKey.id) return;
       lastCurseKey.current = curseKey.id;
       if (!canType) return;
@@ -62327,7 +62503,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       keyDownRef.current({ key, repeat: false, ctrlKey: false, metaKey: false, altKey: false, preventDefault: () => {
       }, nativeEvent: { timeStamp: performance.now() } }, true);
     }, [curseKey, canType]);
-    (0, import_react35.useEffect)(() => {
+    (0, import_react34.useEffect)(() => {
       if (proneSeconds > 0) {
         if (pauseStarted.current === null) pauseStarted.current = performance.now();
       } else {
@@ -62466,6 +62642,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       redraw((value) => value + 1);
     }
     const current = model.current;
+    const sleeping = (current.sleepTurns || 0) > 0;
     const damageScale = (0, import_promotionRules2.promotionDamageMultiplier)(current);
     const scheduled = current.balanced && !current.balancedRandomColors;
     const word = (0, import_proportionalRules2.typingWord)(current);
@@ -62480,62 +62657,67 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const previewExtension = (current.ability === "barbarian" || current.ability === "dragon") && word.color === "gold" && typed.current === word.text && timing.current.mistakes === 0;
     const rowWords = Array.from({ length: (0, import_proportionalRules2.attackWordLimit)(current) + (previewExtension ? (0, import_proportionalRules2.goldWordExtension)(current) : 0) }, (_, offset) => (0, import_proportionalRules2.typingWord)(current, cycleStart + offset));
     const cursor2 = rowWords.slice(0, current.wordsInAttack).reduce((total, item) => total + item.text.length + 1, 0) + typed.current.length - (awaitingSpace.current ? 1 : 0);
-    return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Paper_default, { className: "continuous-typing", elevation: 0, sx: { p: { xs: 2, md: 2.5 }, border: "1px solid #50627a", borderRadius: 2 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Stack_default, { direction: "row", flexWrap: "wrap", gap: 1, children: [
-        (0, import_promotionRules2.promotionLevel)(current) > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: (0, import_promotionRules2.promotionLevel)(current) === 2 ? "Double Promoted \xB7 Normal damage" : "Promoted \xB7 2\xD7 damage", sx: { color: (0, import_promotionRules2.promotionLevel)(current) === 2 ? "#a5f3fc" : "#fde68a", border: "1px solid currentColor" } }),
-        (scheduled || multiplier !== 1) && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `${scheduled ? "Cadence" : current.balanced ? "Quality" : "Rhythm"} \xD7${multiplier.toFixed(scheduled ? 4 : 2)}`, sx: { color: "#e9d5ff" } }),
-        scheduled && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `ATK ${combatNumber(chargedLetters(current, typed.current) * damageScale)}` }),
-        current.balanced ? /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(import_jsx_runtime109.Fragment, { children: [
-          scheduled && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `${current.ability === "cleric" ? "Prayer ready" : "Extra attack"} +${combatNumber((current.ability === "cleric" ? current.balancedHealingDeposit : (current.balancedOrangePower || 0) * damageScale) || 0)}`, sx: { color: colors.orange } }),
-          scheduled && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `Crit +${number((current.balancedCritBonus || 0) * 100)}%`, sx: { color: colors.red } }),
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `${current.ability === "cleric" ? "Prayer" : "Charge"} +${combatNumber((current.ability === "cleric" ? live.balancedHealingBank : live.balancedOrangeBank) || 0)}`, sx: { color: current.ability === "cleric" ? "#facc15" : colors.orange } }),
-          current.ability === "cleric" && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `Prayer pool ${combatNumber(healingPool)}`, sx: { color: "#facc15" } }),
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Box_default, { sx: { minWidth: 110, alignSelf: "center", color: colors.red }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { variant: "caption", children: [
-              "Crit charge +",
-              number(live.balancedCritCharge || 0),
-              "%"
-            ] }),
-            !current.balancedRandomColors && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(LinearProgress_default, { "aria-label": "Crit power charge", variant: "determinate", value: Math.max(0, Math.min(100, 100 * (1 - ((current.balancedCritAt || 131) - (live.balancedCharacters || 0)) / 131))), sx: { bgcolor: "#4c1525", "& .MuiLinearProgress-bar": { bgcolor: colors.red } } })
-          ] })
-        ] }) : null,
-        !scheduled && !!current.dodgeExtraRolls && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `${1 + current.dodgeExtraRolls} dodge rolls`, sx: { color: colors.gold } }),
-        credentials.hostToken && !!current.gold && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `Gold \xD7${current.gold}`, sx: { color: colors.gold } }),
-        current.red > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `Crit ${Math.round(current.red * 100)}%`, sx: { color: colors.red } }),
-        current.green > 0 && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Chip_default, { label: `+${current.green * 4}% per correct word`, sx: { color: colors.green } })
+    return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Paper_default, { className: `continuous-typing${sleeping ? " sleep-typing" : ""}`, elevation: 0, sx: { p: { xs: 2, md: 2.5 }, border: "1px solid #50627a", borderRadius: 2 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Stack_default, { direction: "row", flexWrap: "wrap", gap: 1, children: [
+        sleeping ? /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: "Asleep \xB7 finish this attack to wake up", sx: { color: "#2dd4bf" } }) : /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+          (0, import_promotionRules2.promotionLevel)(current) > 0 && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: (0, import_promotionRules2.promotionLevel)(current) === 2 ? "Double Promoted \xB7 Normal damage" : "Promoted \xB7 2\xD7 damage", sx: { color: (0, import_promotionRules2.promotionLevel)(current) === 2 ? "#a5f3fc" : "#fde68a", border: "1px solid currentColor" } }),
+          (scheduled || multiplier !== 1) && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `${scheduled ? "Cadence" : current.balanced ? "Quality" : "Rhythm"} \xD7${multiplier.toFixed(scheduled ? 4 : 2)}`, sx: { color: "#e9d5ff" } }),
+          scheduled && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `ATK ${combatNumber(chargedLetters(current, typed.current) * damageScale)}` }),
+          current.balanced ? /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+            scheduled && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `${current.ability === "cleric" ? "Prayer ready" : "Extra attack"} +${combatNumber((current.ability === "cleric" ? current.balancedHealingDeposit : (current.balancedOrangePower || 0) * damageScale) || 0)}`, sx: { color: colors.orange } }),
+            scheduled && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `Crit +${number((current.balancedCritBonus || 0) * 100)}%`, sx: { color: colors.red } }),
+            /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `${current.ability === "cleric" ? "Prayer" : "Charge"} +${combatNumber((current.ability === "cleric" ? live.balancedHealingBank : live.balancedOrangeBank) || 0)}`, sx: { color: current.ability === "cleric" ? "#facc15" : colors.orange } }),
+            current.ability === "cleric" && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `Prayer pool ${combatNumber(healingPool)}`, sx: { color: "#facc15" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Box_default, { sx: { minWidth: 110, alignSelf: "center", color: colors.red }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { variant: "caption", children: [
+                "Crit charge +",
+                number(live.balancedCritCharge || 0),
+                "%"
+              ] }),
+              !current.balancedRandomColors && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(LinearProgress_default, { "aria-label": "Crit power charge", variant: "determinate", value: Math.max(0, Math.min(100, 100 * (1 - ((current.balancedCritAt || 131) - (live.balancedCharacters || 0)) / 131))), sx: { bgcolor: "#4c1525", "& .MuiLinearProgress-bar": { bgcolor: colors.red } } })
+            ] })
+          ] }) : null,
+          !scheduled && !!current.dodgeExtraRolls && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `${1 + current.dodgeExtraRolls} dodge rolls`, sx: { color: colors.gold } }),
+          credentials.hostToken && !!current.gold && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `Gold \xD7${current.gold}`, sx: { color: colors.gold } }),
+          current.red > 0 && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `Crit ${Math.round(current.red * 100)}%`, sx: { color: colors.red } }),
+          current.green > 0 && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `+${current.green * 4}% per correct word`, sx: { color: colors.green } })
+        ] }),
+        (current.sleepBankCharacters || 0) > 0 && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Chip_default, { label: `Stored letters ${current.sleepBankCharacters} \xB7 \xD7${(current.sleepBankMultiplier || 1).toFixed(2)}`, sx: { color: "#5eead4" } })
       ] }),
-      proneSeconds > 0 && !profile?.battleDefeatPose && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Alert_default, { severity: "info", role: "status", children: [
+      proneSeconds > 0 && !profile?.battleDefeatPose && /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Alert_default, { severity: "info", role: "status", children: [
         "Knocked prone \xB7 ",
         proneSeconds,
         "s. Typing resumes when you stand."
       ] }),
-      teamActivity && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(TeamActivityCue_default, { activity: teamActivity }),
-      /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { ...shake, className: `battle-impact-shake${profile || hostProfile ? ` typing-input-deck${dragonProfile ? " typing-input-deck-dual" : ""}` : ""}`, children: [
-        hostProfile && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(DragonPortrait, { ...hostProfile, state: profileState, letters: (current.balanced ? live.balancedPower || 0 : chargedLetters(current, typed.current)) * damageScale }),
-        profile && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(TypingPortrait, { ...profile, state: profileState, letters: (current.balanced ? live.balancedPower || 0 : chargedLetters(current, typed.current)) * damageScale }),
-        /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Box_default, { className: "typing-word-input", onClick: () => input.current?.focus(), sx: { mt: 2, position: "relative", cursor: active ? "text" : "default", border: `2px solid ${focused ? "#7dd3fc" : "#344256"}`, borderRadius: 2, p: 2, bgcolor: "#0b1220" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("div", { className: "typing-word-rewards", "aria-hidden": "true", children: rewards.map((reward) => /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(WordRewardBurst, { reward, onDone: clearReward }, reward.id)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("span", { id: wordDescriptionId, hidden: true, children: [
+      teamActivity && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(TeamActivityCue_default, { activity: teamActivity }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)("div", { ...shake, className: `battle-impact-shake${profile || hostProfile ? ` typing-input-deck${dragonProfile ? " typing-input-deck-dual" : ""}` : ""}`, children: [
+        hostProfile && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(DragonPortrait, { ...hostProfile, state: profileState, letters: (current.balanced ? live.balancedPower || 0 : chargedLetters(current, typed.current)) * damageScale }),
+        profile && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(TypingPortrait, { ...profile, state: profileState, letters: (current.balanced ? live.balancedPower || 0 : chargedLetters(current, typed.current)) * damageScale }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Box_default, { className: "typing-word-input", onClick: () => input.current?.focus(), sx: { mt: 2, position: "relative", cursor: active ? "text" : "default", border: `2px solid ${focused ? "#7dd3fc" : "#344256"}`, borderRadius: 2, p: 2, bgcolor: "#0b1220" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("div", { className: "typing-word-rewards", "aria-hidden": "true", children: rewards.map((reward) => /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(WordRewardBurst, { reward, onDone: clearReward }, reward.id)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)("span", { id: wordDescriptionId, hidden: true, children: [
             word.text,
-            word.color === "gold" && " \u2014 golden ability word",
-            word.trigger && word.color !== "gold" && ` \u2014 ${word.color} bonus trigger word`,
-            !scheduled && current.balanced && word.color === "red" && " \u2014 critical attack trigger word"
+            sleeping ? " \u2014 sleep word; letters are stored" : /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(import_jsx_runtime111.Fragment, { children: [
+              word.color === "gold" && " \u2014 golden ability word",
+              word.trigger && word.color !== "gold" && ` \u2014 ${word.color} bonus trigger word`,
+              !scheduled && current.balanced && word.color === "red" && " \u2014 critical attack trigger word"
+            ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Box_default, { className: "typing-word-window", sx: { overflow: "hidden", my: 1, fontSize: { xs: 28, md: 36 }, fontFamily: "monospace", lineHeight: 1.5 }, children: /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Box_default, { "data-testid": "ten-word-row", "aria-hidden": "true", sx: { whiteSpace: "pre", letterSpacing: 0, width: "max-content", transform: `translate3d(-${cursor2}ch, 0, 0)`, transition: "transform 60ms linear", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }, children: rowWords.map((item, offset) => {
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Box_default, { className: "typing-word-window", sx: { overflow: "hidden", my: 1, fontSize: { xs: 28, md: 36 }, fontFamily: "monospace", lineHeight: 1.5 }, children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Box_default, { "data-testid": "ten-word-row", "aria-hidden": "true", sx: { whiteSpace: "pre", letterSpacing: 0, width: "max-content", transform: `translate3d(-${cursor2}ch, 0, 0)`, transition: "transform 60ms linear", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }, children: rowWords.map((item, offset) => {
             const index = cycleStart + offset;
             const prayerWord = current.balanced && current.ability === "cleric" && item.color === "orange";
             const text = index === current.nextWord ? typed.current : completedText.current[index] || "";
-            const glowing = scheduled ? item.trigger : item.color === "gold" || item.color === "red";
-            return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("span", { "data-testid": "typing-word", "data-word-index": index, "data-summon-slot": item.summonSlot, "data-trigger": Boolean(glowing), "aria-label": item.summonSlot !== void 0 ? `Zombie ${item.summonSlot + 1}: ${item.text}` : void 0, children: [
+            const glowing = !sleeping && (scheduled ? item.trigger : item.color === "gold" || item.color === "red");
+            return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)("span", { "data-testid": "typing-word", "data-word-index": index, "data-summon-slot": item.summonSlot, "data-trigger": Boolean(glowing), "aria-label": item.summonSlot !== void 0 ? `Zombie ${item.summonSlot + 1}: ${item.text}` : void 0, children: [
               item.text.split("").map((letter, position3) => {
                 const done = index < current.nextWord || position3 < text.length;
                 const wrong = position3 < text.length && text[position3] !== letter || wrongLetter?.word === index && wrongLetter.position === position3;
-                return /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { "data-incorrect": wrong || void 0, style: { color: wrong ? "#fda4af" : done ? "#64748b" : item.summonSlot !== void 0 ? "#71952c" : prayerWord ? "#facc15" : item.color ? colors[item.color] : "#f8fafc", fontWeight: glowing ? 800 : void 0, textShadow: !wrong && !done && glowing && item.color ? `0 0 8px ${prayerWord ? "#facc15" : colors[item.color]}` : "none", borderBottom: !awaitingSpace.current && index === current.nextWord && position3 === text.length ? "3px solid #fff" : "3px solid transparent" }, children: letter }, position3);
+                return /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("span", { "data-incorrect": wrong || void 0, style: { color: sleeping ? "#2dd4bf" : wrong ? "#fda4af" : done ? "#64748b" : item.summonSlot !== void 0 ? "#71952c" : prayerWord ? "#facc15" : item.color ? colors[item.color] : "#f8fafc", fontWeight: glowing ? 800 : void 0, textShadow: !wrong && !done && glowing && item.color ? `0 0 8px ${prayerWord ? "#facc15" : colors[item.color]}` : "none", borderBottom: !awaitingSpace.current && index === current.nextWord && position3 === text.length ? "3px solid #fff" : "3px solid transparent" }, children: letter }, position3);
               }),
-              /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { "data-testid": awaitingSpace.current && index === current.nextWord - 1 ? "pending-word-space" : void 0, style: { borderBottom: awaitingSpace.current && index === current.nextWord - 1 || index === current.nextWord && text.length === item.text.length ? "3px solid #fff" : "3px solid transparent" }, children: " " })
+              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("span", { "data-testid": awaitingSpace.current && index === current.nextWord - 1 ? "pending-word-space" : void 0, style: { borderBottom: awaitingSpace.current && index === current.nextWord - 1 || index === current.nextWord && text.length === item.text.length ? "3px solid #fff" : "3px solid transparent" }, children: " " })
             ] }, index);
           }) }, cycleStart) }),
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
             "input",
             {
               ref: input,
@@ -62557,19 +62739,19 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
             }
           )
         ] }),
-        dragonProfile && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(DragonPortrait, { ...dragonProfile })
+        dragonProfile && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(DragonPortrait, { ...dragonProfile })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Box_default, { component: "details", sx: { mt: 1, color: "text.secondary", fontSize: 13 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Box_default, { component: "summary", sx: { cursor: "pointer", width: "fit-content" }, children: "Help" }),
-        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Typography_default, { variant: "body2", children: "Correct letters earn attack power. Mistakes earn nothing and never subtract earned ATK or drain saved color banks. A bonus trigger still requires a fully correct word. Cadence and rhythm can add power, never reduce base damage." }),
-        current.balanced && current.balancedRandomColors && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { variant: "body2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Box_default, { component: "details", sx: { mt: 1, color: "text.secondary", fontSize: 13 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Box_default, { component: "summary", sx: { cursor: "pointer", width: "fit-content" }, children: "Help" }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { variant: "body2", children: "Correct letters earn attack power. Mistakes earn nothing and never subtract earned ATK or drain saved color banks. A bonus trigger still requires a fully correct word. Cadence and rhythm can add power, never reduce base damage." }),
+        current.balanced && current.balancedRandomColors && /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { variant: "body2", children: [
           "Random colors: ",
           Object.entries(current.ability === "monk" ? import_proportionalRules2.MONK_BALANCED_COLOR_CHANCES : import_proportionalRules2.BALANCED_COLOR_CHANCES).map(([color2, chance]) => `${color2 === "red" ? "crit" : color2 === "gold" ? "special" : color2} ${Number(chance.toFixed(2))}%`).join(", "),
           ". Quality adds up to 25% to white-letter power and orange, blue, and red bank earnings when the gap is within twice your recent median plus 100 ms, with at least 300 ms allowed. Charge and crit banks still accumulate; perfect colored words activate bonuses. Colors are fixed for each generated word."
         ] }),
-        current.balanced && !scheduled && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: "White words build ATK. Orange words build Charge (yellow Prayer for Clerics); blue builds Block; red builds crit; green earns Dodge from smooth word transitions. Each character builds only its color category. Perfect colored words confirm their bonus immediately. Blue Block never waits for attack release. Special words activate class abilities. Mistakes never drain saved power." }),
-        scheduled && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: "All colors build ATK. Red banks crit, blue banks Block, orange banks extra attack (Prayer for Clerics), and green banks Dodge. Glowing triggers activate saved power. Block builds at half the former rate. Cadence rewards low deviation from each word\u2019s running mean, adds to this attack at release, and resets with the next attack. Dodge measures Space-to-first-letter smoothness against the new word\u2019s letter pace, banking up to half a point per perfect green word. Banked defense has no active visual until triggered." }),
-        /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: [
+        current.balanced && !scheduled && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: "White words build ATK. Orange words build Charge (yellow Prayer for Clerics); blue builds Block; red builds crit; green earns Dodge from smooth word transitions. Each character builds only its color category. Perfect colored words confirm their bonus immediately. Blue Block never waits for attack release. Special words activate class abilities. Mistakes never drain saved power." }),
+        scheduled && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: "All colors build ATK. Red banks crit, blue banks Block, orange banks extra attack (Prayer for Clerics), and green banks Dodge. Glowing triggers activate saved power. Block builds at half the former rate. Cadence rewards low deviation from each word\u2019s running mean, adds to this attack at release, and resets with the next attack. Dodge measures Space-to-first-letter smoothness against the new word\u2019s letter pace, banking up to half a point per perfect green word. Banked defense has no active visual until triggered." }),
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: [
           "Click the words to focus. Press space between words; the final word fires on its last letter. ",
           scheduled ? "Correct letters add damage; each word commits on its last letter. Space moves to the next word." : "Correct letters and spaces add damage.",
           " ",
@@ -62577,12 +62759,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           "Rest between attacks is free. ",
           !current.balanced && "Rhythm allows 200 ms of timing variation."
         ] }),
-        !scheduled && current.dodgeSamples && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: "Start each new word promptly after Space to bank up to 1 Dodge point per transition, with no storage cap. Smooth transitions earn more; slower transitions never remove saved dodge. Banked points give up to a 100% dodge chance. A successful dodge avoids the entire incoming hit, spends 100 points (minimum zero), and keeps your Block. Rest between attacks does not count." }),
-        !current.balanced && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: [
+        !scheduled && current.dodgeSamples && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: "Start each new word promptly after Space to bank up to 1 Dodge point per transition, with no storage cap. Smooth transitions earn more; slower transitions never remove saved dodge. Banked points give up to a 100% dodge chance. A successful dodge avoids the entire incoming hit, spends 100 points (minimum zero), and keeps your Block. Rest between attacks does not count." }),
+        !current.balanced && /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: [
           "30% colored words: perfect blue words block 10% of the next hit; orange adds 10% attack; red adds 10% crit chance; green adds 4% per following correct word. Bonuses stack. Attack bonuses reset when you fire; Block lasts until hit.",
-          credentials.hostToken && current.ability !== "wyrm" && " Dragon attacks: 50% Tail Whip targets a nearby group, 40% Bite or Fireball targets one player, and 10% Flamethrower targets everyone standing. Damage splits evenly among targets before defenses."
+          credentials.hostToken && !["wyrm", "rot", "kraken"].includes(current.ability || "") && " Dragon attacks: 50% Tail Whip targets a nearby group, 40% Bite or Fireball targets one player, and 10% Flamethrower targets everyone standing. Damage splits evenly among targets before defenses."
         ] }),
-        current.ability && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: [
+        current.ability && /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { variant: "body2", sx: { mt: 1 }, children: [
           current.balanced ? "Master earned gold words to activate your class ability." : `Gold words appear ${current.ability === "monk" ? 10 : 5}% of the time. Type them perfectly to earn your ability.`,
           " ",
           current.summonPrefix ? "Each special raises one zombie, up to three. Perfect rancid-green summon words attack before your ten words without adding to your ATK or color bonuses. Taking damage knocks out one zombie; later specials resurrect fallen summons. More living zombies draw more boss attention." : current.balanced && current.ability === "cleric" ? "Prayer replaces Charge. Yellow words build Prayer and ATK in scheduled mode; mistakes preserve saved Prayer. Perfect yellow triggers deposit the saved amount into the shared Prayer pool. On attack release, a gold special turns ATK including bonuses into shared healing, divided by all Clerics in the battle. It heals one random wounded living player from the accumulated pool, spending only their missing HP and saving the rest. That special deals no damage to the dragon." : current.balanced && ["paladin", "necromancer", "rogue"].includes(current.ability) ? "Necromancer gold picks a random player: a downed target is revived using full ATK divided by the Necromancer count, with leftover healing saved. A standing target means normal boss damage, with no saved revive charge. Paladin gives an ally Block using the 20% support budget. Rogue specials add extra dodge rolls." : goldAbilityText[current.ability],
@@ -62590,63 +62772,63 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           scheduled ? "Gold extensions commit on the last letter." : "A gold word extending a run needs Space even if it was previously the last word."
         ] })
       ] }),
-      error && /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Alert_default, { severity: "warning", sx: { mt: 1 }, children: [
+      error && /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Alert_default, { severity: "warning", sx: { mt: 1 }, children: [
         error,
         " Your completed words will retry automatically. ",
-        /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Button_default, { onClick: flush, children: "Retry" })
+        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Button_default, { onClick: flush, children: "Retry" })
       ] })
     ] });
   }
   function DamageBoard({ session, personal = false }) {
-    const [now, setNow] = (0, import_react35.useState)(Date.now());
-    const offset = (0, import_react35.useRef)(0);
-    (0, import_react35.useEffect)(() => {
+    const [now, setNow] = (0, import_react34.useState)(Date.now());
+    const offset = (0, import_react34.useRef)(0);
+    (0, import_react34.useEffect)(() => {
       if (session.serverNow) offset.current = session.serverNow - Date.now();
     }, [session.serverNow]);
-    (0, import_react35.useEffect)(() => {
+    (0, import_react34.useEffect)(() => {
       const timer = setInterval(() => setNow(Date.now()), 500);
       return () => clearInterval(timer);
     }, []);
     const hits = session.projectiles.filter((item) => (item.kind === "damage" || item.kind === "boss") && item.resolvedAt && now + offset.current - item.resolvedAt < 4500).slice().reverse();
-    return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Paper_default, { elevation: 0, sx: { p: 2, border: "1px solid #31394a", borderRadius: 2 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Typography_default, { variant: "h6", fontWeight: 900, children: personal ? "Your damage" : "All player damage" }),
-      /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: personal ? "1fr" : { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" }, gap: 1, mt: 1 }, children: session.players.map((player) => {
+    return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Paper_default, { elevation: 0, sx: { p: 2, border: "1px solid #31394a", borderRadius: 2 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { variant: "h6", fontWeight: 900, children: personal ? "Your damage" : "All player damage" }),
+      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: personal ? "1fr" : { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" }, gap: 1, mt: 1 }, children: session.players.map((player) => {
         const dealt = hits.find((hit) => hit.source === player.code);
         const taken = hits.find((hit) => hit.target === player.code);
-        return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Box_default, { sx: { border: "1px solid #344256", borderRadius: 1, px: 1.5, py: 1, minWidth: 0, bgcolor: player.defeated ? "#28151f" : "#101a2a" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Stack_default, { direction: "row", justifyContent: "space-between", gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Typography_default, { fontWeight: 900, noWrap: true, children: player.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { variant: "body2", whiteSpace: "nowrap", children: [
+        return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Box_default, { sx: { border: "1px solid #344256", borderRadius: 1, px: 1.5, py: 1, minWidth: 0, bgcolor: player.defeated ? "#28151f" : "#101a2a" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Stack_default, { direction: "row", justifyContent: "space-between", gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { fontWeight: 900, noWrap: true, children: player.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { variant: "body2", whiteSpace: "nowrap", children: [
               combatNumber(player.hp),
               " / ",
               combatNumber(player.maxHp),
               " HP"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Stack_default, { direction: "row", gap: 2, sx: { mt: 0.5 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { sx: { color: COMBAT_COLORS.damage }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Stack_default, { direction: "row", gap: 2, sx: { mt: 0.5 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { sx: { color: COMBAT_COLORS.damage }, children: [
               "Dealt ",
               combatNumber(player.totalDamage),
               " ",
-              dealt && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("strong", { className: "damage-flash", style: { color: combatFeedback(dealt).color }, children: combatFeedback(dealt).label }, dealt.id)
+              dealt && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("strong", { className: "damage-flash", style: { color: combatFeedback(dealt).color }, children: combatFeedback(dealt).label }, dealt.id)
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(Typography_default, { sx: { color: COMBAT_COLORS.damage }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { sx: { color: COMBAT_COLORS.damage }, children: [
               "Taken ",
               combatNumber(player.totalTaken || 0),
               " ",
-              taken && /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("strong", { className: "damage-flash", style: { color: combatFeedback(taken).color }, children: combatFeedback(taken).label }, taken.id)
+              taken && /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("strong", { className: "damage-flash", style: { color: combatFeedback(taken).color }, children: combatFeedback(taken).label }, taken.id)
             ] })
           ] })
         ] }, player.code);
       }) })
     ] });
   }
-  var import_react35, import_proportionalRules2, import_balancedRules, import_jsx_runtime109, colors, goldAbilityText, number;
+  var import_react34, import_proportionalRules2, import_balancedRules, import_jsx_runtime111, colors, goldAbilityText, number;
   var init_ContinuousBattle = __esm({
     "src/TypingBoss/ContinuousBattle.tsx"() {
       init_define_process_env();
       init_combatNumbers();
-      import_react35 = __toESM(require_react());
+      import_react34 = __toESM(require_react());
       init_material();
       init_api();
       import_proportionalRules2 = __toESM(require_proportionalRules());
@@ -62661,9 +62843,10 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       init_TeamActivityCue();
       init_promotion();
       init_useImpactShake();
-      import_jsx_runtime109 = __toESM(require_jsx_runtime());
+      import_jsx_runtime111 = __toESM(require_jsx_runtime());
       colors = { blue: "#7dd3fc", orange: "#fdba74", red: "#ff6b6b", green: "#86efac", gold: "#fde047" };
       goldAbilityText = {
+        rot: "Gold releases Sleep Spore on the class. Sleeping players keep typing teal letters. Their completed attack wakes them; letters and earned bonuses carry into the next attack. Repeated sleeps compound stored multipliers.",
         wyrm: "Gold prepares Burrow. Stay underground for the next full attack sequence, then release Consume. The target keeps typing inside the Wyrm and takes ten damage ticks over thirty seconds before being spat out. Overrun makes incoming attacks miss immediately.",
         cleric: "Turn your attack into a heal for the lowest-HP wounded player.",
         barbarian: "Each perfect gold adds two words to this run. Type them to earn more damage and color bonuses. No gold damage multiplier or carryover.",
@@ -62686,7 +62869,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       { label: "DPS", value: entry.dps === void 0 ? "\u2014" : combatNumber(entry.dps), color: COMBAT_COLORS.damage },
       { label: "Strongest attack", value: entry.strongestAttack ? `${combatNumber(entry.strongestAttack.power)} power` : "No landed attack", color: "#facc15" }
     ];
-    return /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(
       Paper_default,
       {
         component: "article",
@@ -62694,29 +62877,29 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         variant: "outlined",
         sx: { p: 2, borderColor: entry.retreated ? "#f59e0b" : entry.isBoss ? "#fb923c" : entry.rank === 1 ? "#facc15" : "#344256", bgcolor: entry.retreated ? "rgba(245,158,11,.10)" : void 0 },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(Stack_default, { direction: "row", alignItems: "center", gap: 1, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Typography_default, { fontWeight: 900, children: entry.isBoss ? entry.name : `#${entry.rank} ${entry.name}` }),
-            entry.isBoss && /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Chip_default, { label: "Boss", size: "small", sx: { color: "#fb923c" } }),
-            entry.retreated && /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Chip_default, { label: "Retreated \xB7 Inactive", size: "small", sx: { color: "#fbbf24", border: "1px solid #f59e0b" } })
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(Stack_default, { direction: "row", alignItems: "center", gap: 1, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Typography_default, { fontWeight: 900, children: entry.isBoss ? entry.name : `#${entry.rank} ${entry.name}` }),
+            entry.isBoss && /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Chip_default, { label: "Boss", size: "small", sx: { color: "#fb923c" } }),
+            entry.retreated && /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Chip_default, { label: "Retreated \xB7 Inactive", size: "small", sx: { color: "#fbbf24", border: "1px solid #f59e0b" } })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 1, mt: 1.5 }, children: metrics.map((metric) => /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(Box_default, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: metric.label }),
-            /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Typography_default, { fontWeight: 900, sx: { color: metric.color }, children: metric.value })
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 1, mt: 1.5 }, children: metrics.map((metric) => /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(Box_default, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: metric.label }),
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Typography_default, { fontWeight: 900, sx: { color: metric.color }, children: metric.value })
           ] }, metric.label)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(Stack_default, { direction: "row", flexWrap: "wrap", columnGap: 2, rowGap: 0.5, sx: { mt: 1.5, color: "#cbd5e1", fontSize: 13 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(Stack_default, { direction: "row", flexWrap: "wrap", columnGap: 2, rowGap: 0.5, sx: { mt: 1.5, color: "#cbd5e1", fontSize: 13 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)("span", { children: [
               "Accuracy: ",
               skill ? `${Number((skill.accuracy * 100).toFixed(1))}%` : "\u2014"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)("span", { children: [
               "WPM: ",
               skill ? num(skill.wpm) : "\u2014"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)("span", { children: [
               "Mean key gap: ",
               skill ? `${num(skill.meanIntervalMs)} ms` : "\u2014"
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)("span", { children: [
               "Timing variation: ",
               skill ? `${num(skill.intervalStdDevMs)} ms` : "\u2014"
             ] })
@@ -62728,23 +62911,23 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   function BattleLeaderboard({ entries: entries2 }) {
     const boss = entries2.find((entry) => entry.isBoss);
     const players = entries2.filter((entry) => !entry.isBoss);
-    return /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(Box_default, { sx: { mt: 2 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Typography_default, { variant: "h6", fontWeight: 900, children: "Battle leaderboard" }),
-      /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(Typography_default, { variant: "body2", sx: { color: "text.secondary", mb: 2 }, children: "Players ranked by total damage. DPS and WPM average the battle duration. Strongest attack shows power before defenses." }),
-      /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(Stack_default, { spacing: 1.5, children: [
-        boss && /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(LeaderboardCard, { entry: boss }),
-        players.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(LeaderboardCard, { entry }, entry.code))
+    return /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(Box_default, { sx: { mt: 2 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Typography_default, { variant: "h6", fontWeight: 900, children: "Battle leaderboard" }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(Typography_default, { variant: "body2", sx: { color: "text.secondary", mb: 2 }, children: "Players ranked by total damage. DPS and WPM average the battle duration. Strongest attack shows power before defenses." }),
+      /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(Stack_default, { spacing: 1.5, children: [
+        boss && /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(LeaderboardCard, { entry: boss }),
+        players.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(LeaderboardCard, { entry }, entry.code))
       ] })
     ] });
   }
-  var import_jsx_runtime110, num;
+  var import_jsx_runtime112, num;
   var init_BattleLeaderboard = __esm({
     "src/TypingBoss/BattleLeaderboard.tsx"() {
       init_define_process_env();
       init_combatNumbers();
       init_material();
       init_combatFeedback();
-      import_jsx_runtime110 = __toESM(require_jsx_runtime());
+      import_jsx_runtime112 = __toESM(require_jsx_runtime());
       num = (value) => Number(value.toFixed(2)).toLocaleString();
     }
   });
@@ -62775,15 +62958,15 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/TypingBoss/HostBattleLog.tsx
-  var import_react36, import_jsx_runtime111, colors2, BattleLogRow;
+  var import_react35, import_jsx_runtime113, colors2, BattleLogRow;
   var init_HostBattleLog = __esm({
     "src/TypingBoss/HostBattleLog.tsx"() {
       init_define_process_env();
-      import_react36 = __toESM(require_react());
+      import_react35 = __toESM(require_react());
       init_material();
       init_combatFeedback();
       init_battleLog();
-      import_jsx_runtime111 = __toESM(require_jsx_runtime());
+      import_jsx_runtime113 = __toESM(require_jsx_runtime());
       colors2 = {
         Damage: COMBAT_COLORS.damage,
         Healing: COMBAT_COLORS.healing,
@@ -62793,12 +62976,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         Buff: COMBAT_COLORS.shield,
         Game: "#e2e8f0"
       };
-      BattleLogRow = import_react36.default.memo(function BattleLogRow2({ entry }) {
-        return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Box_default, { component: "li", sx: { display: "flex", gap: 1.5, alignItems: "flex-start", py: 1.25, px: 1, borderBottom: "1px solid #2b394e", borderLeft: `3px solid ${colors2[entry.category]}` }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { component: "time", dateTime: new Date(entry.at).toISOString(), variant: "caption", sx: { color: "#94a3b8", fontFamily: "monospace", whiteSpace: "nowrap", pt: 0.2 }, children: new Date(entry.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Box_default, { sx: { minWidth: 0 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Typography_default, { variant: "body2", sx: { color: colors2[entry.category], fontWeight: 800, overflowWrap: "anywhere" }, children: entry.message }),
-            /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Typography_default, { variant: "caption", sx: { color: "#aabbd0", display: "block", overflowWrap: "anywhere" }, children: [
+      BattleLogRow = import_react35.default.memo(function BattleLogRow2({ entry }) {
+        return /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(Box_default, { component: "li", sx: { display: "flex", gap: 1.5, alignItems: "flex-start", py: 1.25, px: 1, borderBottom: "1px solid #2b394e", borderLeft: `3px solid ${colors2[entry.category]}` }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(Typography_default, { component: "time", dateTime: new Date(entry.at).toISOString(), variant: "caption", sx: { color: "#94a3b8", fontFamily: "monospace", whiteSpace: "nowrap", pt: 0.2 }, children: new Date(entry.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(Box_default, { sx: { minWidth: 0 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(Typography_default, { variant: "body2", sx: { color: colors2[entry.category], fontWeight: 800, overflowWrap: "anywhere" }, children: entry.message }),
+            /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(Typography_default, { variant: "caption", sx: { color: "#aabbd0", display: "block", overflowWrap: "anywhere" }, children: [
               entry.category,
               entry.detail ? ` \xB7 ${entry.detail}` : ""
             ] })
@@ -62809,26 +62992,26 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   });
 
   // src/TypingBoss/MainMenu.tsx
-  var import_jsx_runtime112, ASSETS8;
+  var import_jsx_runtime114, ASSETS8;
   var init_MainMenu = __esm({
     "src/TypingBoss/MainMenu.tsx"() {
       init_define_process_env();
       init_MenuFrame();
       init_mainMenu();
-      import_jsx_runtime112 = __toESM(require_jsx_runtime());
+      import_jsx_runtime114 = __toESM(require_jsx_runtime());
       ASSETS8 = `${"".replace(/\/$/, "")}/assets/typing-boss`;
     }
   });
 
   // src/TypingBoss/RoomCreationGate.tsx
-  var import_react37, import_jsx_runtime113;
+  var import_react36, import_jsx_runtime115;
   var init_RoomCreationGate = __esm({
     "src/TypingBoss/RoomCreationGate.tsx"() {
       init_define_process_env();
-      import_react37 = __toESM(require_react());
+      import_react36 = __toESM(require_react());
       init_MainMenu();
       init_api();
-      import_jsx_runtime113 = __toESM(require_jsx_runtime());
+      import_jsx_runtime115 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -62849,8 +63032,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     } : convert(boss) };
   }
   function usePortraitProjectileLayout(rootRef, sceneRef, profileRef, positions, boss, ownCode, dragonRef) {
-    const [layout, setLayout] = (0, import_react38.useState)(null);
-    (0, import_react38.useLayoutEffect)(() => {
+    const [layout, setLayout] = (0, import_react37.useState)(null);
+    (0, import_react37.useLayoutEffect)(() => {
       const root = rootRef.current, scene = sceneRef.current, profile = profileRef.current;
       if (!root || !scene || !profile) return;
       let frame = 0;
@@ -62878,11 +63061,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }, [rootRef, sceneRef, profileRef, positions, boss, ownCode, dragonRef]);
     return layout;
   }
-  var import_react38;
+  var import_react37;
   var init_usePortraitProjectileLayout = __esm({
     "src/TypingBoss/usePortraitProjectileLayout.ts"() {
       init_define_process_env();
-      import_react38 = __toESM(require_react());
+      import_react37 = __toESM(require_react());
     }
   });
 
@@ -62892,10 +63075,10 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     default: () => KrakenPreview
   });
   function KrakenPreview() {
-    const [effect, setEffect] = (0, import_react39.useState)({ kind: "none", at: Date.now() }), [count, setCount] = (0, import_react39.useState)(12);
-    const [selected, setSelected] = (0, import_react39.useState)("tentacleStrike"), [frame, setFrame] = (0, import_react39.useState)(), [resolved, setResolved] = (0, import_react39.useState)(false);
-    const [promoted, setPromoted] = (0, import_react39.useState)(false), clock = (0, import_react39.useRef)(0);
-    const [bossHealth, setBossHealth] = (0, import_react39.useState)(1);
+    const [effect, setEffect] = (0, import_react38.useState)({ kind: "none", at: Date.now() }), [count, setCount] = (0, import_react38.useState)(12);
+    const [selected, setSelected] = (0, import_react38.useState)("tentacleStrike"), [frame, setFrame] = (0, import_react38.useState)(), [resolved, setResolved] = (0, import_react38.useState)(false);
+    const [promoted, setPromoted] = (0, import_react38.useState)(false), clock = (0, import_react38.useRef)(0);
+    const [bossHealth, setBossHealth] = (0, import_react38.useState)(1);
     const config = import_krakenAnimationRules3.KRAKEN_ANIMATIONS[selected];
     const play = (kind) => {
       setSelected(kind);
@@ -62903,7 +63086,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       setResolved(false);
       setEffect({ kind: kind === "special" ? "curse" : kind, at: Date.now() });
     };
-    (0, import_react39.useEffect)(() => {
+    (0, import_react38.useEffect)(() => {
       const timer = setTimeout(() => setResolved(true), config.impact);
       return () => clearTimeout(timer);
     }, [effect.at, config.impact]);
@@ -62973,46 +63156,46 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       ...selected !== "special" ? { krakenAttack: selected } : {}
     };
     const inspectionCast = selected === "special" ? { id: String(effect.at), at: effect.at, until: effect.at + config.duration } : void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(Box_default, { className: "kraken-preview", sx: { p: 2 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Typography_default, { variant: "h5", children: "Kraken battle preview" }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Typography_default, { children: "Replay each attack, or inspect its drawn frames. No room or battle submissions." }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: Object.entries(import_krakenAnimationRules3.KRAKEN_ANIMATIONS).map(([kind, value]) => /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(Button_default, { variant: selected === kind ? "contained" : "outlined", onClick: () => play(kind), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Box_default, { className: "kraken-preview", sx: { p: 2 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { variant: "h5", children: "Kraken battle preview" }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { children: "Replay each attack, or inspect its drawn frames. No room or battle submissions." }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: Object.entries(import_krakenAnimationRules3.KRAKEN_ANIMATIONS).map(([kind, value]) => /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Button_default, { variant: selected === kind ? "contained" : "outlined", onClick: () => play(kind), children: [
         value.label,
         " \xB7 ",
         value.frames,
         " frames"
       ] }, kind)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Box_default, { sx: { maxWidth: 680, mx: "auto", border: "1px solid #164e63", borderRadius: 3, overflow: "hidden", background: "radial-gradient(ellipse at 50% 80%,#164e63,#020617 75%)" }, children: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(KrakenAtlasSprite, { width: "100%", pose, clock, cast: inspectionCast, inspectFrame: frame }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", justifyContent: "center", alignItems: "center", sx: { my: 1 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { onClick: () => play(selected), children: "Replay" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { onClick: () => setFrame(Math.floor(config.impact / config.duration * config.frames)), children: "Inspect impact frame" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { disabled: frame === void 0 || frame === 0, onClick: () => setFrame(Math.max(0, (frame || 0) - 1)), children: "Previous frame" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { disabled: frame === void 0 || frame === config.frames - 1, onClick: () => setFrame(Math.min(config.frames - 1, (frame || 0) + 1)), children: "Next frame" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Typography_default, { children: frame === void 0 ? `${config.duration / 1e3}s playback` : `Frame ${frame + 1} / ${config.frames}` })
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Box_default, { sx: { maxWidth: 680, mx: "auto", border: "1px solid #164e63", borderRadius: 3, overflow: "hidden", background: "radial-gradient(ellipse at 50% 80%,#164e63,#020617 75%)" }, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(KrakenAtlasSprite, { width: "100%", pose, clock, cast: inspectionCast, inspectFrame: frame }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", justifyContent: "center", alignItems: "center", sx: { my: 1 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: () => play(selected), children: "Replay" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: () => setFrame(Math.floor(config.impact / config.duration * config.frames)), children: "Inspect impact frame" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { disabled: frame === void 0 || frame === 0, onClick: () => setFrame(Math.max(0, (frame || 0) - 1)), children: "Previous frame" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { disabled: frame === void 0 || frame === config.frames - 1, onClick: () => setFrame(Math.min(config.frames - 1, (frame || 0) + 1)), children: "Next frame" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { children: frame === void 0 ? `${config.duration / 1e3}s playback` : `Frame ${frame + 1} / ${config.frames}` })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { onClick: () => setEffect({ kind: "prone", at: Date.now() }), children: "Prone for 5 seconds" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { onClick: () => setCount(count === 12 ? 30 : 12), children: count === 12 ? "Show 30 players" : "Show 12 players" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { onClick: () => setPromoted(!promoted), children: promoted ? "Preview normal hero" : "Preview promoted hero" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { onClick: () => setBossHealth((hp) => Math.max(0, hp - 0.25)), children: "Hit boss for 25% HP" }),
-        /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Button_default, { onClick: () => setBossHealth(1), children: "Reset boss HP" })
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: () => setEffect({ kind: "prone", at: Date.now() }), children: "Prone for 5 seconds" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: () => setCount(count === 12 ? 30 : 12), children: count === 12 ? "Show 30 players" : "Show 12 players" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: () => setPromoted(!promoted), children: promoted ? "Preview normal hero" : "Preview promoted hero" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: () => setBossHealth((hp) => Math.max(0, hp - 0.25)), children: "Hit boss for 25% HP" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: () => setBossHealth(1), children: "Reset boss HP" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(PlayerTypingBattle, { session, me: session.players[0], code: "hero0", active: false }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(Typography_default, { sx: { mt: 2 }, children: "Classroom view" }),
-      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(BattleScene, { session })
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(PlayerTypingBattle, { session, me: session.players[0], code: "hero0", active: false }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { sx: { mt: 2 }, children: "Classroom view" }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BattleScene, { session })
     ] });
   }
-  var import_react39, import_proportionalRules3, import_krakenAnimationRules3, import_jsx_runtime114;
+  var import_react38, import_proportionalRules3, import_krakenAnimationRules3, import_jsx_runtime116;
   var init_KrakenPreview = __esm({
     "src/TypingBoss/KrakenPreview.tsx"() {
       init_define_process_env();
-      import_react39 = __toESM(require_react());
+      import_react38 = __toESM(require_react());
       init_material();
       init_TypingBossApp();
       import_proportionalRules3 = __toESM(require_proportionalRules());
       init_KrakenAtlasSprite();
       import_krakenAnimationRules3 = __toESM(require_krakenAnimationRules());
-      import_jsx_runtime114 = __toESM(require_jsx_runtime());
+      import_jsx_runtime116 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -63026,8 +63209,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const count = Math.max(1, Math.min(30, Number(options.get("players")) || 12));
     const host = options.get("role") === "host", kraken = options.get("boss") === "kraken", wyrm = options.get("boss") === "wyrm";
     const ownClass = options.get("class") || "paladin";
-    const [endingAt, setEndingAt] = (0, import_react40.useState)(() => Date.now() - (Number(options.get("elapsed")) || 0));
-    const [statsOpen, setStatsOpen] = (0, import_react40.useState)(false), [outcomeDismissed, setOutcomeDismissed] = (0, import_react40.useState)(false);
+    const [endingAt, setEndingAt] = (0, import_react39.useState)(() => Date.now() - (Number(options.get("elapsed")) || 0));
+    const [statsOpen, setStatsOpen] = (0, import_react39.useState)(false), [outcomeDismissed, setOutcomeDismissed] = (0, import_react39.useState)(false);
     const classes3 = ["paladin", "cleric", "barbarian", "rogue", "necromancer", "monk"];
     const state = (0, import_proportionalRules4.initializeBalanced)((0, import_proportionalRules4.createTypingState)(123, host ? wyrm ? "wyrm" : "dragon" : ownClass));
     const promotionLevel3 = Math.max(0, Math.min(2, Number(options.get("promotion")) || 0));
@@ -63102,25 +63285,25 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         });
       }
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(PageFrame, { wide: true, battle: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(BattleMenu, { status: "active", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("a", { href: "?players=30", children: "30 players" }),
+    return /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(PageFrame, { wide: true, battle: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(BattleMenu, { status: "active", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("a", { href: "?players=30", children: "30 players" }),
         " \xB7 ",
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("a", { href: "?players=3", children: "3 players" }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("a", { href: "?players=3", children: "3 players" }),
         " \xB7 ",
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("a", { href: "?role=host&players=30", children: "Host" }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("a", { href: "?role=host&players=30", children: "Host" }),
         " \xB7 ",
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("a", { href: "?boss=kraken&players=30", children: "Kraken" })
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("a", { href: "?boss=kraken&players=30", children: "Kraken" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(BattleStatus, { session }),
-      wyrm && options.has("action") && /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Button_default, { onClick: () => setEndingAt(Date.now()), children: "Replay Wyrm attack" }),
-      /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(Stack_default, { className: "battle-session-stack", children: host ? /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(import_jsx_runtime115.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(BattleScene, { session }),
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(ContinuousTyping, { sessionId: "preview", credentials: {}, state, active: false, hostProfile: { boss: session.boss, events: [] } })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(PlayerTypingBattle, { session, me: session.players[0], code: "hero0", active: false }) }),
-      options.has("results") && /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(import_jsx_runtime115.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(BattleStatsModal, { open: statsOpen, session, onClose: () => setStatsOpen(false) }),
-        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(BattleStatus, { session }),
+      wyrm && options.has("action") && /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Button_default, { onClick: () => setEndingAt(Date.now()), children: "Replay Wyrm attack" }),
+      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Stack_default, { className: "battle-session-stack", children: host ? /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(BattleScene, { session }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(ContinuousTyping, { sessionId: "preview", credentials: {}, state, active: false, hostProfile: { boss: session.boss, events: [] } })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(PlayerTypingBattle, { session, me: session.players[0], code: "hero0", active: false }) }),
+      options.has("results") && /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(import_jsx_runtime117.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(BattleStatsModal, { open: statsOpen, session, onClose: () => setStatsOpen(false) }),
+        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
           BattleOutcomeModal,
           {
             open: ["victory", "defeat", "draw"].includes(session.status) && !statsOpen && !outcomeDismissed,
@@ -63135,17 +63318,17 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       ] })
     ] });
   }
-  var import_react40, import_proportionalRules4, import_jsx_runtime115;
+  var import_react39, import_proportionalRules4, import_jsx_runtime117;
   var init_BattleLayoutPreview = __esm({
     "src/TypingBoss/BattleLayoutPreview.tsx"() {
       init_define_process_env();
-      import_react40 = __toESM(require_react());
+      import_react39 = __toESM(require_react());
       init_material();
       init_TypingBossApp();
       init_BattleStatus();
       init_ContinuousBattle();
       import_proportionalRules4 = __toESM(require_proportionalRules());
-      import_jsx_runtime115 = __toESM(require_jsx_runtime());
+      import_jsx_runtime117 = __toESM(require_jsx_runtime());
     }
   });
 
@@ -63179,15 +63362,15 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     );
   }
   function useNow(intervalMs = 250) {
-    const [now, setNow] = (0, import_react41.useState)(Date.now());
-    (0, import_react41.useEffect)(() => {
+    const [now, setNow] = (0, import_react40.useState)(Date.now());
+    (0, import_react40.useEffect)(() => {
       const timer = window.setInterval(() => setNow(Date.now()), intervalMs);
       return () => window.clearInterval(timer);
     }, [intervalMs]);
     return now;
   }
   function PageFrame({ children, wide = false, battle = false }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
       Box_default,
       {
         className: battle ? "battle-live-page" : void 0,
@@ -63197,19 +63380,19 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           color: "text.primary",
           py: { xs: 2, md: 3 }
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Container_default, { maxWidth: wide ? false : "xl", children })
+        children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Container_default, { maxWidth: wide ? false : "xl", children })
       }
     );
   }
   function BattleMenu({ status, children }) {
-    const [expanded, setExpanded] = (0, import_react41.useState)(status === "setup");
-    (0, import_react41.useEffect)(() => {
+    const [expanded, setExpanded] = (0, import_react40.useState)(status === "setup");
+    (0, import_react40.useEffect)(() => {
       setExpanded(status === "setup");
     }, [status]);
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Accordion_default, { className: "battle-menu", disableGutters: true, expanded, onChange: (_event, value) => setExpanded(value), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(AccordionSummary_default, { expandIcon: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ExpandMore_default, {}), children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { fontWeight: 800, children: "Battle menu" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(AccordionDetails_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { component: Link, to: "/typing-boss/animations", sx: { mb: 1 }, children: "Preview animations" }),
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Accordion_default, { className: "battle-menu", disableGutters: true, expanded, onChange: (_event, value) => setExpanded(value), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(AccordionSummary_default, { expandIcon: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(ExpandMore_default, {}), children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { fontWeight: 800, children: "Battle menu" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(AccordionDetails_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { component: Link, to: "/typing-boss/animations", sx: { mb: 1 }, children: "Preview animations" }),
         children
       ] })
     ] });
@@ -63228,7 +63411,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     size = 42
   }) {
     const info = CLASS_INFO[classId];
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
       Box_default,
       {
         sx: {
@@ -63247,14 +63430,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     );
   }
   function classIcon(classId) {
-    if (classId === "cleric" || classId === "paladin") return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Shield_default, {});
-    if (classId === "barbarian") return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(LocalFireDepartment_default, {});
-    if (classId === "rogue") return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(AutoFixHigh_default, {});
-    if (classId === "necromancer") return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Favorite_default, {});
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Bolt_default, {});
+    if (classId === "cleric" || classId === "paladin") return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Shield_default, {});
+    if (classId === "barbarian") return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(LocalFireDepartment_default, {});
+    if (classId === "rogue") return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(AutoFixHigh_default, {});
+    if (classId === "necromancer") return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Favorite_default, {});
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Bolt_default, {});
   }
   function PlayerCharacterSprite(props) {
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(CombatCharacter, { ...props });
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(CombatCharacter, { ...props });
   }
   function playerHealthColor(hp, maxHp, defeated = false) {
     if (defeated) return "#64748b";
@@ -63268,7 +63451,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     height: height2 = 10,
     boss = false
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
       Box_default,
       {
         sx: {
@@ -63277,7 +63460,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           borderRadius: 999,
           overflow: "hidden"
         },
-        children: boss ? /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BossHealthFill, { hp: value, maxHp: max, color: color2 }) : /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+        children: boss ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BossHealthFill, { hp: value, maxHp: max, color: color2 }) : /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
           Box_default,
           {
             sx: {
@@ -63304,11 +63487,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const draw = session.status === "draw";
     const ending = useDragonEnding(session);
     const celebrating = useVictoryCelebration(session);
-    (0, import_react41.useEffect)(() => {
+    (0, import_react40.useEffect)(() => {
       if (open && session.status === "victory" && !celebrating) onStats();
     }, [open, session.status, celebrating, onStats]);
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Dialog_default, { open: open && session.status !== "victory" && !ending.playing && !celebrating, onClose, maxWidth: session.mode === "proportional" ? "md" : "sm", fullWidth: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Dialog_default, { open: open && session.status !== "victory" && !ending.playing && !celebrating, onClose, maxWidth: session.mode === "proportional" ? "md" : "sm", fullWidth: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
         DialogTitle_default,
         {
           sx: {
@@ -63321,19 +63504,19 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           children: draw ? "DRAW" : victory ? "VICTORY" : "DEFEAT"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(DialogContent_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { sx: { textAlign: "center", color: "text.secondary" }, children: session.endReason === "time-limit" ? `Time is up! Team HP: ${session.timedResult?.teamHpPercent.toFixed(1)}% \xB7 Boss HP: ${session.timedResult?.bossHpPercent.toFixed(1)}%. ${draw ? "Both sides finished with the same HP percentage." : session.status === "victory" ? "The team wins with the higher remaining HP percentage." : "The boss wins with the higher remaining HP percentage."}` : session.mode === "proportional" && host ? victory ? "Your dragon defeated the party." : "The players defeated your dragon." : victory ? `${session.boss.name} has fallen.` : "The party was knocked out." }),
-        session.leaderboard && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BattleLeaderboard, { entries: session.leaderboard })
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(DialogContent_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { textAlign: "center", color: "text.secondary" }, children: session.endReason === "time-limit" ? `Time is up! Team HP: ${session.timedResult?.teamHpPercent.toFixed(1)}% \xB7 Boss HP: ${session.timedResult?.bossHpPercent.toFixed(1)}%. ${draw ? "Both sides finished with the same HP percentage." : session.status === "victory" ? "The team wins with the higher remaining HP percentage." : "The boss wins with the higher remaining HP percentage."}` : session.mode === "proportional" && host ? victory ? "Your dragon defeated the party." : "The players defeated your dragon." : victory ? `${session.boss.name} has fallen.` : "The party was knocked out." }),
+        session.leaderboard && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BattleLeaderboard, { entries: session.leaderboard })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(DialogActions_default, { sx: { justifyContent: "center", pb: 2 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: onStats, variant: "outlined", children: "See Stats" }),
-        onRematch ? /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: onRematch, disabled: busy, variant: "contained", children: "Rematch" }) : /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { color: "text.secondary", children: "Waiting for the host to start a rematch." }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: onClose, children: "Back to battle" })
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(DialogActions_default, { sx: { justifyContent: "center", pb: 2 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { onClick: onStats, variant: "outlined", children: "See Stats" }),
+        onRematch ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { onClick: onRematch, disabled: busy, variant: "contained", children: "Rematch" }) : /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { color: "text.secondary", children: "Waiting for the host to start a rematch." }),
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { onClick: onClose, children: "Back to battle" })
       ] })
     ] });
   }
   function StatTile({ label, value }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
       Box_default,
       {
         sx: {
@@ -63343,8 +63526,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           bgcolor: "#0f151f"
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { variant: "caption", sx: { color: "text.secondary", fontWeight: 800 }, children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { sx: { fontWeight: 950, fontSize: 20, color: label === "Damage" || label === "Avg DPS" || label === "Boss Hits" ? COMBAT_COLORS.damage : label === "Healing" || label === "Revives" ? COMBAT_COLORS.healing : label === "Buffs" ? COMBAT_COLORS.shield : label === "Evades" || label === "Dodges" ? COMBAT_COLORS.dodge : void 0 }, children: value })
+          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { variant: "caption", sx: { color: "text.secondary", fontWeight: 800 }, children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { fontWeight: 950, fontSize: 20, color: label === "Damage" || label === "Avg DPS" || label === "Boss Hits" ? COMBAT_COLORS.damage : label === "Healing" || label === "Revives" ? COMBAT_COLORS.healing : label === "Buffs" ? COMBAT_COLORS.shield : label === "Evades" || label === "Dodges" ? COMBAT_COLORS.dodge : void 0 }, children: value })
         ]
       }
     );
@@ -63356,63 +63539,63 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     onClose
   }) {
     if (session.mode === "proportional") {
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Dialog_default, { open, onClose, maxWidth: "lg", fullWidth: true, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DialogTitle_default, { sx: { fontWeight: 950 }, children: "Proportional Battle Stats" }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DialogContent_default, { children: session.leaderboard ? /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BattleLeaderboard, { entries: session.leaderboard }) : /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DamageBoard, { session, personal: Boolean(me) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DialogActions_default, { children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: onClose, children: "Close" }) })
+      return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Dialog_default, { open, onClose, maxWidth: "lg", fullWidth: true, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DialogTitle_default, { sx: { fontWeight: 950 }, children: "Proportional Battle Stats" }),
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DialogContent_default, { children: session.leaderboard ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BattleLeaderboard, { entries: session.leaderboard }) : /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DamageBoard, { session, personal: Boolean(me) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DialogActions_default, { children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { onClick: onClose, children: "Close" }) })
       ] });
     }
     const rankedPlayers = [...session.players].sort(
       (a, b) => b.totalDamage - a.totalDamage
     );
     const focus = me || rankedPlayers[0] || null;
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Dialog_default, { open, onClose, maxWidth: "md", fullWidth: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DialogTitle_default, { sx: { fontWeight: 950 }, children: me ? "Personal Stats" : "Battle Stats" }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DialogContent_default, { children: /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { spacing: 2, children: [
-        focus && /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Dialog_default, { open, onClose, maxWidth: "md", fullWidth: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DialogTitle_default, { sx: { fontWeight: 950 }, children: me ? "Personal Stats" : "Battle Stats" }),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DialogContent_default, { children: /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { spacing: 2, children: [
+        focus && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
           Paper_default,
           {
             elevation: 0,
             sx: { border: "1px solid #31394a", borderRadius: 2, p: 2 },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { direction: "row", spacing: 1.5, alignItems: "center", sx: { mb: 1.5 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ClassMark, { classId: focus.classId, size: 42 }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Box_default, { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { sx: { fontWeight: 950 }, children: focus.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: focus.classLabel })
+              /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { direction: "row", spacing: 1.5, alignItems: "center", sx: { mb: 1.5 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(ClassMark, { classId: focus.classId, size: 42 }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Box_default, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { fontWeight: 950 }, children: focus.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: focus.classLabel })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Grid_default, { container: true, spacing: 1, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Damage", value: combatNumber(focus.totalDamage) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Healing", value: combatNumber(focus.totalHealing) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Accuracy", value: `${Math.round(focus.accuracy * 100)}%` }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Avg DPS", value: combatNumber(focus.averageDps) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Turns", value: focus.turnsTaken }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Buffs", value: focus.totalBuffs }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Revives", value: focus.totalResurrections }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Evades", value: focus.specialEvades }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Boss Hits", value: focus.bossHitsTaken }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(StatTile, { label: "Dodges", value: focus.regularBossMisses }) })
+              /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Grid_default, { container: true, spacing: 1, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Damage", value: combatNumber(focus.totalDamage) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Healing", value: combatNumber(focus.totalHealing) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Accuracy", value: `${Math.round(focus.accuracy * 100)}%` }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Avg DPS", value: combatNumber(focus.averageDps) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Turns", value: focus.turnsTaken }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Buffs", value: focus.totalBuffs }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Revives", value: focus.totalResurrections }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Evades", value: focus.specialEvades }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Boss Hits", value: focus.bossHitsTaken }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Grid_default, { item: true, xs: 6, sm: 3, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(StatTile, { label: "Dodges", value: focus.regularBossMisses }) })
               ] })
             ]
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { spacing: 1, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { sx: { fontWeight: 950 }, children: "Party Ranking" }),
-          rankedPlayers.map((player, index) => /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { spacing: 1, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { fontWeight: 950 }, children: "Party Ranking" }),
+          rankedPlayers.map((player, index) => /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
             Paper_default,
             {
               elevation: 0,
               sx: { border: "1px solid #31394a", borderRadius: 1, p: 1 },
-              children: /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { direction: "row", spacing: 1, alignItems: "center", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Typography_default, { sx: { fontWeight: 950, width: 28 }, children: [
+              children: /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { direction: "row", spacing: 1, alignItems: "center", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Typography_default, { sx: { fontWeight: 950, width: 28 }, children: [
                   "#",
                   index + 1
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ClassMark, { classId: player.classId, size: 34 }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Box_default, { sx: { minWidth: 0, flex: 1 }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Typography_default, { sx: { fontWeight: 900 }, children: player.name }),
-                  /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(ClassMark, { classId: player.classId, size: 34 }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Box_default, { sx: { minWidth: 0, flex: 1 }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { fontWeight: 900 }, children: player.name }),
+                  /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: [
                     "Dmg ",
                     combatNumber(player.totalDamage),
                     " | Heal ",
@@ -63430,9 +63613,9 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           ))
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(DialogActions_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { component: Link, to: "/typing-boss/join", children: "Join a Game" }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Button_default, { onClick: onClose, variant: "contained", children: "Close" })
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(DialogActions_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { component: Link, to: "/typing-boss/join", children: "Join a Game" }),
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { onClick: onClose, variant: "contained", children: "Close" })
       ] })
     ] });
   }
@@ -63453,12 +63636,13 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   }
   function useBattlePositions(players, spawns, proportional = true) {
     const rosterKey = JSON.stringify(players.map((player) => player.code));
-    return (0, import_react41.useMemo)(() => {
+    return (0, import_react40.useMemo)(() => {
       const codes = JSON.parse(rosterKey);
       return proportional ? new Map(codes.map((code, index) => [code, (0, import_proportionalRules5.proportionalPlayerPoint)(index, codes.length)])) : playerHostPositions(codes.map((code) => ({ code })), spawns);
     }, [rosterKey, spawns, proportional]);
   }
   function projectileArtFor(projectile, playerByCode) {
+    if (projectile.bossId === "ladyOfRot" && projectile.kind === "boss") return null;
     if (projectile.bossId === "giantSandWyrm" && projectile.kind === "boss") return null;
     if (projectile.kind === "boss") {
       const bossId = projectile.bossId || "cindermaw";
@@ -63466,6 +63650,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         emberWhelp: 42,
         cindermaw: 54,
         infernalDragon: 68,
+        ladyOfRot: 68,
         kraken: 68,
         giantSandWyrm: 68
       };
@@ -63508,25 +63693,25 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     };
   }
   function PlayerTypingBattle({ session, me, code, playerToken, active }) {
-    const rootRef = (0, import_react41.useRef)(null), sceneRef = (0, import_react41.useRef)(null), profileRef = (0, import_react41.useRef)(null), dragonRef = (0, import_react41.useRef)(null);
+    const rootRef = (0, import_react40.useRef)(null), sceneRef = (0, import_react40.useRef)(null), profileRef = (0, import_react40.useRef)(null), dragonRef = (0, import_react40.useRef)(null);
     const arena = arenaForBoss(session.boss.id);
     const positions = useBattlePositions(session.players, arena.hostSpawns);
     const layout = usePortraitProjectileLayout(rootRef, sceneRef, profileRef, positions, arena.hostBossPoint, me.code, dragonRef);
-    const ownProjectiles = (0, import_react41.useMemo)(() => session.projectiles.filter((shot) => shot.source === me.code || shot.target === me.code), [session.projectiles, me.code]);
-    const personalAnimations = (0, import_react41.useMemo)(() => collectCombatAnimations(ownProjectiles), [ownProjectiles]);
+    const ownProjectiles = (0, import_react40.useMemo)(() => session.projectiles.filter((shot) => shot.source === me.code || shot.target === me.code), [session.projectiles, me.code]);
+    const personalAnimations = (0, import_react40.useMemo)(() => collectCombatAnimations(ownProjectiles), [ownProjectiles]);
     const ending = useDragonEnding(session);
     const events = personalAnimations.get(me.code) || NO_ANIMATION_EVENTS;
     const dragonEvents = personalAnimations.get("boss") || NO_ANIMATION_EVENTS;
-    const personalBoss = (0, import_react41.useMemo)(() => ({ ...session.boss, hurt: void 0, flameBreath: void 0, queuedStrongReactions: void 0, queuedAttacks: void 0 }), [session.boss]);
-    const personalPositions = (0, import_react41.useMemo)(() => layout ? /* @__PURE__ */ new Map([[me.code, layout.positions.get(me.code)]]) : /* @__PURE__ */ new Map(), [layout, me.code]);
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { spacing: 2, className: "player-battle-stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(InactivityWarning, { sessionId: session.id, player: me, active: session.status === "active", countdownEndsAt: session.countdownEndsAt, serverNow: session.serverNow }),
-      session.boss.id === "giantSandWyrm" && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ConsumeNotice, { player: me, serverNow: session.serverNow, active: session.status === "active" }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(RecoveryNotice, { teamMode: session.teamMode, player: me, active: session.status === "active", serverNow: session.serverNow }),
-      me.classId === "necromancer" && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Chip_default, { label: session.teamMode ? `Zombies ${me.summons?.filter((summon) => summon.alive).length || 0} / 3 \xB7 Gold raises a summon` : `Revival healing bank ${combatNumber(session.necroHealingPool || 0)}` }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BattleScene, { session, ownCode: me.code, sceneRef }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Box_default, { ref: rootRef, "data-testid": "personal-typing-stage", className: "personal-typing-stage", sx: { position: "relative" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    const personalBoss = (0, import_react40.useMemo)(() => ({ ...session.boss, hurt: void 0, flameBreath: void 0, queuedStrongReactions: void 0, queuedAttacks: void 0 }), [session.boss]);
+    const personalPositions = (0, import_react40.useMemo)(() => layout ? /* @__PURE__ */ new Map([[me.code, layout.positions.get(me.code)]]) : /* @__PURE__ */ new Map(), [layout, me.code]);
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { spacing: 2, className: "player-battle-stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(InactivityWarning, { sessionId: session.id, player: me, active: session.status === "active", countdownEndsAt: session.countdownEndsAt, serverNow: session.serverNow }),
+      session.boss.id === "giantSandWyrm" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(ConsumeNotice, { player: me, serverNow: session.serverNow, active: session.status === "active" }),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(RecoveryNotice, { teamMode: session.teamMode, player: me, active: session.status === "active", serverNow: session.serverNow }),
+      me.classId === "necromancer" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Chip_default, { label: session.teamMode ? `Zombies ${me.summons?.filter((summon) => summon.alive).length || 0} / 3 \xB7 Gold raises a summon` : `Revival healing bank ${combatNumber(session.necroHealingPool || 0)}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BattleScene, { session, ownCode: me.code, sceneRef }),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Box_default, { ref: rootRef, "data-testid": "personal-typing-stage", className: "personal-typing-stage", sx: { position: "relative" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
           ContinuousTyping,
           {
             sessionId: session.id,
@@ -63542,7 +63727,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           },
           `${session.id}:${session.typing.seed}:${session.typing.balanced}`
         ),
-        layout && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Box_default, { "data-testid": "portrait-projectile-layer", sx: { position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ProjectileLayer, { projectiles: ownProjectiles, positions: personalPositions, bossPoint: layout.bossPoint, players: session.players, serverNow: session.serverNow, personal: true }) })
+        layout && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { "data-testid": "portrait-projectile-layer", sx: { position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(ProjectileLayer, { projectiles: ownProjectiles, positions: personalPositions, bossPoint: layout.bossPoint, players: session.players, serverNow: session.serverNow, personal: true }) })
       ] })
     ] });
   }
@@ -63556,11 +63741,11 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const ending = useDragonEnding(session);
     const finisherAt = ending.ending?.kind === "blast" ? ending.ending.at : void 0;
     const victoryColor = useBossVictoryColor(session);
-    const animations = (0, import_react41.useMemo)(() => quiet ? /* @__PURE__ */ new Map() : collectCombatAnimations(session.projectiles), [session.projectiles, quiet]);
+    const animations = (0, import_react40.useMemo)(() => quiet ? /* @__PURE__ */ new Map() : collectCombatAnimations(session.projectiles), [session.projectiles, quiet]);
     const basePositions = useBattlePositions(session.players, arena.hostSpawns, session.mode === "proportional");
-    const positions = (0, import_react41.useMemo)(() => session.mode === "proportional" ? new Map([...basePositions].map(([id, p]) => [id, { x: p.x - (session.boss.id === "kraken" ? 3.5 : 0), y: session.boss.id === "kraken" ? 64 + (p.y - 60) * 0.65 : 58 + (p.y - 60) * 1.25 }])) : basePositions, [basePositions, session.boss.id, session.mode]);
-    const stageRef = (0, import_react41.useRef)(null), [stageWidth, setStageWidth] = (0, import_react41.useState)(BATTLE_WIDTH), [stageHeight, setStageHeight] = (0, import_react41.useState)(BATTLE_HEIGHT);
-    (0, import_react41.useEffect)(() => {
+    const positions = (0, import_react40.useMemo)(() => session.mode === "proportional" ? new Map([...basePositions].map(([id, p]) => [id, { x: p.x - (session.boss.id === "kraken" ? 3.5 : 0), y: session.boss.id === "kraken" ? 64 + (p.y - 60) * 0.65 : 58 + (p.y - 60) * 1.25 }])) : basePositions, [basePositions, session.boss.id, session.mode]);
+    const stageRef = (0, import_react40.useRef)(null), [stageWidth, setStageWidth] = (0, import_react40.useState)(BATTLE_WIDTH), [stageHeight, setStageHeight] = (0, import_react40.useState)(BATTLE_HEIGHT);
+    (0, import_react40.useEffect)(() => {
       const node2 = stageRef.current;
       if (!node2) return;
       const measure = (width2, height2) => {
@@ -63578,21 +63763,21 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const proportional = session.mode === "proportional";
     const consumedSeconds = useBattleCountdown(session.status === "active" ? session.players.find((p) => p.code === ownCode)?.consumedUntil : null, session.serverNow);
     const density = session.players.length > 20 && !quiet ? "minimal" : session.players.length > 10 ? "compact" : "normal";
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Box_default, { "data-overview": quiet, className: `battle-scene ${consumedSeconds > 0 ? "consumed-player-scene " : ""}${quiet ? "typing-battle-overview " : ""}${density !== "normal" ? "typing-battle-crowd" : ""}`, ref: stageRef, sx: { width: "100%", maxWidth: "100%", minWidth: 0, overflow: "hidden" }, role: "region", "aria-label": ownCode ? "Player battle scene" : "Host battle scene", tabIndex: 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BattleMusic, { session, host: !ownCode }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BattleCountdown, { session }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(RetreatNotice, { players: session.players }, session.id),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Box_default, { "data-overview": quiet, className: `battle-scene ${consumedSeconds > 0 ? "consumed-player-scene " : ""}${quiet ? "typing-battle-overview " : ""}${density !== "normal" ? "typing-battle-crowd" : ""}`, ref: stageRef, sx: { width: "100%", maxWidth: "100%", minWidth: 0, overflow: "hidden" }, role: "region", "aria-label": ownCode ? "Player battle scene" : "Host battle scene", tabIndex: 0, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BattleMusic, { session, host: !ownCode }),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BattleCountdown, { session }),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(RetreatNotice, { players: session.players }, session.id),
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
         Box_default,
         {
           className: `${proportional ? "battle-world " : ""}${victoryColor.className}`,
           "data-world-scale": proportional ? worldScale : void 0,
           style: { ...proportional ? { position: "absolute", left: "50%", top: "50%", width: BATTLE_WIDTH, height: BATTLE_HEIGHT, transform: `translate(-50%, -50%) scale(${worldScale})`, transformOrigin: "center" } : {}, ...victoryColor.style },
-          children: /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(BattlefieldShell, { desert: session.boss.id === "giantSandWyrm", kraken: session.boss.id === "kraken", sceneRef, minHeight: proportional ? BATTLE_HEIGHT : 640, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BossNode, { consumePoint: positions.get(session.boss.wyrmAction?.targetCode || ""), quiet, session, point: bossPoint, size: "host", events: animations.get("boss") || NO_ANIMATION_EVENTS, clock }),
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BossAttackNameBar, { session }),
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(WyrmSceneEffects, { session, positions }),
-            session.players.map((player) => /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(BattlefieldShell, { rot: session.boss.id === "ladyOfRot", desert: session.boss.id === "giantSandWyrm", kraken: session.boss.id === "kraken", sceneRef, minHeight: proportional ? BATTLE_HEIGHT : 640, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BossNode, { consumePoint: positions.get(session.boss.wyrmAction?.targetCode || ""), quiet, session, point: bossPoint, size: "host", events: animations.get("boss") || NO_ANIMATION_EVENTS, clock }),
+            /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BossAttackNameBar, { session }),
+            /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(WyrmSceneEffects, { session, positions }),
+            session.players.map((player) => /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
               PlayerNode,
               {
                 player,
@@ -63611,8 +63796,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
               },
               player.code
             )),
-            !quiet && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ProjectileLayer, { projectiles: session.projectiles, positions, bossPoint: impactPoint, players: session.players, serverNow: session.serverNow }),
-            finisherAt !== void 0 && ending.playing && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DragonVictoryBlast, { at: finisherAt, now: ending.now, bossPoint: impactPoint })
+            !quiet && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(ProjectileLayer, { projectiles: session.projectiles, positions, bossPoint: impactPoint, players: session.players, serverNow: session.serverNow }),
+            finisherAt !== void 0 && ending.playing && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DragonVictoryBlast, { at: finisherAt, now: ending.now, bossPoint: impactPoint })
           ] })
         }
       )
@@ -63620,13 +63805,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
   }
   function BattlefieldShell({
     kraken = false,
+    rot = false,
     desert = false,
     children,
     minHeight: minHeight2,
     minWidth: minWidth2,
     sceneRef
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
       Box_default,
       {
         ref: sceneRef,
@@ -63646,9 +63832,9 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           boxShadow: "inset 0 0 0 2px #c08b32"
         },
         children: [
-          desert ? /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(WyrmScenery, {}) : kraken ? /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(KrakenScenery, {}) : /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(VolcanicBackdrop, {}),
+          rot ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(RotScenery, {}) : desert ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(WyrmScenery, {}) : kraken ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(KrakenScenery, {}) : /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(VolcanicBackdrop, {}),
           children,
-          !desert && (kraken ? /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(KrakenScenery, { foreground: true }) : /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(VolcanicForeground, {}))
+          rot ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(RotScenery, { foreground: true }) : !desert && (kraken ? /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(KrakenScenery, { foreground: true }) : /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(VolcanicForeground, {}))
         ]
       }
     );
@@ -63666,12 +63852,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     const combatPose = useDragonCombatAnimation(quiet ? NO_ANIMATION_EVENTS : events, quiet ? null : session.boss.hurt, session.status !== "setup" && session.boss.hp <= 0, clock, quiet ? null : session.boss.id === "kraken" ? session.boss.krakenWave : session.boss.flameBreath);
     const ending = useDragonEnding(session);
     const finishing = ending.playing && ending.ending?.kind === "blast";
-    const pose = finishing ? dragonFinisherPose(ending.ending.at) : ending.playing && ending.ending?.kind === "collapse" ? { id: `dragon-collapse:${ending.ending.at}`, state: "death", at: ending.ending.at, duration: ending.ending.duration } : combatPose;
+    const pose = session.boss.id === "ladyOfRot" && session.status === "defeat" ? { state: "victory", id: "rot-victory", at: Date.parse(session.closedAt || "") || Date.now(), duration: 4e3 } : finishing ? dragonFinisherPose(ending.ending.at) : ending.playing && ending.ending?.kind === "collapse" ? { id: `dragon-collapse:${ending.ending.at}`, state: "death", at: ending.ending.at, duration: ending.ending.duration } : combatPose;
     const shake = useImpactShake(events, session.serverNow, true);
     const dragonWidth = session.mode === "proportional" ? 300 * visualScale : bossBattleWidth(session.boss.id, size);
     const evolutionSize = bossEvolutionSize(session.boss);
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(import_jsx_runtime116.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(import_jsx_runtime118.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
         Box_default,
         {
           className: "battle-boss-hud",
@@ -63684,7 +63870,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
             zIndex: 5
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
               Typography_default,
               {
                 sx: {
@@ -63697,8 +63883,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                 children: session.boss.name.toUpperCase()
               }
             ),
-            session.mode === "proportional" && !quiet && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(AttackProgressBar, { sessionId: session.id, actor: "boss", progress: session.boss.attackProgress, label: "Dragon attack progress" }),
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+            session.mode === "proportional" && !quiet && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(AttackProgressBar, { sessionId: session.id, actor: "boss", progress: session.boss.attackProgress, label: "Dragon attack progress" }),
+            /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
               Box_default,
               {
                 sx: {
@@ -63707,7 +63893,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                   p: 0.5,
                   boxShadow: "0 0 0 2px #120707, 0 6px 0 rgba(0,0,0,.35)"
                 },
-                children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+                children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                   StatBar,
                   {
                     value: session.boss.hp,
@@ -63719,7 +63905,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                 )
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
               Typography_default,
               {
                 sx: {
@@ -63738,14 +63924,14 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                 ]
               }
             ),
-            session.mode !== "proportional" && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(BossChargeBar, { session }),
-            !quiet && !!session.boss.queuedAttacks && /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Typography_default, { variant: "caption", sx: { display: "block", color: "#fbbf24", mt: 0.5 }, children: [
+            session.mode !== "proportional" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BossChargeBar, { session }),
+            !quiet && !!session.boss.queuedAttacks && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Typography_default, { variant: "caption", sx: { display: "block", color: "#fbbf24", mt: 0.5 }, children: [
               session.boss.queuedAttacks,
               " ",
               session.boss.queuedAttacks === 1 ? "attack" : "attacks",
               " queued \xB7 recovering"
             ] }),
-            !quiet && !!session.boss.queuedStrongReactions && /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Typography_default, { variant: "caption", sx: { display: "block", color: "#fca5a5", mt: 0.5 }, children: [
+            !quiet && !!session.boss.queuedStrongReactions && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Typography_default, { variant: "caption", sx: { display: "block", color: "#fca5a5", mt: 0.5 }, children: [
               session.boss.queuedStrongReactions,
               " strong ",
               session.boss.queuedStrongReactions === 1 ? "reaction" : "reactions",
@@ -63754,7 +63940,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           ]
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
         Box_default,
         {
           sx: {
@@ -63764,19 +63950,19 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
             transform: session.boss.id === "kraken" ? "translate(-50%, -100%)" : "translate(-50%, -50%)",
             zIndex: 2
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { ...shake, className: `battle-impact-shake${finishing ? " dragon-finishing-boss" : ""}`, style: {
+          children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("div", { ...shake, className: `battle-impact-shake${finishing ? " dragon-finishing-boss" : ""}`, style: {
             ...shake.style,
             "--impact-distance": "2px",
             "--wyrm-target-x": `${consumePoint ? (consumePoint.x - point.x) * BATTLE_WIDTH / 100 : 0}px`,
             "--wyrm-target-y": `${consumePoint ? (consumePoint.y + 4 - point.y) * BATTLE_HEIGHT / 100 - 175 * visualScale : 0}px`
-          }, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Box_default, { "data-testid": "boss-evolution-size", sx: session.mode === "proportional" ? { "--boss-evolution-scale": { xs: evolutionSize.xs, md: evolutionSize.md }, transform: "scale(var(--boss-evolution-scale))", transformOrigin: `50% ${evolutionSize.ground}`, "--wyrm-run-distance": "calc(-1500px / var(--boss-evolution-scale))", "--wyrm-consume-x": "calc(var(--wyrm-target-x, 0px) / var(--boss-evolution-scale))", "--wyrm-consume-y": "calc(var(--wyrm-target-y, 0px) / var(--boss-evolution-scale))", "--wyrm-leap-height": "calc(250px / var(--boss-evolution-scale))", "--wyrm-return-height": "calc(140px / var(--boss-evolution-scale))" } : {}, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(DragonCombatSprite, { bossId: session.boss.id, bossState: session.boss, krakenCast: quiet ? null : session.boss.krakenCast, width: session.boss.id === "kraken" ? { xs: 300 * visualScale, md: 420 * visualScale } : session.boss.id === "giantSandWyrm" ? 400 * visualScale : dragonWidth, glow: session.boss.color, pose, clock, inspectFrame: quiet ? 0 : void 0 }) }) })
+          }, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { "data-testid": "boss-evolution-size", sx: session.mode === "proportional" ? { "--boss-evolution-scale": { xs: evolutionSize.xs, md: evolutionSize.md }, transform: "scale(var(--boss-evolution-scale))", transformOrigin: `50% ${evolutionSize.ground}`, "--wyrm-run-distance": "calc(-1500px / var(--boss-evolution-scale))", "--wyrm-consume-x": "calc(var(--wyrm-target-x, 0px) / var(--boss-evolution-scale))", "--wyrm-consume-y": "calc(var(--wyrm-target-y, 0px) / var(--boss-evolution-scale))", "--wyrm-leap-height": "calc(250px / var(--boss-evolution-scale))", "--wyrm-return-height": "calc(140px / var(--boss-evolution-scale))" } : {}, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DragonCombatSprite, { bossId: session.boss.id, bossState: session.boss, krakenCast: quiet ? null : session.boss.krakenCast, width: session.boss.id === "kraken" ? { xs: 300 * visualScale, md: 420 * visualScale } : session.boss.id === "giantSandWyrm" ? 400 * visualScale : dragonWidth, glow: session.boss.color, pose, clock, inspectFrame: quiet ? 0 : void 0 }) }) })
         }
       )
     ] });
   }
   function BossChargeBar({ session }) {
     const now = useNow(120);
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Box_default, { sx: { width: { xs: "72%", md: 380 }, mx: "auto", mt: 0.75 }, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { sx: { width: { xs: "72%", md: 380 }, mx: "auto", mt: 0.75 }, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
       LinearProgress_default,
       {
         variant: "determinate",
@@ -63793,12 +63979,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     ) });
   }
   function ProjectileLayer({ projectiles, positions, bossPoint, players, serverNow, personal = false }) {
-    const playerByCode = (0, import_react41.useMemo)(() => new Map(players.map((player) => [player.code, player])), [players]);
-    const offset = (0, import_react41.useRef)(0);
+    const playerByCode = (0, import_react40.useMemo)(() => new Map(players.map((player) => [player.code, player])), [players]);
+    const offset = (0, import_react40.useRef)(0);
     if (serverNow) offset.current = serverNow - Date.now();
-    return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(import_jsx_runtime116.Fragment, { children: projectiles.map((projectile) => {
+    return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(import_jsx_runtime118.Fragment, { children: projectiles.map((projectile) => {
       const { from: from2, to, targetOffscreen } = projectileEndpoints(projectile, positions, bossPoint);
-      return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
         ProjectileMotion,
         {
           projectile,
@@ -63814,7 +64000,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       );
     }) });
   }
-  var import_homeRowWordBank2, import_proportionalRules5, import_battleRules3, import_react41, import_jsx_runtime116, KrakenPreview2, AnimationPreview, BattleLayoutPreview2, PUBLIC_ASSET_BASE, TYPING_BOSS_ASSETS, BOSS_SPRITE_ASSETS, BOSS_FIREBALL_ASSETS, CLASS_PROJECTILE_ASSETS, CLASS_INFO, VOLCANIC_HOST_SPAWNS, VOLCANIC_PLAYER_SPAWNS, BOSS_ARENAS, bossTheme, PlayerNode;
+  var import_homeRowWordBank2, import_proportionalRules5, import_battleRules3, import_react40, import_jsx_runtime118, KrakenPreview2, AnimationPreview, BattleLayoutPreview2, PUBLIC_ASSET_BASE, TYPING_BOSS_ASSETS, BOSS_SPRITE_ASSETS, BOSS_FIREBALL_ASSETS, CLASS_PROJECTILE_ASSETS, CLASS_INFO, VOLCANIC_HOST_SPAWNS, VOLCANIC_PLAYER_SPAWNS, BOSS_ARENAS, bossTheme, PlayerNode;
   var init_TypingBossApp = __esm({
     "src/TypingBoss/TypingBossApp.tsx"() {
       init_define_process_env();
@@ -63839,6 +64025,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       import_proportionalRules5 = __toESM(require_proportionalRules());
       init_joinNames();
       init_VolcanicScenery();
+      init_RotScenery();
       init_BattleCountdown();
       init_BattleStatus();
       init_battleLayout();
@@ -63859,7 +64046,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       init_LocalFireDepartment();
       init_Shield();
       init_material();
-      import_react41 = __toESM(require_react());
+      import_react40 = __toESM(require_react());
       init_dist();
       init_api();
       init_ProjectileMotion();
@@ -63874,12 +64061,13 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       init_DragonCombatSprite();
       init_useDragonCombatAnimation();
       init_usePortraitProjectileLayout();
+      init_SleepStatus();
       init_CombatCharacter();
       init_combatAnimation();
-      import_jsx_runtime116 = __toESM(require_jsx_runtime());
-      KrakenPreview2 = true ? import_react41.default.lazy(() => Promise.resolve().then(() => (init_KrakenPreview(), KrakenPreview_exports))) : null;
-      AnimationPreview = import_react41.default.lazy(() => Promise.resolve().then(() => (init_AnimationPreview(), AnimationPreview_exports)));
-      BattleLayoutPreview2 = true ? import_react41.default.lazy(() => Promise.resolve().then(() => (init_BattleLayoutPreview(), BattleLayoutPreview_exports))) : null;
+      import_jsx_runtime118 = __toESM(require_jsx_runtime());
+      KrakenPreview2 = true ? import_react40.default.lazy(() => Promise.resolve().then(() => (init_KrakenPreview(), KrakenPreview_exports))) : null;
+      AnimationPreview = import_react40.default.lazy(() => Promise.resolve().then(() => (init_AnimationPreview(), AnimationPreview_exports)));
+      BattleLayoutPreview2 = true ? import_react40.default.lazy(() => Promise.resolve().then(() => (init_BattleLayoutPreview(), BattleLayoutPreview_exports))) : null;
       PUBLIC_ASSET_BASE = "".replace(/\/$/, "");
       TYPING_BOSS_ASSETS = {
         boss: `${PUBLIC_ASSET_BASE}/assets/typing-boss/red-dragon-sprite.png`,
@@ -63911,6 +64099,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         fireballAncientRedDragon: `${PUBLIC_ASSET_BASE}/assets/typing-boss/fireball-ancient-red-dragon.png`
       };
       BOSS_SPRITE_ASSETS = {
+        ladyOfRot: `${PUBLIC_ASSET_BASE}/assets/typing-boss/rot/portrait.webp`,
         giantSandWyrm: `${PUBLIC_ASSET_BASE}/assets/typing-boss/wyrm/portrait-v2.webp`,
         kraken: `${PUBLIC_ASSET_BASE}/assets/typing-boss/kraken-concept-v1/kraken-clean-v2.png`,
         emberWhelp: TYPING_BOSS_ASSETS.emberWhelpBoss,
@@ -63918,6 +64107,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         infernalDragon: TYPING_BOSS_ASSETS.ancientRedDragonBoss
       };
       BOSS_FIREBALL_ASSETS = {
+        ladyOfRot: `${PUBLIC_ASSET_BASE}/assets/typing-boss/rot/portrait.webp`,
         giantSandWyrm: `${PUBLIC_ASSET_BASE}/assets/typing-boss/wyrm/portrait-v2.webp`,
         kraken: `${PUBLIC_ASSET_BASE}/assets/typing-boss/kraken-concept-v1/foreground.png`,
         emberWhelp: TYPING_BOSS_ASSETS.fireballWhelp,
@@ -64011,6 +64201,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         { x: 54, y: 55 }
       ];
       BOSS_ARENAS = {
+        ladyOfRot: { hostBossPoint: { x: 80, y: 52 }, playerBossPoint: { x: 80, y: 52 }, hostSpawns: VOLCANIC_HOST_SPAWNS, playerSpawns: VOLCANIC_PLAYER_SPAWNS },
         giantSandWyrm: { hostBossPoint: { x: 80, y: 52 }, playerBossPoint: { x: 80, y: 52 }, hostSpawns: VOLCANIC_HOST_SPAWNS, playerSpawns: VOLCANIC_PLAYER_SPAWNS },
         kraken: { hostBossPoint: { x: 76, y: 80 }, playerBossPoint: { x: 76, y: 80 }, hostSpawns: VOLCANIC_HOST_SPAWNS, playerSpawns: VOLCANIC_PLAYER_SPAWNS },
         emberWhelp: {
@@ -64074,7 +64265,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
           }
         }
       });
-      PlayerNode = import_react41.default.memo(function PlayerNode2({
+      PlayerNode = import_react40.default.memo(function PlayerNode2({
         victoryAt,
         defeatPose,
         teamMode = false,
@@ -64098,8 +64289,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
         const defense = defensePercentForPlayer(player);
         const attack = attackStrengthForPlayer(player);
         const combatPose = useCombatAnimation(quiet || player.timedOut ? NO_ANIMATION_EVENTS : events, player.defeated && !player.timedOut, clock);
-        const pose = defeatPose || victoryPose || combatPose;
-        return /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+        const pose = defeatPose || victoryPose || (!victoryAt ? sleepPose(player) : void 0) || combatPose;
+        return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
           Box_default,
           {
             sx: {
@@ -64110,8 +64301,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
               width: width2,
               zIndex: 5
             },
-            children: /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { className: defeatPose ? "dragon-finishing-party" : consumed && !victoryPose ? "wyrm-consumed-actor" : spatOut && !victoryPose ? "wyrm-spat-out" : void 0, direction: "column", spacing: 0.5, alignItems: "center", sx: player.timedOut ? { animation: "tb-retreat 900ms ease-in forwards", "@keyframes tb-retreat": { "0%": { transform: "translateX(0)", opacity: 1 }, "100%": { transform: "translateX(-1200px)", opacity: 0, visibility: "hidden" } } } : void 0, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { className: defeatPose ? "dragon-finishing-party" : consumed && !victoryPose ? "wyrm-consumed-actor" : spatOut && !victoryPose ? "wyrm-spat-out" : void 0, direction: "column", spacing: 0.5, alignItems: "center", sx: player.timedOut ? { animation: "tb-retreat 900ms ease-in forwards", "@keyframes tb-retreat": { "0%": { transform: "translateX(0)", opacity: 1 }, "100%": { transform: "translateX(-1200px)", opacity: 0, visibility: "hidden" } } } : void 0, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
                 Stack_default,
                 {
                   direction: "row",
@@ -64119,15 +64310,16 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                   alignItems: "center",
                   justifyContent: "center",
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Box_default, { "data-prone": Boolean(prone), className: promotionVisualClass(player), sx: { position: "relative", flexShrink: 0 }, children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(RecoveryBar, { player, clock }),
-                      highlight && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Box_default, { role: "img", "aria-label": "Your character", className: "own-character-arrow", children: /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("svg", { width: "24", height: "30", viewBox: "0 0 24 30", "aria-hidden": "true", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("path", { d: "M2 2 L22 2 L12 28 Z", fill: "#22c55e", stroke: "#052e16", strokeWidth: "2", strokeLinejoin: "round" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("path", { d: "M3 3 L12 27 L12 3 Z", fill: "#86efac" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("path", { d: "M12 3 L21 3 L12 27 Z", fill: "#16a34a" })
+                    /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Box_default, { "data-prone": Boolean(prone), className: promotionVisualClass(player), sx: { position: "relative", flexShrink: 0 }, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(RecoveryBar, { player, clock }),
+                      player.sleeping && !defeatPose && !victoryAt && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(SleepStatus, {}),
+                      highlight && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { role: "img", "aria-label": "Your character", className: "own-character-arrow", children: /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)("svg", { width: "24", height: "30", viewBox: "0 0 24 30", "aria-hidden": "true", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("path", { d: "M2 2 L22 2 L12 28 Z", fill: "#22c55e", stroke: "#052e16", strokeWidth: "2", strokeLinejoin: "round" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("path", { d: "M3 3 L12 27 L12 3 Z", fill: "#86efac" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("path", { d: "M12 3 L21 3 L12 27 Z", fill: "#16a34a" })
                       ] }) }),
-                      teamMode && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(SummonParty, { summons: player.summons, clock, defeatPose, victoryAt }),
-                      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+                      teamMode && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(SummonParty, { summons: player.summons, clock, defeatPose, victoryAt }),
+                      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                         PlayerCharacterSprite,
                         {
                           kneeling: Boolean(teamMode && (player.secondWindWordsRemaining || 0) > 0),
@@ -64141,8 +64333,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                         }
                       )
                     ] }),
-                    !proportional && density === "normal" && /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Stack_default, { spacing: 0.35, children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+                    !proportional && density === "normal" && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { spacing: 0.35, children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                         Chip_default,
                         {
                           size: "small",
@@ -64157,7 +64349,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                           }
                         }
                       ),
-                      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                         Chip_default,
                         {
                           size: "small",
@@ -64172,7 +64364,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                           }
                         }
                       ),
-                      player.nextAttackMultiplier > 1 && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+                      player.nextAttackMultiplier > 1 && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                         Chip_default,
                         {
                           size: "small",
@@ -64187,7 +64379,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                           }
                         }
                       ),
-                      player.evadeReady && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+                      player.evadeReady && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                         Chip_default,
                         {
                           size: "small",
@@ -64206,8 +64398,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                   ]
                 }
               ),
-              (proportional || density !== "minimal") && /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Box_default, { sx: { width: proportional ? "100%" : quiet && density === "compact" ? 32 : density === "compact" ? "65%" : "100%", minWidth: 0, flexShrink: 0, textAlign: "center", pt: teamMode && player.summons?.length ? 3 : 0 }, children: [
-                (proportional || density === "normal") && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+              (proportional || density !== "minimal") && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Box_default, { sx: { width: proportional ? "100%" : quiet && density === "compact" ? 32 : density === "compact" ? "65%" : "100%", minWidth: 0, flexShrink: 0, textAlign: "center", pt: teamMode && player.summons?.length ? 3 : 0 }, children: [
+                (proportional || density === "normal") && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                   Typography_default,
                   {
                     sx: {
@@ -64223,8 +64415,8 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                     children: player.name
                   }
                 ),
-                proportional && !quiet && density !== "minimal" && /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(AttackProgressBar, { sessionId, actor: player.code, progress: player.attackProgress, label: `${player.name} attack progress`, compact, dense: density === "compact" }),
-                /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+                proportional && !quiet && density !== "minimal" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(AttackProgressBar, { sessionId, actor: player.code, progress: player.attackProgress, label: `${player.name} attack progress`, compact, dense: density === "compact" }),
+                /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
                   StatBar,
                   {
                     value: player.hp,
@@ -64233,7 +64425,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
                     height: density === "compact" ? 3 : compact ? 6 : 8
                   }
                 ),
-                !compact && density === "normal" && /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: [
+                !compact && density === "normal" && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Typography_default, { variant: "caption", sx: { color: "text.secondary" }, children: [
                   combatNumber(player.hp),
                   "/",
                   combatNumber(player.maxHp)
@@ -64246,10 +64438,89 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     }
   });
 
+  // src/TypingBoss/RotPreview.tsx
+  function RotPreview() {
+    const [row, setRow] = (0, import_react41.useState)(0), [at, setAt] = (0, import_react41.useState)(Date.now()), [frame, setFrame] = (0, import_react41.useState)();
+    const session = (0, import_react41.useMemo)(() => ({
+      id: "rot-forest-preview",
+      name: "Forest preview",
+      mode: "proportional",
+      status: "active",
+      balanced: true,
+      serverNow: Date.now(),
+      boss: { id: "ladyOfRot", name: "Lady of Rot", color: "#2dd4bf", glow: "#2dd4bf", hp: 13e4, maxHp: 13e4, attackCharacters: 0 },
+      players: Array.from({ length: 12 }, (_, i) => ({ code: `forest-hero-${i}`, name: `Hero ${i + 1}`, classId: ["paladin", "cleric", "barbarian", "rogue", "necromancer", "monk"][i % 6], color: "#d6bc74", hp: 100, maxHp: 100, defeated: false, totalDamage: 0, totalTaken: 0 })),
+      projectiles: [],
+      log: []
+    }), []);
+    return /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)(import_jsx_runtime119.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Typography_default, { variant: "h5", children: "Lady of Rot" }),
+      /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Stack_default, { direction: "row", flexWrap: "wrap", gap: 1, sx: { my: 2 }, children: ROT_ROWS.map((label, i) => /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Button_default, { variant: i === row ? "contained" : "outlined", onClick: () => {
+        setRow(i);
+        setAt(Date.now());
+        setFrame(void 0);
+      }, children: label }, label)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)(Stack_default, { direction: "row", gap: 1, children: [
+        Array.from({ length: 6 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)(Button_default, { onClick: () => setFrame(i), children: [
+          "Frame ",
+          i + 1
+        ] }, i)),
+        /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Button_default, { onClick: () => {
+          setFrame(void 0);
+          setAt(Date.now());
+        }, children: "Replay" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Box_default, { className: "rot-preview-stage", sx: { display: "flex", justifyContent: "center", my: 2, bgcolor: "#17252b", borderRadius: 2 }, children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(RotSprite, { row, inspectFrame: frame, width: 420, pose: { state: "idle", id: `preview:${row}:${at}`, at, duration: 1800 } }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Typography_default, { variant: "h6", sx: { mt: 3, mb: 1 }, children: "Fungal forest arena" }),
+      /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(BattleScene, { session })
+    ] });
+  }
+  var import_react41, import_jsx_runtime119;
+  var init_RotPreview = __esm({
+    "src/TypingBoss/RotPreview.tsx"() {
+      init_define_process_env();
+      import_react41 = __toESM(require_react());
+      init_material();
+      init_RotSprite();
+      init_TypingBossApp();
+      import_jsx_runtime119 = __toESM(require_jsx_runtime());
+    }
+  });
+
+  // src/TypingBoss/BossFormsPreview.tsx
+  function BossFormsPreview() {
+    const [row, setRow] = (0, import_react42.useState)(0), [frame, setFrame] = (0, import_react42.useState)();
+    const rows2 = ["Idle", "Bite / Tentacle slam", "Slam / Tentacle sweep", "Overrun / Tidal wave", "Burrow / Ink hex", "Emerge / Power cast", "Consume / Ink attack", "Spit out / Recoil", "Basic hurt", "Power hurt", "Critical hurt", "Death"];
+    return /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)(import_jsx_runtime120.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Typography_default, { variant: "h5", children: "Young bosses" }),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: rows2.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Button_default, { onClick: () => {
+        setRow(i);
+        setFrame(void 0);
+      }, variant: row === i ? "contained" : "outlined", children: name }, name)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Button_default, { onClick: () => setFrame(void 0), children: "Play animation" }),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Button_default, { onClick: () => setFrame(0), children: "Inspect frames" }),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Slider_default, { "aria-label": "Young boss frame", value: (frame ?? 0) + 1, disabled: frame === void 0, min: 1, max: 6, step: 1, marks: true, onChange: (_, v) => setFrame(Number(v) - 1) }),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }, children: [["duneling", "Duneling \xB7 Child \xB7 Normal damage"], ["dunereaver", "Dunereaver \xB7 Juvenile \xB7 \xD72 damage"], ["tidelet", "Tidelet \xB7 Child \xB7 Normal damage"], ["stormcoil", "Stormcoil \xB7 Juvenile \xB7 \xD72 damage"]].map(([id, name]) => /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)(Box_default, { sx: { p: 2, bgcolor: "#273849", borderRadius: 2 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Typography_default, { children: name }),
+        /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(Box_default, { sx: { position: "relative", width: "100%", maxWidth: 280, aspectRatio: "1", mx: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("span", { className: "wyrm-frames", style: { backgroundImage: `url("${""}/assets/typing-boss/forms/${id}.webp")`, backgroundPositionY: `${row / 11 * 100}%`, backgroundPositionX: frame === void 0 ? void 0 : `${frame / 5 * 100}%`, animationName: frame === void 0 ? void 0 : "none", animationDuration: "1800ms", animationIterationCount: row === 11 ? 1 : "infinite" } }, `${row}:${frame}`) })
+      ] }, id)) })
+    ] });
+  }
+  var import_react42, import_jsx_runtime120;
+  var init_BossFormsPreview = __esm({
+    "src/TypingBoss/BossFormsPreview.tsx"() {
+      init_define_process_env();
+      import_react42 = __toESM(require_react());
+      init_material();
+      init_wyrm();
+      import_jsx_runtime120 = __toESM(require_jsx_runtime());
+    }
+  });
+
   // src/TypingBoss/WyrmAnimationPreview.tsx
   function WyrmAnimationPreview() {
-    const clock = (0, import_react42.useRef)(0), [selection, setSelection] = (0, import_react42.useState)({ id: "idle", at: Date.now(), serial: 0 });
-    const [inspect, setInspect] = (0, import_react42.useState)(false), [frame, setFrame] = (0, import_react42.useState)(0), [bounds, setBounds] = (0, import_react42.useState)(true), [arena, setArena] = (0, import_react42.useState)(false);
+    const clock = (0, import_react43.useRef)(0), [selection, setSelection] = (0, import_react43.useState)({ id: "idle", at: Date.now(), serial: 0 });
+    const [inspect, setInspect] = (0, import_react43.useState)(false), [frame, setFrame] = (0, import_react43.useState)(0), [bounds, setBounds] = (0, import_react43.useState)(true), [arena, setArena] = (0, import_react43.useState)(false);
     const seq = sequences.find((s) => s.id === selection.id), at = selection.at;
     const play = (id) => {
       setInspect(false);
@@ -64271,49 +64542,49 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     if (seq.id === "death" || seq.id === "defeated") pose = { ...pose, state: seq.id, duration: 1800 };
     const session = { id: "animation-studio", mode: "proportional", status: "active", teamMode: true, boss, players: Array.from({ length: 6 }, (_, i) => ({ code: `hero${i}`, name: `Hero ${i + 1}`, classId: "paladin", color: "#facc15", hp: 100, maxHp: 100, defeated: false })), projectiles: [], log: [] };
     const inspection = inspect ? { row: seq.row, frame: seq.id === "underground" || seq.id === "defeated" ? 5 : frame } : void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("section", { "aria-label": "Giant Sand Wyrm animation preview", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Typography_default, { variant: "h5", fontWeight: 900, children: "Giant Sand Wyrm" }),
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Typography_default, { sx: { my: 1 }, children: "Replay the live movement, inspect any of the six drawn frames, or compare the whole sequence below. Overrun intentionally leaves the screen before returning." }),
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: sequences.map((s) => /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Button_default, { variant: s.id === seq.id ? "contained" : "outlined", size: "small", onClick: () => play(s.id), children: s.label }, s.id)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Stack_default, { direction: "row", gap: 2, flexWrap: "wrap", alignItems: "center", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Button_default, { onClick: () => play(seq.id), children: "Replay Wyrm" }),
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(FormControlLabel_default, { label: "Inspect Wyrm frames", control: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Switch_default, { checked: inspect, onChange: (_, v) => setInspect(v) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Slider_default, { "aria-label": "Wyrm animation frame", min: 1, max: 6, step: 1, marks: true, disabled: !inspect, value: frame + 1, onChange: (_, v) => setFrame(Number(v) - 1), valueLabelDisplay: "auto", sx: { width: 240 } }),
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(FormControlLabel_default, { label: "Show frame bounds", control: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Switch_default, { checked: bounds, onChange: (_, v) => setBounds(v) }) })
+    return /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("section", { "aria-label": "Giant Sand Wyrm animation preview", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Typography_default, { variant: "h5", fontWeight: 900, children: "Giant Sand Wyrm" }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Typography_default, { sx: { my: 1 }, children: "Replay the live movement, inspect any of the six drawn frames, or compare the whole sequence below. Overrun intentionally leaves the screen before returning." }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: sequences.map((s) => /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Button_default, { variant: s.id === seq.id ? "contained" : "outlined", size: "small", onClick: () => play(s.id), children: s.label }, s.id)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Stack_default, { direction: "row", gap: 2, flexWrap: "wrap", alignItems: "center", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Button_default, { onClick: () => play(seq.id), children: "Replay Wyrm" }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(FormControlLabel_default, { label: "Inspect Wyrm frames", control: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Switch_default, { checked: inspect, onChange: (_, v) => setInspect(v) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Slider_default, { "aria-label": "Wyrm animation frame", min: 1, max: 6, step: 1, marks: true, disabled: !inspect, value: frame + 1, onChange: (_, v) => setFrame(Number(v) - 1), valueLabelDisplay: "auto", sx: { width: 240 } }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(FormControlLabel_default, { label: "Show frame bounds", control: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Switch_default, { checked: bounds, onChange: (_, v) => setBounds(v) }) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Box_default, { sx: { display: "flex", gap: 3, flexWrap: "wrap", justifyContent: "center", alignItems: "end", mt: 2 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, bgcolor: "#273849", overflow: "hidden", maxWidth: "100%" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Typography_default, { children: "Battlefield size" }),
-          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Box_default, { "data-testid": "wyrm-preview-stage", sx: { width: { xs: 240, md: 360 }, height: { xs: 240, md: 360 }, position: "relative", outline: bounds ? "1px dashed #9dc6dd" : void 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(WyrmSprite, { boss, pose, width: { xs: 240, md: 360 }, clock, inspection }) })
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Box_default, { sx: { display: "flex", gap: 3, flexWrap: "wrap", justifyContent: "center", alignItems: "end", mt: 2 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, bgcolor: "#273849", overflow: "hidden", maxWidth: "100%" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Typography_default, { children: "Battlefield size" }),
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Box_default, { "data-testid": "wyrm-preview-stage", sx: { width: { xs: 240, md: 360 }, height: { xs: 240, md: 360 }, position: "relative", outline: bounds ? "1px dashed #9dc6dd" : void 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(WyrmSprite, { boss, pose, width: { xs: 240, md: 360 }, clock, inspection }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, bgcolor: "#273849" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Typography_default, { children: "Typing-profile size" }),
-          /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Box_default, { className: "typing-portrait typing-dragon-portrait", sx: { outline: bounds ? "1px dashed #9dc6dd" : void 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { className: "portrait-dragon", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(WyrmSprite, { boss, pose, width: bossPortraitWidth("giantSandWyrm"), clock, inspection }) }) })
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, bgcolor: "#273849" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Typography_default, { children: "Typing-profile size" }),
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Box_default, { className: "typing-portrait typing-dragon-portrait", sx: { outline: bounds ? "1px dashed #9dc6dd" : void 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("div", { className: "portrait-dragon", children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(WyrmSprite, { boss, pose, width: bossPortraitWidth("giantSandWyrm"), clock, inspection }) }) })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Typography_default, { sx: { mt: 3, mb: 1, fontWeight: 800 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Typography_default, { sx: { mt: 3, mb: 1, fontWeight: 800 }, children: [
         "All six frames \xB7 ",
         seq.label
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "repeat(2,minmax(0,1fr))", sm: "repeat(3,minmax(0,1fr))", md: "repeat(6,minmax(0,1fr))" }, gap: 1 }, children: Array.from({ length: 6 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Paper_default, { variant: "outlined", sx: { p: 1, bgcolor: "#273849", minWidth: 0, textAlign: "center" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Box_default, { sx: { width: "100%", aspectRatio: "1", position: "relative", outline: bounds ? "1px dashed #698da3" : void 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { "data-testid": "wyrm-contact-frame", style: { position: "absolute", inset: 0, backgroundImage: `url("${""}/assets/typing-boss/wyrm/combat-v2.webp")`, backgroundSize: "600% 1200%", backgroundPosition: `${i / 5 * 100}% ${seq.row / 11 * 100}%`, imageRendering: "pixelated" } }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Chip_default, { size: "small", label: `Frame ${i + 1}` })
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "repeat(2,minmax(0,1fr))", sm: "repeat(3,minmax(0,1fr))", md: "repeat(6,minmax(0,1fr))" }, gap: 1 }, children: Array.from({ length: 6 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Paper_default, { variant: "outlined", sx: { p: 1, bgcolor: "#273849", minWidth: 0, textAlign: "center" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Box_default, { sx: { width: "100%", aspectRatio: "1", position: "relative", outline: bounds ? "1px dashed #698da3" : void 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("div", { "data-testid": "wyrm-contact-frame", style: { position: "absolute", inset: 0, backgroundImage: `url("${""}/assets/typing-boss/wyrm/combat-v2.webp")`, backgroundSize: "600% 1200%", backgroundPosition: `${i / 5 * 100}% ${seq.row / 11 * 100}%`, imageRendering: "pixelated" } }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Chip_default, { size: "small", label: `Frame ${i + 1}` })
       ] }, i)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(FormControlLabel_default, { label: "Show full battlefield", control: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Switch_default, { checked: arena, onChange: (_, v) => setArena(v) }) }),
-      arena && /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Box_default, { sx: { height: 420, my: 2 }, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(BattleScene, { session }) })
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(FormControlLabel_default, { label: "Show full battlefield", control: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Switch_default, { checked: arena, onChange: (_, v) => setArena(v) }) }),
+      arena && /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Box_default, { sx: { height: 420, my: 2 }, children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(BattleScene, { session }) })
     ] });
   }
-  var import_react42, import_wyrmRules2, import_jsx_runtime117, sequences;
+  var import_react43, import_wyrmRules2, import_jsx_runtime121, sequences;
   var init_WyrmAnimationPreview = __esm({
     "src/TypingBoss/WyrmAnimationPreview.tsx"() {
       init_define_process_env();
-      import_react42 = __toESM(require_react());
+      import_react43 = __toESM(require_react());
       init_material();
       init_WyrmVisuals();
       init_TypingBossApp();
       import_wyrmRules2 = __toESM(require_wyrmRules());
       init_bossPortraitLayout();
-      import_jsx_runtime117 = __toESM(require_jsx_runtime());
+      import_jsx_runtime121 = __toESM(require_jsx_runtime());
       sequences = [
         { id: "idle", label: "Idle", row: 0 },
         { id: "wyrmBite", label: "Bite", row: 1 },
@@ -64339,55 +64610,56 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
     default: () => AnimationPreview2
   });
   function AnimationPreview2() {
-    const [section, setSection] = (0, import_react43.useState)(new URLSearchParams(window.location.search).get("section") || "wyrm");
-    const [kneeling, setKneeling] = (0, import_react43.useState)(false), [zombieRow, setZombieRow] = (0, import_react43.useState)(0);
-    const clock = (0, import_react43.useRef)(0);
-    const [selection, setSelection] = (0, import_react43.useState)({ state: "idle", at: Date.now(), serial: 0 });
-    const [inspect, setInspect] = (0, import_react43.useState)(false), [frame, setFrame] = (0, import_react43.useState)(0);
+    const [section, setSection] = (0, import_react44.useState)(new URLSearchParams(window.location.search).get("section") || "wyrm");
+    const [kneeling, setKneeling] = (0, import_react44.useState)(false), [zombieRow, setZombieRow] = (0, import_react44.useState)(0);
+    const clock = (0, import_react44.useRef)(0);
+    const [selection, setSelection] = (0, import_react44.useState)({ state: "idle", at: Date.now(), serial: 0 });
+    const [inspect, setInspect] = (0, import_react44.useState)(false), [frame, setFrame] = (0, import_react44.useState)(0);
     const duration2 = POSE_MS[selection.state];
     const reaction = ["healed", "shielded", "buffed", "evasionReady", "dodge", "hit", "block", "reviving"].includes(selection.state);
     const event = { id: `preview:${selection.serial}`, state: selection.state, at: selection.at, duration: duration2, channel: reaction ? "reaction" : "action" };
     const pose = { ...event, ...reaction ? { reaction: event } : { action: event } };
     const play = (state) => setSelection((previous) => ({ state, at: Date.now(), serial: previous.serial + 1 }));
-    const [slowDragon, setSlowDragon] = (0, import_react43.useState)(false);
-    const [inspectDragon, setInspectDragon] = (0, import_react43.useState)(false), [dragonFrame, setDragonFrame] = (0, import_react43.useState)(0);
-    const [dragonSelection, setDragonSelection] = (0, import_react43.useState)({ state: "bite", at: Date.now(), serial: 0 });
+    const [slowDragon, setSlowDragon] = (0, import_react44.useState)(false);
+    const [inspectDragon, setInspectDragon] = (0, import_react44.useState)(false), [dragonFrame, setDragonFrame] = (0, import_react44.useState)(0);
+    const [dragonSelection, setDragonSelection] = (0, import_react44.useState)({ state: "bite", at: Date.now(), serial: 0 });
     const dragonDuration = (dragonSelection.hurtTier ? import_dragonHurtRules4.DRAGON_HURT[dragonSelection.hurtTier].duration : POSE_MS[dragonSelection.state]) * (slowDragon ? 8 : 1);
     const dragonFrames = dragonSelection.hurtTier ? import_dragonHurtRules4.DRAGON_HURT[dragonSelection.hurtTier].frames : dragonSelection.state === "flamethrower" ? import_dragonHurtRules4.DRAGON_FLAME.frames : 6;
     const dragonEvent = { id: `dragon-preview:${dragonSelection.serial}`, state: dragonSelection.state, at: dragonSelection.at, duration: dragonDuration, channel: dragonSelection.hurtTier ? "reaction" : "action", hurtTier: dragonSelection.hurtTier };
     const dragonPose = { ...dragonEvent, ...dragonSelection.hurtTier ? { reaction: dragonEvent } : { action: dragonEvent } };
     const playDragon = (state, hurtTier) => setDragonSelection((previous) => ({ state, hurtTier, at: Date.now(), serial: previous.serial + 1 }));
-    return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Container_default, { maxWidth: "lg", sx: { py: 3 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { component: Link, to: "/typing-boss", children: "Back to Typing Boss" }),
-      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { variant: "h4", fontWeight: 900, children: "Animation preview" }),
-      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { color: "text.secondary", my: 1 }, children: "Replay animations or inspect their drawn frames. This preview does not affect a live room." }),
-      /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Stack_default, { component: "nav", "aria-label": "Animation groups", direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: [["forms", "Young bosses"], ["wyrm", "Sand Wyrm"], ["dragons", "Dragons"], ["kraken", "Kraken"], ["heroes", "Heroes"], ["zombies", "Zombie summons"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { variant: section === id ? "contained" : "outlined", "aria-pressed": section === id, onClick: () => setSection(id), children: label }, id)) }),
-      section === "forms" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(BossFormsPreview, {}),
-      section === "wyrm" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(WyrmAnimationPreview, {}),
-      section === "kraken" && /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(KrakenPreview, {}),
-      section === "zombies" && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(import_jsx_runtime118.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { variant: "h5", children: "Zombie summons" }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: ["Idle", "Summon", "Attack", "Hurt", "Collapse", "KO", "Resurrection", "Victory"].map((label, row) => /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { variant: row === zombieRow ? "contained" : "outlined", onClick: () => setZombieRow(row), children: label }, label)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(6,1fr)" }, gap: 1 }, children: Array.from({ length: 6 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Paper_default, { sx: { p: 1, bgcolor: "#273849", textAlign: "center" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { sx: { width: "100%", aspectRatio: "1", backgroundImage: `url("${""}/assets/typing-boss/summons/zombie-combat.webp")`, backgroundSize: "600% 800%", backgroundPosition: `${i / 5 * 100}% ${zombieRow / 7 * 100}%`, imageRendering: "pixelated" } }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Typography_default, { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Container_default, { maxWidth: "lg", sx: { py: 3 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Button_default, { component: Link, to: "/typing-boss", children: "Back to Typing Boss" }),
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { variant: "h4", fontWeight: 900, children: "Animation preview" }),
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { sx: { color: "text.secondary", my: 1 }, children: "Replay animations or inspect their drawn frames. This preview does not affect a live room." }),
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Stack_default, { component: "nav", "aria-label": "Animation groups", direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: [["rot", "Lady of Rot"], ["forms", "Young bosses"], ["wyrm", "Sand Wyrm"], ["dragons", "Dragons"], ["kraken", "Kraken"], ["heroes", "Heroes"], ["zombies", "Zombie summons"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Button_default, { variant: section === id ? "contained" : "outlined", "aria-pressed": section === id, onClick: () => setSection(id), children: label }, id)) }),
+      section === "rot" && /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(RotPreview, {}),
+      section === "forms" && /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(BossFormsPreview, {}),
+      section === "wyrm" && /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(WyrmAnimationPreview, {}),
+      section === "kraken" && /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(KrakenPreview, {}),
+      section === "zombies" && /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(import_jsx_runtime122.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { variant: "h5", children: "Zombie summons" }),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { my: 2 }, children: ["Idle", "Summon", "Attack", "Hurt", "Collapse", "KO", "Resurrection", "Victory"].map((label, row) => /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Button_default, { variant: row === zombieRow ? "contained" : "outlined", onClick: () => setZombieRow(row), children: label }, label)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(6,1fr)" }, gap: 1 }, children: Array.from({ length: 6 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Paper_default, { sx: { p: 1, bgcolor: "#273849", textAlign: "center" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Box_default, { sx: { width: "100%", aspectRatio: "1", backgroundImage: `url("${""}/assets/typing-boss/summons/zombie-combat.webp")`, backgroundSize: "600% 800%", backgroundPosition: `${i / 5 * 100}% ${zombieRow / 7 * 100}%`, imageRendering: "pixelated" } }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Typography_default, { children: [
             "Frame ",
             i + 1
           ] })
         ] }, i)) })
       ] }),
-      section === "heroes" && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(import_jsx_runtime118.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(FormControlLabel_default, { label: "Kneeling heroes", control: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Switch_default, { checked: kneeling, onChange: (_, v) => setKneeling(v) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { mb: 3 }, children: [
-          poses.map(([state, label]) => /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { variant: selection.state === state ? "contained" : "outlined", size: "small", onClick: () => play(state), children: label }, state)),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { onClick: () => {
+      section === "heroes" && /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(import_jsx_runtime122.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(FormControlLabel_default, { label: "Kneeling heroes", control: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Switch_default, { checked: kneeling, onChange: (_, v) => setKneeling(v) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { mb: 3 }, children: [
+          poses.map(([state, label]) => /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Button_default, { variant: selection.state === state ? "contained" : "outlined", size: "small", onClick: () => play(state), children: label }, state)),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Button_default, { onClick: () => {
             setInspect(false);
             play(selection.state);
           }, children: "Replay" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { direction: "row", gap: 3, alignItems: "center", sx: { mb: 3 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(FormControlLabel_default, { control: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Checkbox_default, { checked: inspect, onChange: (event2) => setInspect(event2.target.checked) }), label: "Inspect player frames" }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Stack_default, { direction: "row", gap: 3, alignItems: "center", sx: { mb: 3 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(FormControlLabel_default, { control: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Checkbox_default, { checked: inspect, onChange: (event2) => setInspect(event2.target.checked) }), label: "Inspect player frames" }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
             Slider_default,
             {
               "aria-label": "Animation frame",
@@ -64403,18 +64675,18 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2,1fr)", md: "repeat(3,1fr)" }, gap: 2 }, children: classes2.map((classId) => /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, minHeight: 195, overflow: "visible", bgcolor: "#182336", textAlign: "center" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { fontWeight: 900, textTransform: "capitalize" }, children: classId }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { sx: { display: "flex", justifyContent: "center", height: 220, alignItems: "end", pb: 2 }, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(CombatCharacter, { classId, size: 105, color: "#facc15", pose, clock, inspectFrame: inspect ? frame : void 0, kneeling }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Chip_default, { size: "small", label: poses.find(([state]) => state === selection.state)?.[1] })
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2,1fr)", md: "repeat(3,1fr)" }, gap: 2 }, children: classes2.map((classId) => /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, minHeight: 195, overflow: "visible", bgcolor: "#182336", textAlign: "center" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { sx: { fontWeight: 900, textTransform: "capitalize" }, children: classId }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Box_default, { sx: { display: "flex", justifyContent: "center", height: 220, alignItems: "end", pb: 2 }, children: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(CombatCharacter, { classId, size: 105, color: "#facc15", pose, clock, inspectFrame: inspect ? frame : void 0, kneeling }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Chip_default, { size: "small", label: poses.find(([state]) => state === selection.state)?.[1] })
         ] }, classId)) })
       ] }),
-      section === "dragons" && /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(import_jsx_runtime118.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { variant: "h5", sx: { mt: 3, mb: 1, fontWeight: 900 }, children: "Dragon sprite sheets" }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { sx: { color: "text.secondary", mb: 1 }, children: "Flame breath uses 20 drawn frames. Other attacks use six. Hurt uses 3 basic, 6 power, or 10 critical frames. Choose a sequence to replay all three dragons." }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { mb: 2 }, children: [
-          [["idle", "Idle dragon"], ["bite", "Bite"], ["weakAttack", "Fireball"], ["tailWhip", "Tail whip"], ["flamethrower", "Flamethrower"], ["death", "Forward collapse"], ["defeated", "Collapsed dragon"]].map(([state, label]) => /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { variant: !dragonSelection.hurtTier && dragonSelection.state === state ? "contained" : "outlined", onClick: () => playDragon(state), children: label }, state)),
-          ["basic", "power", "critical"].map((tier) => /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
+      section === "dragons" && /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(import_jsx_runtime122.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { variant: "h5", sx: { mt: 3, mb: 1, fontWeight: 900 }, children: "Dragon sprite sheets" }),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { sx: { color: "text.secondary", mb: 1 }, children: "Flame breath uses 20 drawn frames. Other attacks use six. Hurt uses 3 basic, 6 power, or 10 critical frames. Choose a sequence to replay all three dragons." }),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Stack_default, { direction: "row", gap: 1, flexWrap: "wrap", sx: { mb: 2 }, children: [
+          [["idle", "Idle dragon"], ["bite", "Bite"], ["weakAttack", "Fireball"], ["tailWhip", "Tail whip"], ["flamethrower", "Flamethrower"], ["death", "Forward collapse"], ["defeated", "Collapsed dragon"]].map(([state, label]) => /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Button_default, { variant: !dragonSelection.hurtTier && dragonSelection.state === state ? "contained" : "outlined", onClick: () => playDragon(state), children: label }, state)),
+          ["basic", "power", "critical"].map((tier) => /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(
             Button_default,
             {
               variant: dragonSelection.hurtTier === tier ? "contained" : "outlined",
@@ -64428,19 +64700,19 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
             },
             tier
           )),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(FormControlLabel_default, { label: "Slow preview", control: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Switch_default, { checked: slowDragon, onChange: (_event, checked) => {
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(FormControlLabel_default, { label: "Slow preview", control: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Switch_default, { checked: slowDragon, onChange: (_event, checked) => {
             setInspectDragon(false);
             setSlowDragon(checked);
             playDragon(dragonSelection.state, dragonSelection.hurtTier);
           } }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Button_default, { onClick: () => {
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Button_default, { onClick: () => {
             setInspectDragon(false);
             playDragon(dragonSelection.state, dragonSelection.hurtTier);
           }, children: "Replay dragons" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Stack_default, { direction: "row", gap: 3, alignItems: "center", sx: { mb: 3 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(FormControlLabel_default, { control: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Checkbox_default, { checked: inspectDragon, onChange: (event2) => setInspectDragon(event2.target.checked) }), label: "Inspect dragon frames" }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Stack_default, { direction: "row", gap: 3, alignItems: "center", sx: { mb: 3 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(FormControlLabel_default, { control: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Checkbox_default, { checked: inspectDragon, onChange: (event2) => setInspectDragon(event2.target.checked) }), label: "Inspect dragon frames" }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
             Slider_default,
             {
               "aria-label": "Dragon animation frame",
@@ -64456,21 +64728,22 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3,1fr)" }, gap: 2 }, children: dragons.map(([bossId, label]) => /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, bgcolor: "#182336", textAlign: "center" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { fontWeight: 900, children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { sx: { display: "flex", justifyContent: "center", mt: 2 }, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DragonCombatSprite, { bossId, width: { xs: 210, md: 256 }, glow: "#ef4444", pose: dragonPose, clock, inspectFrame: inspectDragon ? dragonFrame : void 0 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Typography_default, { variant: "caption", children: "Typing profile bounds" }),
-          /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(Box_default, { className: "typing-portrait typing-dragon-portrait", sx: { mx: "auto", mt: 1 }, children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("div", { className: "portrait-dragon", children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(DragonCombatSprite, { bossId, width: bossPortraitWidth(bossId), glow: "#ef4444", pose: dragonPose, clock, inspectFrame: inspectDragon ? dragonFrame : void 0 }) }) })
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Box_default, { sx: { display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3,1fr)" }, gap: 2 }, children: dragons.map(([bossId, label]) => /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Paper_default, { variant: "outlined", sx: { p: 2, bgcolor: "#182336", textAlign: "center" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { fontWeight: 900, children: label }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Box_default, { sx: { display: "flex", justifyContent: "center", mt: 2 }, children: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(DragonCombatSprite, { bossId, width: { xs: 210, md: 256 }, glow: "#ef4444", pose: dragonPose, clock, inspectFrame: inspectDragon ? dragonFrame : void 0 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Typography_default, { variant: "caption", children: "Typing profile bounds" }),
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(Box_default, { className: "typing-portrait typing-dragon-portrait", sx: { mx: "auto", mt: 1 }, children: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("div", { className: "portrait-dragon", children: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(DragonCombatSprite, { bossId, width: bossPortraitWidth(bossId), glow: "#ef4444", pose: dragonPose, clock, inspectFrame: inspectDragon ? dragonFrame : void 0 }) }) })
         ] }, bossId)) })
       ] })
     ] });
   }
-  var import_react43, import_dragonHurtRules4, import_jsx_runtime118, dragons, classes2, poses;
+  var import_react44, import_dragonHurtRules4, import_jsx_runtime122, dragons, classes2, poses;
   var init_AnimationPreview = __esm({
     "src/TypingBoss/AnimationPreview.tsx"() {
       init_define_process_env();
+      init_RotPreview();
       init_BossFormsPreview();
-      import_react43 = __toESM(require_react());
+      import_react44 = __toESM(require_react());
       init_material();
       init_dist();
       init_CombatCharacter();
@@ -64480,7 +64753,7 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
       init_WyrmAnimationPreview();
       init_KrakenPreview();
       init_bossPortraitLayout();
-      import_jsx_runtime118 = __toESM(require_jsx_runtime());
+      import_jsx_runtime122 = __toESM(require_jsx_runtime());
       dragons = [["infernalDragon", "Ancient Red Dragon"], ["cindermaw", "Cindermaw"], ["emberWhelp", "Ember Whelp"]];
       classes2 = ["paladin", "cleric", "barbarian", "rogue", "necromancer", "monk"];
       poses = [
@@ -64512,12 +64785,12 @@ To suppress this warning, you need to explicitly provide the \`palette.${key}Cha
 
   // <stdin>
   init_define_process_env();
-  var import_react44 = __toESM(require_react());
+  var import_react45 = __toESM(require_react());
   var import_client2 = __toESM(require_client());
   init_dist();
   init_material();
   init_AnimationPreview();
-  (0, import_client2.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react44.default.createElement(ThemeProvider4, { theme: createTheme2({ palette: { mode: "dark" } }) }, /* @__PURE__ */ import_react44.default.createElement(CssBaseline_default, null), /* @__PURE__ */ import_react44.default.createElement(BrowserRouter, null, /* @__PURE__ */ import_react44.default.createElement(AnimationPreview2, null))));
+  (0, import_client2.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react45.default.createElement(ThemeProvider4, { theme: createTheme2({ palette: { mode: "dark" } }) }, /* @__PURE__ */ import_react45.default.createElement(CssBaseline_default, null), /* @__PURE__ */ import_react45.default.createElement(BrowserRouter, null, /* @__PURE__ */ import_react45.default.createElement(AnimationPreview2, null))));
 })();
 /*! Bundled license information:
 

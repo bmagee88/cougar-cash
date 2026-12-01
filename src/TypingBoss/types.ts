@@ -14,7 +14,7 @@ export type TypingBossClassId =
   | "rogue"
   | "necromancer"
   | "monk";
-export type TypingBossId = "emberWhelp" | "cindermaw" | "infernalDragon" | "kraken" | "giantSandWyrm";
+export type TypingBossId = "emberWhelp" | "cindermaw" | "infernalDragon" | "kraken" | "giantSandWyrm" | "ladyOfRot";
 export type TypingBossDifficulty = "easy" | "medium" | "hard";
 export type DragonHurtTier = "basic" | "power" | "critical";
 export interface DragonHurt { id: string; tier: DragonHurtTier; at: number; until: number }
@@ -65,6 +65,14 @@ export interface TypingBossLeaderboardEntry {
   strongestAttack: TypingBossAttackStats | null;
 }
 export interface TypingBossTypingState {
+  sleepTurns?:number;
+  sleepAt?:number;
+  sleepBankCharacters?:number;
+  sleepBankMultiplier?:number;
+  sleepBankGold?:number;
+  sleepBankPower?:number;
+  sleepDefense?:Record<string,number>;
+  attackAcceptedCharacters?:number;
   summonPrefix?:number[];
   summonWaiting?:boolean;
   promotionLevel?:TypingBossPromotionLevel;
@@ -102,7 +110,7 @@ export interface TypingBossTypingState {
   balancedGreenAt?: number;
   balancedDodgeBank?: number;
   balancedCadenceBonus?: number;
-  ability?: TypingBossClassId | "dragon" | "kraken" | "wyrm";
+  ability?: TypingBossClassId | "dragon" | "kraken" | "wyrm" | "rot";
   gold?: number;
   attackWords?: number;
   nextPowerBonus?: number;
@@ -147,6 +155,8 @@ export type TypingBossProjectileKind =
 export type TypingBossProjectileResult = "pending" | "hit" | "miss" | "evade";
 
 export interface TypingBossPlayer {
+  sleeping?:boolean;
+  sleepAt?:number|null;
   consumedAt?:number|null;
   consumedUntil?:number|null;
   spitOutAt?:number|null;
@@ -236,7 +246,7 @@ export interface TypingBossProjectile {
   moveId?: string | null;
   bossId?: TypingBossId | null;
   moveLabel: string;
-  bossAttack?: "bite" | "fireball" | "tailWhip" | "flamethrower" | "tentacleStrike" | "tentacleSweep" | "tidalWave" | WyrmAction['kind'];
+  bossAttack?: "bite" | "fireball" | "tailWhip" | "flamethrower" | "tentacleStrike" | "tentacleSweep" | "tidalWave" | WyrmAction['kind'] | import('./rotRules').RotAttack;
   startedAt: number;
   impactAt: number;
   resolvedAt: number | null;

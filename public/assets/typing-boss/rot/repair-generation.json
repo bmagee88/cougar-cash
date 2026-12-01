@@ -1,0 +1,10 @@
+{
+  "repair_prompt": "Use case: stylized-concept.\nAsset type: replacement animation rows for an adult Lady of Rot production pixel-art sprite sheet.\nInput image 1 is the approved character design; preserve her exact face, pale skin, silver-lavender hair, amber mushrooms with teal gills, ragged ivory overlays on her opaque plum gown, clawed hands and moss. No root tentacles.\nExactly SIX COLUMNS and FIVE ROWS of equal SQUARE cells, 30 poses total. Suggested canvas 1536 x 1280. Transparent background. No grid lines or labels.\nCRITICAL FRAMING: Every character must fit COMPLETELY inside its own cell, with generous TRANSPARENT margin on all four sides. The figure should occupy at most 75% of cell width and 80% of height. Nothing may touch the edge or cross into another cell. Keep exact scale, left-facing camera and a stable gown/feet baseline across the sheet.\nThese are CHARACTER BODY motions only. Large projectile/wave/mist effects are drawn separately by the game, so do NOT draw traveling projectiles, long trails, spore clouds or effects extending away from the hands. Small contained mushroom-gill glow is enough.\nRows top-to-bottom; each six frames left-to-right:\n1 SPORE BOMB: start idle, cup hands, gather small spore spark close to palm, thrust hand forward to left while keeping whole arm inside the padded cell, follow through, return idle.\n2 SPORE WAVE: idle, draw hand back, sweep one arm toward left, follow through, recover, idle. NO wave or cloud outside the body.\n3 SLEEP SPORE: idle, raise both hands, cap gills glow teal, hold ritual pose, lower hands, idle. NO external mist or large particles.\n4 HEAVY HIT: idle, shoulder recoil, stagger slightly backward/right, brace, recover, idle.\n5 CRITICAL HIT: idle, strong full-body stagger backward/right, hair and sleeves sway within the cell, bend/braced posture, recover, idle.\nSame crisp fantasy RPG PIXEL ART as the reference; chunky pixel clusters, discrete shades, readable facial features, consistent costume and mushroom layout. No painterly blur, background, floor shadow, halo, text, gore or extra figures.",
+  "replaced_rows": [
+    2,
+    3,
+    4,
+    9,
+    10
+  ]
+}

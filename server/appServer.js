@@ -91,6 +91,7 @@ const TYPING_BOSS_PROFILES = {
       { id: "cinder-claw", label: "Cinder Claw", damageMin: 24, damageMax: 34 },
     ],
   },
+  ladyOfRot: {id:'ladyOfRot',name:'Lady of Rot',difficulty:'hard',maxHp:1550,attackIntervalMs:18000,color:'#2dd4bf',glow:'rgba(45,212,191,.55)',moves:[{id:'claw',label:'Claw Attack',damageMin:24,damageMax:36}]},
   giantSandWyrm: {id:'giantSandWyrm',name:'Giant Sand Wyrm',difficulty:'hard',maxHp:1550,attackIntervalMs:18000,color:'#d6a44c',glow:'rgba(234,179,8,.55)',moves:[{id:'bite',label:'Bite',damageMin:24,damageMax:36}]},
   kraken: {id:'kraken',name:'Abyssal Kraken',difficulty:'hard',maxHp:1550,attackIntervalMs:18000,color:'#22d3ee',glow:'rgba(34,211,238,.55)',moves:[{id:'tentacle-slam',label:'Tentacle Slam',damageMin:24,damageMax:36}]},
   infernalDragon: {
@@ -1271,7 +1272,7 @@ function createTypingBossSession(body) {
   const now = Date.now();
   const mode = body.mode === "proportional" ? "proportional" : "old";
   const bossProfile = normalizeTypingBossProfile(body.bossId || body.bossType || (mode === "proportional" ? "infernalDragon" : undefined));
-  if(['kraken','giantSandWyrm'].includes(bossProfile.id) && mode!=='proportional')throw new Error('This boss requires Host vs. players mode.');
+  if(['kraken','giantSandWyrm','ladyOfRot'].includes(bossProfile.id) && mode!=='proportional')throw new Error('This boss requires Host vs. players mode.');
   const forms=require('./bossForms');
   const initialStage=forms.names[bossProfile.id]?(body.formStage ?? 0):forms.level({id:bossProfile.id});
   if(![0,1,2].includes(initialStage))throw new Error('Choose Child, Juvenile or Adult.');
@@ -1279,7 +1280,7 @@ function createTypingBossSession(body) {
     id,
     mode,
     revision: 0,
-    typingHost: mode === "proportional" ? proportionalBoss.newState(bossProfile.id==='giantSandWyrm'?'wyrm':bossProfile.id==='kraken'?'kraken':body.goldWords === true ? "dragon" : undefined) : null,
+    typingHost: mode === "proportional" ? proportionalBoss.newState(bossProfile.id==='ladyOfRot'?'rot':bossProfile.id==='giantSandWyrm'?'wyrm':bossProfile.id==='kraken'?'kraken':body.goldWords === true ? "dragon" : undefined) : null,
     hostToken: randomHex(32),
     name: normalizeBoardName(body.name || body.gameName, "Typing Boss Battle"),
     status: "setup",
@@ -1356,6 +1357,7 @@ function getTypingBossPlayerSnapshot(player) {
     specialReady: typingBossSpecialReady(player),
     promoted:Boolean(player.promoted),
     promotionLevel:getPromotionLevel(player),
+    sleeping:(player.typing?.sleepTurns || 0)>0,sleepAt:player.typing?.sleepAt || null,
     consumedAt:player.consumedAt || null,consumedUntil:player.consumedUntil || null,spitOutAt:player.spitOutAt || null,
     ...(player.summons?{summons:player.summons}:{}),
     defeated: Boolean(player.timedOut) || (player.hp <= 0 && !(player.secondWindWordsRemaining>0) && !player.sharedHealth),
@@ -2306,7 +2308,7 @@ async function handleChangeTypingBoss(req,res,session,url) {
   session.boss={id:profile.id,name:profile.name,difficulty:profile.difficulty,color:profile.color,glow:profile.glow,hp:profile.maxHp,maxHp:profile.maxHp,attackIntervalMs:profile.attackIntervalMs,lastAttackAt:Date.now(),nextAttackAt:Date.now()+profile.attackIntervalMs,currentMoveLabel:profile.moves[0].label};
   if(session.mode==='proportional') {
     const prior=session.typingHost;
-    session.typingHost=proportionalBoss.newState(profile.id==='giantSandWyrm'?'wyrm':profile.id==='kraken'?'kraken':'dragon');
+    session.typingHost=proportionalBoss.newState(profile.id==='ladyOfRot'?'rot':profile.id==='giantSandWyrm'?'wyrm':profile.id==='kraken'?'kraken':'dragon');
     if(profile.id!=='kraken' && session.typingHost.ability==='kraken')session.typingHost.ability='dragon';
     session.typingHost.gradeMask=prior.gradeMask;session.typingHost.sentimentMask=prior.sentimentMask;
     proportionalBoss.applyHpMultiplier(session,session.hpMultiplier || 1);
