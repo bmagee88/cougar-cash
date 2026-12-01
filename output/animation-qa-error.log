@@ -1,0 +1,40 @@
+X [ERROR] Cannot read directory "../../../..": Insufficient system resources exist to complete the requested service.
+
+X [ERROR] Could not resolve "react"
+
+    <stdin>:1:18:
+      1 │ import React from 'react';import{createRoot}from'react-dom/client';...
+        ╵                   ~~~~~~~
+
+  You can mark the path "react" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+X [ERROR] Could not resolve "react-dom/client"
+
+    <stdin>:1:48:
+      1 │ ...;import{createRoot}from'react-dom/client';import{BrowserRouter}f...
+        ╵                           ~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "react-dom/client" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+X [ERROR] Could not resolve "react-router-dom"
+
+    <stdin>:1:92:
+      1 │ ...port{BrowserRouter}from'react-router-dom';import{ThemeProvider,c...
+        ╵                           ~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "react-router-dom" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+X [ERROR] Could not resolve "@mui/material"
+
+    <stdin>:1:160:
+      1 │ ...ateTheme,CssBaseline}from'@mui/material';import AnimationPreview...
+        ╵                             ~~~~~~~~~~~~~~~
+
+  You can mark the path "@mui/material" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
+
+X [ERROR] Could not resolve "./src/TypingBoss/AnimationPreview"
+
+    <stdin>:1:205:
+      1 │ ...onPreview from './src/TypingBoss/AnimationPreview';createRoot(do...
+        ╵                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+

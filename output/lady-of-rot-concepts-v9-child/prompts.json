@@ -1,0 +1,13 @@
+{
+  "revision": 9,
+  "character": "Rotcap child",
+  "status": "Concept art for review; not integrated or animated.",
+  "generator": "Built-in image_gen",
+  "file": "01-rotcap-child-no-blush.png",
+  "edits": [
+    "Removed pink cheek blush.",
+    "Replaced the open mouth and tongue with a small closed grin and two tiny fangs."
+  ],
+  "reference": "../lady-of-rot-concepts-v4-pixel/01-rotcap-child-pixel.png",
+  "prompt": "Use case: precise-object-edit.\nAsset type: Rotcap CHILD mushroom boss single pixel-art concept.\nInput image: the existing cute child Rotcap, the edit target.\nMake ONLY these two facial edits:\n1. Remove BOTH pink/rose blush patches from the cheeks completely. Fill those small areas with the same cream mushroom-face colors and pixel shading as the surrounding face. No blush, rosy cheeks, colored cheek circles or replacement spots.\n2. Change the current wide open mouth and visible pink tongue into a SMALL mischievous closed-mouth grin: a gently angular dark smile line with two tiny ivory fang tips peeking over it. Keep it cute with a hint of little-monster personality. No open red mouth, tongue, lips or huge maw.\nPreserve everything else exactly: the large expressive teal eyes and highlights, face shape, big amber/plum spotted mushroom cap, teal gills, moss, two small side mushrooms, tiny raised hands, squat mushroom body, little feet, pose, proportions, color palette, crop and crisp chunky pixel-art treatment.\nKeep the same square pixel grid and deliberate pixel clusters. No smoothing, paint or 3D rendering. Keep the surrounding background genuinely transparent, including all gaps; no new backdrop, glow, halo, floor or shadow. One complete full-body character with all extremities in frame. No text or extra elements."
+}

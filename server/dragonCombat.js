@@ -33,7 +33,7 @@ function wakeDragonCombat(session, callbacks, readyAt) {
 function blockingUntil(session, now) {
   const hurt = session.boss.hurt;
   const hurtUntil=hurt && hurt.until > now && DRAGON_HURT[hurt.tier].rank > 1 ? hurt.until : now;
-  return ['kraken','giantSandWyrm'].includes(session.boss.id)?Math.max(hurtUntil,session.dragonCombat?.attackUntil || now):hurtUntil;
+  return ['kraken','giantSandWyrm','ladyOfRot'].includes(session.boss.id)?Math.max(hurtUntil,session.dragonCombat?.attackUntil || now):hurtUntil;
 }
 
 function playAttack(session, run, now, callbacks) {

@@ -1,0 +1,51 @@
+{
+  "revision": 7,
+  "working_name": "Sporefang",
+  "status": "New juvenile concept for review; not integrated or animated.",
+  "generator": "Built-in image_gen",
+  "transparent_background": true,
+  "file": "02-sporefang-juvenile-concept.png",
+  "prompt": "Use case: stylized-concept.\nAsset type: a completely NEW juvenile mushroom boss concept for the Typing Boss game's existing monster roster. Working name: SPOREFANG. One single full-body pixel-art character, not a sprite sheet.\nInput images are references only, not edit targets:\n1: Stormcoil, an existing juvenile boss. Match its appealing adolescent monster maturity, readable silhouette, expressive eye, compact battle proportions and fantasy sprite shading.\n2: Dunereaver, an existing juvenile boss. Match its bold readable shapes, selective fang/spike accents, stylized monster appeal and limited color groups.\n3: Cindermaw's idle sheet, an existing juvenile boss. Study only the character's youthful-but-formidable expression and clear sprite silhouette. Do not copy the dragon's anatomy or make multiple frames.\n4: the approved cute Rotcap child. Use ONLY its mushroom-family colors and visual relationship: amber/orange caps, plum mushroom flesh, ivory edges, teal gills.\n5: the approved root-free adult Lady of Rot. Use ONLY family colors and amber mushrooms with teal undersides. Do not borrow her human face, gown or hair.\nPrimary request: design Sporefang from scratch as the natural middle evolution of a mushroom minion into a fungal demon. Match the artistic language of juvenile bosses 1-3. A youthful, formidable, appealing fantasy monster that could sit beside Stormcoil, Dunereaver and Cindermaw on the same game menu. Semi-childish but confident and mischievously menacing.\nNEW silhouette: an agile crouched biped fungus imp with a compact tapered torso, springy digitigrade legs and a large head beneath ONE distinctive swept-back plum-and-amber mushroom cap. The cap has two thick pointed upward/backward lobes that suggest natural demon horns while still unmistakably being a single organic mushroom cap. A broad cream/ochre rim with visible teal gills frames the face. The cap tilts forward like a strong brow. A few small amber shelf mushrooms grow along the upper back and one shoulder.\nFace: clear simple angular fungus face under the brim, two bright expressive teal eyes with angled brows, a sly slightly open fang-lined snarl. A small set of prominent ivory fangs and shorter teeth creates character like the juvenile reference monsters. The mouth is integrated into the fungus face and occupies a modest fraction of the head. Keep the face readable at small game size. Cheek and jaw shapes are organic mushroom flesh. No human face.\nBody: dark plum mushroom flesh, a simple ivory/ochre gill panel down the chest and belly, two clearly separated arms, oversized three-fingered hands with short hooked ivory fungal claws, sturdy three-toed feet. A couple of broad solid shelf-fungus forms at shoulders/forearms provide visual accents, leaving a clean flexible body silhouette and clearly readable joints. A few moss-green accents and little teal-gilled mushrooms connect it to the family. All forms are living fungus. It should look like a young fungal demon rather than a person in a mushroom hat.\nPose: one complete left-facing three-quarter battle stance, face/gaze, chest and feet oriented toward screen LEFT, slightly leaning forward with one clawed hand raised and the other low, ready to spring. About three head lengths tall, youthful proportions while athletic and capable. Full silhouette fits well in a roughly square battle sprite.\nStyle/medium: polished fantasy RPG PIXEL ART consistent with juvenile references 1-3. Deliberate visible square-pixel clusters, hard stair-stepped contours, selective dark outlines, compact readable color ramps, crisp eye highlights, tightly grouped light and shadow planes. Detail density comparable to Stormcoil and Dunereaver, translated into a single larger preview. A logical sprite around 160-192 pixels tall enlarged cleanly. No smooth airbrushing, photorealistic detail, painterly grain or 3D rendering.\nConstraints: a completely fresh concept, not the prior stacked-armor mushroom monster. No huge layered conk-armored shoulders, body-covering repeated plates, enormous tooth cavern, skeletal skull, forest of spikes, root tentacles, vines, cloth, robes, lace or dress. Avoid overly cute baby or mascot expressions. No weapons, extra characters or decorative props.\nBackground/composition: genuinely transparent PNG cutout, one character centered with generous empty margin on all four sides. No environment, ground, shadow blob, frame, labels or text. No blood, gore, wounds or violent action.",
+  "style_findings": {
+    "reviewed_juveniles": [
+      "Cindermaw",
+      "Stormcoil",
+      "Dunereaver"
+    ],
+    "shared_traits": [
+      "Expressive youthful monster faces",
+      "Clear compact battle silhouettes",
+      "Strongly grouped colors and highlights",
+      "A few prominent fangs or spikes",
+      "Appealing fantasy monsters with restrained surface detail"
+    ]
+  },
+  "design_direction": "An agile fungal demon with a single swept two-lobed cap, large teal eyes, a short fang-lined snarl, a lean body, and short hooked fungal claws.",
+  "references": [
+    {
+      "image": 1,
+      "path": "C:/Users/Kathleen Dippyolito/Documents/Clemente Projects/cougar-cash/public/assets/typing-boss/forms/stormcoil-portrait.webp",
+      "role": "Stormcoil juvenile style and maturity reference."
+    },
+    {
+      "image": 2,
+      "path": "C:/Users/Kathleen Dippyolito/Documents/Clemente Projects/cougar-cash/public/assets/typing-boss/forms/dunereaver-portrait.webp",
+      "role": "Dunereaver juvenile shape, fang and shading reference."
+    },
+    {
+      "image": 3,
+      "path": "C:/Users/Kathleen Dippyolito/Documents/Clemente Projects/cougar-cash/public/assets/typing-boss/idles/cindermaw.webp",
+      "role": "Cindermaw juvenile expression and sprite readability reference."
+    },
+    {
+      "image": 4,
+      "path": "C:/Users/Kathleen Dippyolito/Documents/Clemente Projects/cougar-cash/output/lady-of-rot-concepts-v4-pixel/01-rotcap-child-pixel.png",
+      "role": "Rotcap child family palette and mushroom identity only."
+    },
+    {
+      "image": 5,
+      "path": "C:/Users/Kathleen Dippyolito/Documents/Clemente Projects/cougar-cash/output/lady-of-rot-concepts-v5-pixel/03-lady-of-rot-original-dress-pixel.png",
+      "role": "Lady of Rot adult family palette and fungal growth motifs only."
+    }
+  ]
+}

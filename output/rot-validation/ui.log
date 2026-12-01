@@ -1,0 +1,52 @@
+
+> cougar-cash@0.1.0 test:typing-boss-ui
+> react-scripts test --watchAll=false --runInBand --testPathPattern=TypingBoss --cacheDirectory=node_modules/.cache/typing-boss-jest --silent
+
+PASS src/TypingBoss/BattleScene.test.tsx (27.904 s)
+PASS src/TypingBoss/ContinuousBattle.test.tsx (13.883 s)
+PASS src/TypingBoss/PromotionButton.test.tsx (5.444 s)
+PASS src/TypingBoss/TeamActivityCue.test.tsx
+PASS src/TypingBoss/CharacterSelect.test.tsx
+PASS src/TypingBoss/dragonHurt.test.tsx
+PASS src/TypingBoss/AnimationPreview.test.tsx (7.205 s)
+PASS src/TypingBoss/HostSetup.test.tsx
+PASS src/TypingBoss/KrakenVisuals.test.tsx
+PASS src/TypingBoss/InactivityWarning.test.tsx
+PASS src/TypingBoss/RotBoss.test.tsx
+PASS src/TypingBoss/BattleMenu.test.tsx
+PASS src/TypingBoss/dragonFlame.test.tsx
+PASS src/TypingBoss/combatAnimation.test.tsx
+PASS src/TypingBoss/hostPortrait.test.tsx (5.122 s)
+PASS src/TypingBoss/BattleCountdown.test.tsx
+PASS src/TypingBoss/HostPromotionMenu.test.tsx
+PASS src/TypingBoss/necroSummons.test.tsx
+PASS src/TypingBoss/RetreatNotice.test.tsx
+PASS src/TypingBoss/DragonCombatSprite.test.tsx
+PASS src/TypingBoss/BattleMusic.test.tsx
+PASS src/TypingBoss/BattleStatus.test.tsx
+PASS src/TypingBoss/WyrmVisuals.test.tsx
+PASS src/TypingBoss/BossAttackNameBar.test.tsx
+PASS src/TypingBoss/ProjectileMotion.test.tsx
+PASS src/TypingBoss/HostBattleLog.test.tsx
+PASS src/TypingBoss/KrakenAnimation.test.tsx
+PASS src/TypingBoss/victoryAnimation.test.tsx
+PASS src/TypingBoss/BattleVictoryStats.test.tsx
+PASS src/TypingBoss/RecoveryNotice.test.tsx
+PASS src/TypingBoss/BossForms.test.tsx
+PASS src/TypingBoss/BattleLeaderboard.test.tsx
+PASS src/TypingBoss/ImpactShake.test.tsx
+PASS src/TypingBoss/RoomCreationGate.test.tsx
+PASS src/TypingBoss/RecoveryBar.test.tsx
+PASS src/TypingBoss/joinNames.test.ts
+PASS src/TypingBoss/credentials.test.ts
+PASS src/TypingBoss/battleLayout.test.ts
+PASS src/TypingBoss/bossEvolutionSize.test.ts
+PASS src/TypingBoss/typingFeedback.test.ts
+PASS src/TypingBoss/combatNumbers.test.ts
+PASS src/TypingBoss/TimeLimitSettings.test.tsx
+PASS src/TypingBoss/api.test.ts
+
+Test Suites: 43 passed, 43 total
+Tests:       278 passed, 278 total
+Snapshots:   0 total
+Time:        149.651 s, estimated 161 s

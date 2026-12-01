@@ -282,3 +282,22 @@ TS2305: Module '"./api"' has no exported member 'promoteTypingBossPlayer'.
     6 | export default function PromotionButton({sessionId,playerToken,promoted,disabled=false}:{sessionId:string;playerToken:string;promoted?:boolean;disabled?:boolean}) {
     7 |   const [open,setOpen]=useState(false),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[confirmed,setConfirmed]=useState(false);
 
+node:events:496
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: UNKNOWN: unknown error, scandir 'C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\output'
+Emitted 'error' event on FSWatcher instance at:
+    at FSWatcher._handleError (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\chokidar\index.js:647:10)
+    at NodeFsHandler._boundHandleError (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\chokidar\lib\nodefs-handler.js:303:43)
+    at ReaddirpStream.emit (node:events:518:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'scandir',
+  path: 'C:\\Users\\Kathleen Dippyolito\\Documents\\Clemente Projects\\cougar-cash\\output'
+}
+
+Node.js v22.18.0

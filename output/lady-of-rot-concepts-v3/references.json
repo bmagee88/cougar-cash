@@ -1,0 +1,37 @@
+{
+  "references": [
+    {
+      "title": "Adult v2 concept",
+      "role": "Adult edit target; juvenile pixel-art and palette reference",
+      "path": "../lady-of-rot-concepts-v2/03-lady-of-rot-adult.png"
+    },
+    {
+      "title": "Hedgehog Mushroom",
+      "author": "Vanessa Baez / U.S. Geological Survey",
+      "license": "Public domain",
+      "source_url": "https://www.usgs.gov/media/images/hedgehog-mushroom",
+      "local_file": "references/hedgehog-mushroom-usgs.jpg",
+      "role": "Juvenile tooth-like fungal spines"
+    },
+    {
+      "title": "Clathrus archeri, Devil's fingers",
+      "author": "Bernard Spragg. NZ",
+      "license": "CC0 / public domain",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Clathrus_archeri.Devils_fingers._(16725724164).jpg",
+      "local_file": "references/devils-fingers-bernard-spragg.jpg",
+      "role": "Juvenile forked fungal crown and claw shapes"
+    },
+    {
+      "title": "Dig deeper: devil's fingers",
+      "publisher": "Royal Botanic Gardens, Kew",
+      "source_url": "https://www.kew.org/read-and-watch/dig-deeper-devils-fingers",
+      "role": "Research background; not supplied as an image"
+    },
+    {
+      "title": "Turkeytail",
+      "publisher": "The Wildlife Trusts",
+      "source_url": "https://www.wildlifetrusts.org/wildlife-explorer/fungi/turkeytail",
+      "role": "Layered bracket-fungus armor research; not supplied as an image"
+    }
+  ]
+}

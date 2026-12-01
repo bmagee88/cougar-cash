@@ -12,13 +12,14 @@ test('host modal lists all players and offers all three promotion tiers',async()
   const onUpdate=jest.fn();
   const view=render(<HostPromotionMenu session={session} hostToken="host-secret" onUpdate={onUpdate}/>);
   fireEvent.click(screen.getByRole('button',{name:'Player promotions'}));
+  fireEvent.change(screen.getByLabelText('Promotion password'),{target:{value:'test-only-promotion'}});
   expect((screen.getByRole('combobox',{name:'Promotion for Alex'}) as HTMLSelectElement).value).toBe('1');
   expect(screen.getAllByRole('option',{name:'Double Promoted'})).toHaveLength(2);
   fireEvent.change(screen.getByRole('combobox',{name:'Promotion for Alex'}),{target:{value:'0'}});
   await waitFor(()=>expect(onUpdate).toHaveBeenCalledWith(updated));
-  expect(setTypingBossPlayerPromotion).toHaveBeenCalledWith('bossABC','host-secret','a',0);
+  expect(setTypingBossPlayerPromotion).toHaveBeenCalledWith('bossABC','host-secret','a',0,'test-only-promotion');
   view.rerender(<HostPromotionMenu session={updated} hostToken="host-secret" onUpdate={onUpdate}/>);
   await waitFor(()=>expect((screen.getByRole('combobox',{name:'Promotion for Blair'}) as HTMLSelectElement).disabled).toBe(false));
   fireEvent.change(screen.getByRole('combobox',{name:'Promotion for Blair'}),{target:{value:'2'}});
-  await waitFor(()=>expect(setTypingBossPlayerPromotion).toHaveBeenCalledWith('bossABC','host-secret','b',2));
+  await waitFor(()=>expect(setTypingBossPlayerPromotion).toHaveBeenCalledWith('bossABC','host-secret','b',2,'test-only-promotion'));
 });

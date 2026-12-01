@@ -1,4 +1,4 @@
-const { test } = require("node:test");
+const { test, after } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -6,6 +6,13 @@ const vm = require("node:vm");
 const { createRequire } = require("node:module");
 const lifecycle = require("./typingBossLifecycle");
 const rules = require("../src/TypingBoss/proportionalRules");
+// Lifecycle tests authorize setup explicitly; secrets never need a source-code fallback.
+const priorPromotionPassword=process.env.TYPING_BOSS_PROMOTION_PASSWORD;
+const priorCreationPassword=process.env.TYPING_BOSS_CREATION_PASSWORD;
+process.env.TYPING_BOSS_CREATION_PASSWORD ||= require("node:crypto").randomBytes(24).toString("hex");
+after(()=>{if(priorCreationPassword===undefined)delete process.env.TYPING_BOSS_CREATION_PASSWORD;else process.env.TYPING_BOSS_CREATION_PASSWORD=priorCreationPassword;});
+process.env.TYPING_BOSS_PROMOTION_PASSWORD ||= require("node:crypto").randomBytes(24).toString("hex");
+after(()=>{if(priorPromotionPassword===undefined)delete process.env.TYPING_BOSS_PROMOTION_PASSWORD;else process.env.TYPING_BOSS_PROMOTION_PASSWORD=priorPromotionPassword;});
 
 function room() {
   return { id:"bossABC", status:"setup", createdAt:1000, lastActivityAt:1000, expiresAt:7201000,
@@ -85,7 +92,7 @@ function loadServer() {
   const filename=path.join(__dirname,"appServer.js"), localRequire=createRequire(filename);
   const fakeServer={on(){},listen(){},close(){}};
   const sandbox={require:name=>name==="http"?{createServer:()=>fakeServer}:localRequire(name),
-    module:{exports:{}},process:{env:{},once(){}},console:{log(){},error(){}},Buffer,URL,
+    module:{exports:{}},process:{env:{TYPING_BOSS_PROMOTION_PASSWORD:process.env.TYPING_BOSS_PROMOTION_PASSWORD},once(){}},console:{log(){},error(){}},Buffer,URL,
     Date,setTimeout,clearTimeout,setInterval,clearInterval};
   vm.runInNewContext(fs.readFileSync(filename,"utf8")+
     "\nmodule.exports={createTypingBossSession,typingBossSessions,broadcastTypingBossSession,typingBossResolveTarget,getTypingBossSnapshotForAuth,handleStartTypingBossSession,handleRematchTypingBossSession,handleCreateTypingBossParticipant,handlePromoteTypingBossPlayer,handleHostPlayerPromotion,handleChangeTypingBoss,requireTypingBossActive};",sandbox,{filename});
@@ -107,12 +114,12 @@ test('LAN/WAN music policy is validated, published to every role, locked at coun
     const session=server.createTypingBossSession({mode}),join=response();
     assert.equal(session.networkMode,'lan');
     await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin'}),join,session);
-    const invalid=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken,networkMode:'invalid'}),invalid,session,new URL('http://localhost'));
+    const invalid=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,networkMode:'invalid'}),invalid,session,new URL('http://localhost'));
     assert.equal(invalid.status,400);assert.equal(session.status,'setup');
-    const start=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken,networkMode}),start,session,new URL('http://localhost'));
+    const start=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,networkMode}),start,session,new URL('http://localhost'));
     assert.equal(start.status,200);assert.equal(start.body.session.networkMode,networkMode);
     assert.equal(server.getTypingBossSnapshotForAuth(session,{role:'player',actorCode:join.body.code}).networkMode,networkMode);
-    const duplicate=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken,networkMode:networkMode==='lan'?'wan':'lan'}),duplicate,session,new URL('http://localhost'));
+    const duplicate=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,networkMode:networkMode==='lan'?'wan':'lan'}),duplicate,session,new URL('http://localhost'));
     assert.equal(duplicate.status,409);assert.equal(session.networkMode,networkMode);
     lifecycle.resetForRematch(session);assert.equal(session.networkMode,networkMode);
   }
@@ -147,7 +154,7 @@ test('time limits start after the countdown, publish results, and clear on remat
   for (const duration of [undefined,180,300,420,270,null]) {
     const session=server.createTypingBossSession({mode:'proportional'});
     const join=response();await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin'}),join,session);
-    const start=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken,timeLimitSeconds:duration}),start,session,new URL('http://localhost'));
+    const start=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,timeLimitSeconds:duration}),start,session,new URL('http://localhost'));
     assert.equal(start.status,200);
     const seconds=duration===undefined?300:duration;
     assert.equal(start.body.session.timeLimitSeconds,seconds);
@@ -184,7 +191,7 @@ test('invalid durations cannot start a battle or change its setup', async t => {
   const response=()=>({setHeader(){},writeHead(status){this.status=status;},end(body){this.body=JSON.parse(body);}});
   await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin'}),response(),session);
   for (const duration of [0,-1,59,7201,180.5,'300',true]) {
-    const res=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken,timeLimitSeconds:duration}),res,session,new URL('http://localhost'));
+    const res=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,timeLimitSeconds:duration}),res,session,new URL('http://localhost'));
     assert.equal(res.status,400);assert.equal(session.status,'setup');assert.equal(session.battleEndsAt,null);
   }
 });
@@ -201,9 +208,9 @@ test('Team mode defaults on, validates its toggle, and shares equal HP in host a
     assert.equal(join.body.session.boss.maxHp,100*(i+1));
   }
   assert.equal(join.body.session.teamMode,true);
-  const invalid=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken,teamMode:'true'}),invalid,session,new URL('http://localhost'));
+  const invalid=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,teamMode:'true'}),invalid,session,new URL('http://localhost'));
   assert.equal(invalid.status,400);assert.equal(session.status,'setup');
-  const start=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken}),start,session,new URL('http://localhost'));
+  const start=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken}),start,session,new URL('http://localhost'));
   assert.equal(start.body.session.teamMode,true);
   const player=session.players.get(join.body.code);
   require('./typingBossHealth').changePlayerHealth(session,player,-25);
@@ -218,7 +225,7 @@ test('protected word submissions remain authenticated and playable during Second
   const req=body=>require('node:stream').Readable.from([JSON.stringify(body)]);
   const response=()=>({setHeader(){},writeHead(status){this.status=status;},end(body){this.body=JSON.parse(body);}});
   const join=response();await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin'}),join,session);
-  await server.handleStartTypingBossSession(req({hostToken:session.hostToken,teamMode:false}),response(),session,new URL('http://localhost'));
+  await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,teamMode:false}),response(),session,new URL('http://localhost'));
   t.mock.timers.tick(6000);
   const player=session.players.get(join.body.code);player.hp=0;
   require('./typingBossRecovery').knockOut(session,player);
@@ -247,7 +254,7 @@ test('the live room timer preserves timeout KOs, their HP, and their private con
   }
   const events=[];
   session.subscribers.add({auth:{role:'player',actorCode:inactive},res:{write(event){events.push(event);},destroy(){}}});
-  await server.handleStartTypingBossSession(req({hostToken:session.hostToken}),response(),session,new URL('http://localhost'));
+  await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken}),response(),session,new URL('http://localhost'));
   session.boss.hp=180;for(const player of session.players.values())require('./typingBossHealth').changePlayerHealth(session,player,-50);
   advanceTyping(t,session,36000,[inactive]);
   assert.equal(session.players.size,3);assert.equal(session.players.get(inactive).timedOut,true);
@@ -271,7 +278,7 @@ test('timed draws allow rematches and in-flight hits cannot change the final HP 
   const req=body=>require('node:stream').Readable.from([JSON.stringify(body)]);
   const response=()=>({setHeader(){},writeHead(status){this.status=status;},end(body){this.body=JSON.parse(body);}});
   await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin'}),response(),session);
-  await server.handleStartTypingBossSession(req({hostToken:session.hostToken,timeLimitSeconds:60}),response(),session,new URL('http://localhost'));
+  await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,timeLimitSeconds:60}),response(),session,new URL('http://localhost'));
   advanceTyping(t,session,64500);
   const player=[...session.players.values()][0];
   require('./typingBossHealth').changePlayerHealth(session,player,-50);session.boss.hp=50;
@@ -293,7 +300,7 @@ test('classic quiz battles share the timer and HP-percentage result', async t =>
   const req=body=>require('node:stream').Readable.from([JSON.stringify(body)]);
   const response=()=>({setHeader(){},writeHead(status){this.status=status;},end(body){this.body=JSON.parse(body);}});
   await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin'}),response(),session);
-  await server.handleStartTypingBossSession(req({hostToken:session.hostToken,timeLimitSeconds:60}),response(),session,new URL('http://localhost'));
+  await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,timeLimitSeconds:60}),response(),session,new URL('http://localhost'));
   clearTimeout(session.bossTimer);
   const player=[...session.players.values()][0];player.hp=player.maxHp*.2;
   session.boss.hp=session.boss.maxHp*.8;
@@ -314,7 +321,7 @@ test('all three bosses can be selected in either mode; proportional keeps its de
 
 test('all promotion tiers require authorization, publish to clients, and signed Double Promoted joins retain normal damage',async t=>{
   t.mock.timers.enable({apis:['setTimeout','setInterval']});
-  const prior=process.env.TYPING_BOSS_CREATION_PASSWORD;process.env.TYPING_BOSS_CREATION_PASSWORD=require('node:crypto').randomBytes(24).toString('hex');
+  const prior=process.env.TYPING_BOSS_PROMOTION_PASSWORD;process.env.TYPING_BOSS_PROMOTION_PASSWORD=require('node:crypto').randomBytes(24).toString('hex');
   try {
     const server=loadServer(),s=server.createTypingBossSession({mode:'proportional'});
     const req=body=>require('node:stream').Readable.from([JSON.stringify(body)]);
@@ -322,19 +329,19 @@ test('all promotion tiers require authorization, publish to clients, and signed 
     const joined=res();await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin',promotionLevel:2}),joined,s);
     const {code,playerToken}=joined.body;assert.equal(s.players.get(code).promotionLevel,0);
     for(const promotionLevel of [2,1,0]) {
-      const changed=res();await server.handleHostPlayerPromotion(req({hostToken:s.hostToken,playerCode:code,promotionLevel}),changed,s,new URL('http://localhost'));
+      const changed=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:s.hostToken,playerCode:code,promotionLevel}),changed,s,new URL('http://localhost'));
       assert.equal(changed.status,200);assert.equal(changed.body.session.players[0].promotionLevel,promotionLevel);
       assert.equal(changed.body.session.players[0].promoted,promotionLevel===1);
     }
-    const promoted=res();await server.handlePromoteTypingBossPlayer(req({playerToken,password:process.env.TYPING_BOSS_CREATION_PASSWORD,promotionLevel:2}),promoted,s,new URL('http://localhost'));
+    const promoted=res();await server.handlePromoteTypingBossPlayer(req({playerToken,password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,promotionLevel:2}),promoted,s,new URL('http://localhost'));
     assert.equal(promoted.status,200);assert.equal(promoted.body.session.typing.promotionLevel,2);assert.equal(promoted.body.session.typing.promoted,false);
     const next=server.createTypingBossSession({mode:'proportional'}),remembered=res();
     await server.handleCreateTypingBossParticipant(req({name:'Remembered',classId:'rogue',promotionToken:promoted.body.promotionToken}),remembered,next);
     const player=[...next.players.values()][0];assert.equal(player.promotionLevel,2);assert.equal(player.typing.promotionLevel,2);assert.equal(player.promoted,false);
     for(const promotionLevel of [3,-1,1.5,'2']) {
-      const invalid=res();await server.handleHostPlayerPromotion(req({hostToken:s.hostToken,playerCode:code,promotionLevel}),invalid,s,new URL('http://localhost'));assert.equal(invalid.status,400);
+      const invalid=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:s.hostToken,playerCode:code,promotionLevel}),invalid,s,new URL('http://localhost'));assert.equal(invalid.status,400);
     }
-  } finally {if(prior===undefined)delete process.env.TYPING_BOSS_CREATION_PASSWORD;else process.env.TYPING_BOSS_CREATION_PASSWORD=prior;}
+  } finally {if(prior===undefined)delete process.env.TYPING_BOSS_PROMOTION_PASSWORD;else process.env.TYPING_BOSS_PROMOTION_PASSWORD=prior;}
 });
 
 test('host alone can toggle any player promotion during gameplay',async t=>{
@@ -345,22 +352,22 @@ test('host alone can toggle any player promotion during gameplay',async t=>{
   const joined=res();await server.handleCreateTypingBossParticipant(req({name:'Hero',classId:'paladin'}),joined,s);
   const {code,playerToken}=joined.body;s.status='active';
   for(const credentials of [{},{playerToken},{hostToken:'invalid'}]) {
-    const denied=res();await server.handleHostPlayerPromotion(req({...credentials,playerCode:code,promoted:true}),denied,s,new URL('http://localhost'));
+    const denied=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,...credentials,playerCode:code,promoted:true}),denied,s,new URL('http://localhost'));
     assert.equal(denied.status,403);assert.equal(Boolean(s.players.get(code).promoted),false);
   }
   for(const promoted of [true,false]) {
-    const changed=res();await server.handleHostPlayerPromotion(req({hostToken:s.hostToken,playerCode:code,promoted}),changed,s,new URL('http://localhost'));
+    const changed=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:s.hostToken,playerCode:code,promoted}),changed,s,new URL('http://localhost'));
     assert.equal(changed.status,200);assert.equal(s.players.get(code).promoted,promoted);
     assert.equal(changed.body.session.players[0].promoted,promoted);
   }
-  const invalid=res();await server.handleHostPlayerPromotion(req({hostToken:s.hostToken,playerCode:code,promoted:'false'}),invalid,s,new URL('http://localhost'));assert.equal(invalid.status,400);
-  s.status='defeat';const ended=res();await server.handleHostPlayerPromotion(req({hostToken:s.hostToken,playerCode:code,promoted:true}),ended,s,new URL('http://localhost'));assert.equal(ended.status,409);
+  const invalid=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:s.hostToken,playerCode:code,promoted:'false'}),invalid,s,new URL('http://localhost'));assert.equal(invalid.status,400);
+  s.status='defeat';const ended=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:s.hostToken,playerCode:code,promoted:true}),ended,s,new URL('http://localhost'));assert.equal(ended.status,409);
 });
 
 test('promotion requires private credentials and the host password, persists with signed joins, and boss switching preserves promotion shares',async t=>{
   t.mock.timers.enable({apis:['setTimeout','setInterval']});
-  const secret=require('node:crypto').randomBytes(24).toString('hex'),prior=process.env.TYPING_BOSS_CREATION_PASSWORD;
-  process.env.TYPING_BOSS_CREATION_PASSWORD=secret;
+  const secret=require('node:crypto').randomBytes(24).toString('hex'),prior=process.env.TYPING_BOSS_PROMOTION_PASSWORD;
+  process.env.TYPING_BOSS_PROMOTION_PASSWORD=secret;
   try {
     const server=loadServer(),s=server.createTypingBossSession({mode:'proportional'});
     s.teamMode=false;
@@ -387,7 +394,7 @@ test('promotion requires private credentials and the host password, persists wit
     assert.equal([...next.players.values()][0].promoted,true);assert.equal([...next.players.values()][0].typing.promoted,true);
     const forged=res();await server.handleCreateTypingBossParticipant(req({name:'Normal hero',classId:'monk',promoted:true,promotionToken:'true'}),forged,next);
     assert.equal(next.players.get(forged.body.code).promoted,false);
-  }finally{if(prior===undefined)delete process.env.TYPING_BOSS_CREATION_PASSWORD;else process.env.TYPING_BOSS_CREATION_PASSWORD=prior;}
+  }finally{if(prior===undefined)delete process.env.TYPING_BOSS_PROMOTION_PASSWORD;else process.env.TYPING_BOSS_PROMOTION_PASSWORD=prior;}
 });
 
 test('Kraken creates an eight-word host, keeps its identity on rematch, and publishes personal controls',async t=>{
@@ -412,7 +419,7 @@ test('Start publishes one five-second deadline, rejects early actions and preven
   const actor={code:'hero0001',name:'Hero',classId:'cleric',hp:100,maxHp:100,averageDps:0,totalDamage:0,totalHealing:0,
     typing:rules.createTypingState(1,'cleric'),totalKeystrokes:0,correctKeystrokes:0,joinedAt:Date.now()};
   session.players.set(actor.code,actor);
-  const req=()=>require('node:stream').Readable.from([JSON.stringify({hostToken:session.hostToken,balanced:true,teamMode:false})]);
+  const req=()=>require('node:stream').Readable.from([JSON.stringify({hostToken:session.hostToken,promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,balanced:true,teamMode:false})]);
   const response=()=>({setHeader(){},writeHead(status){this.status=status;},end(body){this.body=JSON.parse(body);}});
   const res=response();await server.handleStartTypingBossSession(req(),res,session,new URL('http://localhost/start'));
   assert.equal(res.status,200);assert.equal(res.body.session.countdownEndsAt,1005000);
@@ -561,7 +568,7 @@ test('players can join until the countdown deadline with matching rules and HP, 
     const session=server.createTypingBossSession({mode:'proportional'});
     const first=response();await server.handleCreateTypingBossParticipant(req({name:'First',classId:'paladin'}),first,session);
     assert.equal(first.status,201);
-    const start=response();await server.handleStartTypingBossSession(req({hostToken:session.hostToken,balanced,balancedRandomColors:random,hpMultiplier:1.25,gradeLevels:[1]}),start,session,new URL('http://localhost'));
+    const start=response();await server.handleStartTypingBossSession(req({promotionPassword:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:session.hostToken,balanced,balancedRandomColors:random,hpMultiplier:1.25,gradeLevels:[1]}),start,session,new URL('http://localhost'));
     assert.equal(start.status,200);
     const deadline=session.countdownEndsAt;
     const originalPlayer=[...session.players.values()][0],originalTyping=originalPlayer.typing;

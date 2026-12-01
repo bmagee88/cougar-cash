@@ -1,4 +1,6 @@
 import "./promotion.css";
+import SleepStatus,{sleepPose} from './SleepStatus';
+import {ROT_SCENERY} from './RotScenery';
 import {KrakenStatus} from './KrakenVisuals';
 import {useBattleCountdown} from './BattleCountdown';
 import {combatNumber} from './combatNumbers';
@@ -85,8 +87,8 @@ export function DragonPortrait({ boss, events, serverNow, anchorRef, state, lett
   const crit = profileState?.balanced ? (profileState.balancedCritBonus || 0) * 100 : 0;
   const special = (profileState?.gold || 0) > 0;
   const defense = profileState ? portraitDefense(profileState,boss.maxHp) : null;
-  return <div ref={anchorRef} className={`typing-portrait typing-dragon-portrait${special ? " typing-portrait-charged" : ""}`} data-testid={state ? "host-dragon-portrait" : "dragon-portrait"} aria-label={`${boss.name} ${state ? "host typing" : "personal opponent"} profile`}>
-    <div className="portrait-scenery" aria-hidden="true" />
+  return <div ref={anchorRef} data-boss-id={boss.id} style={{'--boss-portrait-bg':`url("${boss.id==='ladyOfRot'?ROT_SCENERY.distance:`${process.env.PUBLIC_URL || ''}/assets/typing-boss/kraken-concept-v1/background.png`}")`} as React.CSSProperties} className={`typing-portrait typing-dragon-portrait${special ? " typing-portrait-charged" : ""}`} data-testid={state ? "host-dragon-portrait" : "dragon-portrait"} aria-label={`${boss.name} ${state ? "host typing" : "personal opponent"} profile`}>
+    <div className="portrait-scenery" aria-hidden="true" style={boss.id==='kraken'?{backgroundImage:`url("${process.env.PUBLIC_URL || ''}/assets/typing-boss/kraken-concept-v1/background.png")`,backgroundSize:'cover',backgroundPosition:'center'}:undefined} />
     {crit > 0 && <div className="portrait-crit-aura" aria-hidden="true"><i/><i/><i/></div>}
     {special && <div className="portrait-special" aria-hidden="true"><i/><i/><i/></div>}
     {defense && <div className="portrait-dodge" style={{opacity:Math.sqrt(defense.dodge)}} aria-hidden="true"/>}
@@ -109,8 +111,9 @@ export default function TypingPortrait({ player, events, serverNow, anchorRef, s
 }) {
   const clock = useCombatClock(serverNow);
   const combatPose = useCombatAnimation(events, player.defeated, clock);
-  const pose = battleDefeatPose || playerVictoryPose(player,victoryAt) || combatPose;
-  const knockedOut=pose.state==='death' || pose.state==='defeated';
+  const asleep=(state.sleepTurns || 0)>0 && !battleDefeatPose && !victoryAt;
+  const pose = battleDefeatPose || playerVictoryPose(player,victoryAt) || sleepPose({...player,sleeping:asleep,sleepAt:state.sleepAt}) || combatPose;
+  const knockedOut=!asleep && (pose.state==='death' || pose.state==='defeated');
   const level=promotionLevel(player);
   const defense = portraitDefense(state, player.maxHp);
   const prone=useBattleCountdown(player.proneUntil,serverNow)>0 && pose.state!=='victory' && !knockedOut;
@@ -120,9 +123,9 @@ export default function TypingPortrait({ player, events, serverNow, anchorRef, s
     if (letters > previous.current) setPulse(value => value + 1);
     previous.current = letters;
   }, [letters]);
-  const special = !knockedOut && (state.gold || 0) > 0;
-  const crit = !knockedOut && state.balanced ? (state.balancedCritBonus || 0) * 100 : 0;
-  return <div ref={anchorRef} className={`typing-portrait${knockedOut?' typing-portrait-ko':''}${battleDefeatPose?.state==='death'?' dragon-finishing-party':''}${level>0?" typing-portrait-promoted":""}${level===2?' typing-portrait-double-promoted':''}${prone?" typing-portrait-prone":""}${special ? " typing-portrait-charged" : ""}`}
+  const special = !asleep && !knockedOut && (state.gold || 0) > 0;
+  const crit = !asleep && !knockedOut && state.balanced ? (state.balancedCritBonus || 0) * 100 : 0;
+  return <div ref={anchorRef} className={`typing-portrait${asleep?' typing-portrait-sleeping':''}${knockedOut?' typing-portrait-ko':''}${battleDefeatPose?.state==='death'?' dragon-finishing-party':''}${level>0?" typing-portrait-promoted":""}${level===2?' typing-portrait-double-promoted':''}${prone?" typing-portrait-prone":""}${special ? " typing-portrait-charged" : ""}`}
     data-testid="typing-portrait" aria-label={`${player.name} typing profile`}>
     <div className="portrait-scenery" aria-hidden="true" />
     {crit > 0 && <div className="portrait-crit-aura" data-testid="portrait-crit-aura" aria-hidden="true"><i /><i /><i /></div>}
@@ -138,7 +141,7 @@ export default function TypingPortrait({ player, events, serverNow, anchorRef, s
     <div key={pulse} className={`portrait-attack${pulse ? " portrait-attack-pulse" : ""}`} data-testid="portrait-attack"
       title="Earned attack charge" aria-label={`Attack power: ${combatNumber(letters)}`}>
       <span>ATK</span><strong style={{ fontSize: `${21 + Math.min(22, letters * .12)}px` }}><FittedNumber>{combatNumber(letters)}</FittedNumber></strong>
-      <PortraitPower state={state}/>
+      {!asleep && <PortraitPower state={state}/>}
     </div>
     {special && <span className="portrait-special-label">SPECIAL</span>}
     {crit > 0 && <div className="portrait-crit-badge" data-testid="portrait-crit-badge" role="status" aria-label={`Crit ready: +${Number(crit.toFixed(2))}%`}>
@@ -147,6 +150,7 @@ export default function TypingPortrait({ player, events, serverNow, anchorRef, s
     {level>0 && <span className="portrait-promotion" aria-label={level===2?'Double promoted hero':'Promoted hero'}>{level===2?'★★':'★'}</span>}
     {!knockedOut && <KrakenStatus player={player} serverNow={serverNow}/>}
     {knockedOut && <span className="portrait-ko-label" role="status" aria-label={`${player.name} knocked out`}>KO</span>}
+    {asleep && <SleepStatus/>}
     <span className="portrait-name" title={player.name}>{player.name}</span>
     <PortraitHealth hp={player.hp} maxHp={player.maxHp} name={player.name}/>
   </div>;

@@ -19,6 +19,7 @@ import { SENTIMENTS } from "../typingProject/resources/homeRowWordBank";
 import { initializeBalanced, proportionalPlayerPoint } from "./proportionalRules";
 import { generateJoinName, shortJoinCode } from "./joinNames";
 import { VolcanicBackdrop, VolcanicForeground } from "./VolcanicScenery";
+import RotScenery from './RotScenery';
 import BattleCountdown,{useBattleCountdown} from "./BattleCountdown";
 import BattleStatus from './BattleStatus';
 import {BATTLE_WIDTH,BATTLE_HEIGHT,battleScale} from './battleLayout';
@@ -125,6 +126,7 @@ import RoomCreationGate from "./RoomCreationGate";
 import DragonCombatSprite from "./DragonCombatSprite";
 import { useDragonCombatAnimation } from "./useDragonCombatAnimation";
 import { usePortraitProjectileLayout } from "./usePortraitProjectileLayout";
+import SleepStatus,{sleepPose} from './SleepStatus';
 import CombatCharacter, { useCombatAnimation, useCombatClock } from "./CombatCharacter";
 import { collectCombatAnimations, CombatAnimation, CombatAnimationEvent, NO_ANIMATION_EVENTS } from "./combatAnimation";
 const KrakenPreview = process.env.NODE_ENV === "development" ? React.lazy(() => import("./KrakenPreview")) : null;
@@ -166,6 +168,7 @@ const TYPING_BOSS_ASSETS = {
 } as const;
 
 const BOSS_SPRITE_ASSETS: Record<TypingBossId, string> = {
+  ladyOfRot:`${PUBLIC_ASSET_BASE}/assets/typing-boss/rot/portrait.webp`,
   giantSandWyrm:`${PUBLIC_ASSET_BASE}/assets/typing-boss/wyrm/portrait-v2.webp`,
   kraken:`${PUBLIC_ASSET_BASE}/assets/typing-boss/kraken-concept-v1/kraken-clean-v2.png`,
   emberWhelp: TYPING_BOSS_ASSETS.emberWhelpBoss,
@@ -174,6 +177,7 @@ const BOSS_SPRITE_ASSETS: Record<TypingBossId, string> = {
 };
 
 const BOSS_FIREBALL_ASSETS: Record<TypingBossId, string> = {
+  ladyOfRot:`${PUBLIC_ASSET_BASE}/assets/typing-boss/rot/portrait.webp`,
   giantSandWyrm:`${PUBLIC_ASSET_BASE}/assets/typing-boss/wyrm/portrait-v2.webp`,
   kraken:`${PUBLIC_ASSET_BASE}/assets/typing-boss/kraken-concept-v1/foreground.png`,
   emberWhelp: TYPING_BOSS_ASSETS.fireballWhelp,
@@ -274,6 +278,7 @@ const BOSS_CHOICES: {
   color: string;
   description: string;
 }[] = [
+  {id:"ladyOfRot",name:"Lady of Rot",difficulty:"hard",hp:1550,attackIntervalMs:18000,color:"#2dd4bf",description:"Claw Attack, Spore Bomb, Spore Wave, and Sleep Spore."},
   {id:"giantSandWyrm",name:"Giant Sand Wyrm",difficulty:"hard",hp:1550,attackIntervalMs:18000,color:"#d6a44c",description:"Bite, Slam, Overrun, and the Burrow–Consume special."},
   {id:"kraken",name:"Abyssal Kraken",difficulty:"hard",hp:1550,attackIntervalMs:18000,color:"#22d3ee",description:"Tentacle strikes, sweeping waves, and a typing curse."},
   {
@@ -325,6 +330,7 @@ const VOLCANIC_PLAYER_SPAWNS: Point[] = [
 ];
 
 const BOSS_ARENAS: Record<TypingBossId, ArenaLayout> = {
+  ladyOfRot:{hostBossPoint:{x:80,y:52},playerBossPoint:{x:80,y:52},hostSpawns:VOLCANIC_HOST_SPAWNS,playerSpawns:VOLCANIC_PLAYER_SPAWNS},
   giantSandWyrm:{hostBossPoint:{x:80,y:52},playerBossPoint:{x:80,y:52},hostSpawns:VOLCANIC_HOST_SPAWNS,playerSpawns:VOLCANIC_PLAYER_SPAWNS},
   kraken:{hostBossPoint:{x:76,y:80},playerBossPoint:{x:76,y:80},hostSpawns:VOLCANIC_HOST_SPAWNS,playerSpawns:VOLCANIC_PLAYER_SPAWNS},
   emberWhelp: {
@@ -1055,7 +1061,7 @@ function HostSessionPage() {
     const playerHp = 100 * hpMultiplier;
     const bossHp = teamMode?teamStartingHp(session.players.length,hpMultiplier):playerHp*promotionContributions(session.players);
     const sharedHp=teamMode?bossHp:playerHp;
-    return { ...session, teamMode, teamHealth:teamMode?{hp:sharedHp,maxHp:sharedHp}:null, typing: session.typing ? (balanced ? initializeBalanced({ ...session.typing, ...wordFilters, ability: session.boss.id==='giantSandWyrm'?'wyrm':session.boss.id==='kraken'?'kraken':"dragon", balancedRandomColors }) : { ...session.typing, ...wordFilters, balanced:false }) : session.typing, boss: { ...session.boss, ...(['kraken','giantSandWyrm'].includes(session.boss.id)?{formStage:bossFormStage,name:(session.boss.id==='kraken'?['Tidelet','Stormcoil','Abyssal Kraken']:['Duneling','Dunereaver','Giant Sand Wyrm'])[bossFormStage]}:{}), hp: bossHp, maxHp: bossHp },
+    return { ...session, teamMode, teamHealth:teamMode?{hp:sharedHp,maxHp:sharedHp}:null, typing: session.typing ? (balanced ? initializeBalanced({ ...session.typing, ...wordFilters, ability: session.boss.id==='ladyOfRot'?'rot':session.boss.id==='giantSandWyrm'?'wyrm':session.boss.id==='kraken'?'kraken':"dragon", balancedRandomColors }) : { ...session.typing, ...wordFilters, balanced:false }) : session.typing, boss: { ...session.boss, ...(['kraken','giantSandWyrm'].includes(session.boss.id)?{formStage:bossFormStage,name:(session.boss.id==='kraken'?['Tidelet','Stormcoil','Abyssal Kraken']:['Duneling','Dunereaver','Giant Sand Wyrm'])[bossFormStage]}:{}), hp: bossHp, maxHp: bossHp },
       players: session.players.map(player => ({ ...player, hp: sharedHp, maxHp: sharedHp })) };
   }, [session, hpMultiplier, wordFilters, balanced, balancedRandomColors, teamMode, bossFormStage]);
   const [actionError, setActionError] = useState("");
@@ -1138,7 +1144,7 @@ function HostSessionPage() {
         <BattleMenu status={session.status}>
           <TextField select label="Boss type" value={session.boss.id} disabled={session.status!=='setup' || busy} SelectProps={{native:true}} InputLabelProps={{shrink:true}}
             sx={{minWidth:240,mb:2}} onChange={event=>runHostAction(()=>changeTypingBoss(normalizedSessionId,hostToken,event.target.value as TypingBossId))}>
-            {BOSS_CHOICES.filter(boss=>session.mode==='proportional' || !['kraken','giantSandWyrm'].includes(boss.id)).map(boss=><option key={boss.id} value={boss.id}>{boss.name}</option>)}
+            {BOSS_CHOICES.filter(boss=>session.mode==='proportional' || !['kraken','giantSandWyrm','ladyOfRot'].includes(boss.id)).map(boss=><option key={boss.id} value={boss.id}>{boss.name}</option>)}
           </TextField>
       {session.mode==='proportional' && ['kraken','giantSandWyrm'].includes(session.boss.id) && <TextField select label="Boss form" value={bossFormStage} disabled={session.status!=='setup'||busy} onChange={e=>setBossFormStage(Number(e.target.value))} SelectProps={{native:true}} sx={{minWidth:240,mb:2}}>
         {(session.boss.id==='kraken'?['Tidelet · Child · Normal damage','Stormcoil · Juvenile · ×2 damage','Abyssal Kraken · Adult · Normal damage']:['Duneling · Child · Normal damage','Dunereaver · Juvenile · ×2 damage','Giant Sand Wyrm · Adult · Normal damage']).map((name,index)=><option key={index} value={index}>{name}</option>)}
@@ -2975,6 +2981,7 @@ function projectileArtFor(
   projectile: TypingBossProjectile,
   playerByCode: Map<string, TypingBossPlayer>
 ): ProjectileArt | null {
+  if(projectile.bossId==='ladyOfRot' && projectile.kind==='boss')return null;
   if(projectile.bossId==='giantSandWyrm' && projectile.kind==='boss')return null;
   if (projectile.kind === "boss") {
     const bossId = projectile.bossId || "cindermaw";
@@ -2982,7 +2989,7 @@ function projectileArtFor(
       emberWhelp: 42,
       cindermaw: 54,
       infernalDragon: 68,
-      kraken:68,giantSandWyrm:68,
+      ladyOfRot:68,kraken:68,giantSandWyrm:68,
     };
     return {
       src: BOSS_FIREBALL_ASSETS[bossId],
@@ -3106,7 +3113,7 @@ export function BattleScene({ session, ownCode, sceneRef }: {
       <RetreatNotice key={session.id} players={session.players}/>
       <Box className={`${proportional?'battle-world ':''}${victoryColor.className}`} data-world-scale={proportional?worldScale:undefined}
         style={{...(proportional?{position:'absolute' as const,left:'50%',top:'50%',width:BATTLE_WIDTH,height:BATTLE_HEIGHT,transform:`translate(-50%, -50%) scale(${worldScale})`,transformOrigin:'center'}:{}),...victoryColor.style}}>
-      <BattlefieldShell desert={session.boss.id==='giantSandWyrm'} kraken={session.boss.id==='kraken'} sceneRef={sceneRef} minHeight={proportional?BATTLE_HEIGHT:640}>
+      <BattlefieldShell rot={session.boss.id==='ladyOfRot'} desert={session.boss.id==='giantSandWyrm'} kraken={session.boss.id==='kraken'} sceneRef={sceneRef} minHeight={proportional?BATTLE_HEIGHT:640}>
         <BossNode consumePoint={positions.get(session.boss.wyrmAction?.targetCode || '')} quiet={quiet} session={session} point={bossPoint} size="host" events={animations.get("boss") || NO_ANIMATION_EVENTS} clock={clock} />
         <BossAttackNameBar session={session}/>
         <WyrmSceneEffects session={session} positions={positions}/>
@@ -3138,6 +3145,7 @@ export function BattleScene({ session, ownCode, sceneRef }: {
 
 function BattlefieldShell({
   kraken=false,
+  rot=false,
   desert=false,
   children,
   minHeight,
@@ -3145,6 +3153,7 @@ function BattlefieldShell({
   sceneRef,
 }: {
   kraken?:boolean;
+  rot?:boolean;
   desert?:boolean;
   children: React.ReactNode;
   minHeight: number;
@@ -3170,9 +3179,9 @@ function BattlefieldShell({
         boxShadow: "inset 0 0 0 2px #c08b32",
       }}
     >
-      {desert?<WyrmScenery/>:kraken?<KrakenScenery/>:<VolcanicBackdrop />}
+      {rot?<RotScenery/>:desert?<WyrmScenery/>:kraken?<KrakenScenery/>:<VolcanicBackdrop />}
       {children}
-      {!desert && (kraken?<KrakenScenery foreground/>:<VolcanicForeground />)}
+      {rot?<RotScenery foreground/>:!desert && (kraken?<KrakenScenery foreground/>:<VolcanicForeground />)}
     </Box>
   );
 }
@@ -3199,7 +3208,7 @@ function BossNode({
   const combatPose = useDragonCombatAnimation(quiet ? NO_ANIMATION_EVENTS : events, quiet ? null : session.boss.hurt, session.status !== "setup" && session.boss.hp <= 0, clock, quiet ? null : session.boss.id==='kraken'?session.boss.krakenWave:session.boss.flameBreath);
   const ending = useDragonEnding(session);
   const finishing = ending.playing && ending.ending?.kind==='blast';
-  const pose = finishing ? dragonFinisherPose(ending.ending!.at) : ending.playing && ending.ending?.kind==='collapse' ? {id:`dragon-collapse:${ending.ending.at}`,state:'death' as const,at:ending.ending.at,duration:ending.ending.duration} : combatPose;
+  const pose = session.boss.id==='ladyOfRot' && session.status==='defeat' ? {state:'victory' as const,id:'rot-victory',at:Date.parse(session.closedAt || '') || Date.now(),duration:4000} : finishing ? dragonFinisherPose(ending.ending!.at) : ending.playing && ending.ending?.kind==='collapse' ? {id:`dragon-collapse:${ending.ending.at}`,state:'death' as const,at:ending.ending.at,duration:ending.ending.duration} : combatPose;
   const shake = useImpactShake(events, session.serverNow, true);
   const dragonWidth = session.mode === "proportional" ? 300*visualScale : bossBattleWidth(session.boss.id, size);
   const evolutionSize=bossEvolutionSize(session.boss);
@@ -3343,7 +3352,7 @@ const PlayerNode = React.memo(function PlayerNode({
   const defense = defensePercentForPlayer(player);
   const attack = attackStrengthForPlayer(player);
   const combatPose = useCombatAnimation(quiet || player.timedOut ? NO_ANIMATION_EVENTS : events, player.defeated && !player.timedOut, clock);
-  const pose = defeatPose || victoryPose || combatPose;
+  const pose = defeatPose || victoryPose || (!victoryAt?sleepPose(player):undefined) || combatPose;
   return (
     <Box
       sx={{
@@ -3364,6 +3373,7 @@ const PlayerNode = React.memo(function PlayerNode({
         >
           <Box data-prone={Boolean(prone)} className={promotionVisualClass(player)} sx={{ position: "relative", flexShrink: 0 }}>
           <RecoveryBar player={player} clock={clock}/>
+          {player.sleeping && !defeatPose && !victoryAt && <SleepStatus/>}
           {highlight && <Box role="img" aria-label="Your character" className="own-character-arrow">
             <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
               <path d="M2 2 L22 2 L12 28 Z" fill="#22c55e" stroke="#052e16" strokeWidth="2" strokeLinejoin="round" />

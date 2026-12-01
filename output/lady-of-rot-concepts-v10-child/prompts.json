@@ -1,0 +1,16 @@
+{
+  "revision": 10,
+  "character": "Rotcap child",
+  "status": "Concept art for review; not integrated or animated.",
+  "generator": "Built-in image_gen",
+  "file": "01-rotcap-simple-mushroom.png",
+  "direction": "A simple cute living mushroom with a smooth continuous stem, smaller eyes, a plain smile and rounded limb nubs.",
+  "edits": [
+    "Removed pointed cheek and body ruffles.",
+    "Simplified oversized eyes and fang mouth.",
+    "Retained amber/plum cap, teal gills, moss and side mushrooms.",
+    "Kept cheeks free of blush."
+  ],
+  "reference": "../lady-of-rot-concepts-v9-child/01-rotcap-child-no-blush.png",
+  "prompt": "Use case: precise-object-edit.\nAsset type: revised CHILD Rotcap mushroom-minion pixel-art concept.\nInput image is the existing child concept, the edit target.\nPrimary request: make the child feel simpler, more natural and clearly like a little mushroom creature. Remove the animal-like/furry mascot cues while preserving a cute young fantasy-monster personality and this mushroom family's palette.\nKeep the recognizable big spotted amber-and-plum mushroom cap, cream cap rim, teal underside gills, two small side mushrooms and a modest moss tuft. Preserve the broad overall cap silhouette and compact little scale.\nRedesign the area beneath the cap as ONE smooth, squat cream mushroom STEM body, with soft plum shading at its edges. The small face belongs directly on this continuous stem; no separate fluffy face-mask outline. Remove all tufts resembling hair/fur around the cheeks, chin, chest and body. Replace the multiple pointed purple/cream ruffled layers and shaggy bib with a smooth mushroom surface. Two short simple stem-like arm nubs and two small rounded foot nubs, all made of fungus. No paws, fur cuffs, shoes, finger mittens, clothing, costume or layered skirt.\nFace: smaller, simple rounded teal eyes with a single tiny highlight, gently curious expression and a small plain curved smile. Keep the eyes expressive and cute but substantially less oversized and anime-like than the source. No catlike W mouth, fang tips, muzzle, nose, whiskers, animal ears, lashes or human cheek shapes. Keep BOTH cheeks free of blush and spots.\nThis should read instantly as an adorable little living mushroom minion with clean organic fungal anatomy. Keep it appealing enough to fit the child boss category. Do not make it creepy, grinning, demonic, skeletal or humanlike. No extra props or characters.\nStyle: preserve crisp chunky fantasy RPG PIXEL ART, intentional square-pixel clusters, consistent visible pixel grid, hard stepped outlines and limited amber/plum/cream/teal/moss color ramps. No smooth airbrushing, painted fur textures, realism or 3D rendering.\nOne complete full-body character, centered with clear empty margin on all sides. Preserve genuine transparent background. No backdrop, glow, halo, floor, ground shadow, text, labels or border."
+}

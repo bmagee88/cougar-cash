@@ -1,0 +1,15 @@
+.rot-frames{position:absolute;inset:0;background-size:600% 1200%;background-repeat:no-repeat;image-rendering:pixelated;animation-timing-function:steps(6,end);animation-fill-mode:forwards}
+@keyframes rot-loop{from{background-position-x:0%}to{background-position-x:120%}}
+@keyframes rot-once{from{background-position-x:0%}to{background-position-x:100%}}
+.rot-sleep-status{position:absolute;z-index:12;left:60%;top:0;color:#5eead4;text-shadow:0 1px 4px #081f24;font:bold 16px monospace;pointer-events:none;animation:rot-zzz 1800ms ease-in-out infinite}
+@keyframes rot-zzz{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-8px);opacity:1}}
+.rot-spore-orb{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle,#fff5cb 6%,#f6b85b 22%,#2dd4bf99 50%,transparent 70%);box-shadow:0 0 18px #5eead4}
+.rot-spore-cloud{position:absolute;width:150px;height:100px;margin:-75px -75px;z-index:9;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#5eead488,#d69a3d55 40%,transparent 72%);animation:rot-spore-bloom 900ms ease-out both}
+.rot-spore-cloud i{position:absolute;width:8px;height:8px;background:#b7fff0;border-radius:50%;left:28%;top:35%;box-shadow:32px 11px #d6a44c,-14px 28px #6ee7b7,60px -4px #5eead4,40px 35px #fef3c7}
+@keyframes rot-spore-bloom{from{transform:scale(.3);opacity:0}25%{opacity:1}to{transform:scale(1.8);opacity:0}}
+.rot-claw-slash{position:absolute;z-index:10;width:80px;height:70px;margin:-35px -40px;color:#c4fff1;filter:drop-shadow(0 0 6px #2dd4bf);pointer-events:none;animation:rot-spore-bloom 500ms ease-out both}
+.typing-dragon-portrait[data-boss-id='kraken'] .portrait-scenery{background-image:linear-gradient(#082f4960,#042f2e55),var(--boss-portrait-bg);background-size:cover;background-position:center}
+.typing-dragon-portrait[data-boss-id='ladyOfRot'] .portrait-scenery{background-image:linear-gradient(#0a211d22,#0a211d44),var(--boss-portrait-bg);background-size:cover;background-position:70% center}
+.typing-portrait-sleeping{border-color:#2dd4bf}
+.sleep-typing .typing-word-window{color:#2dd4bf}
+@media(prefers-reduced-motion:reduce){.rot-frames,.rot-sleep-status{animation:none!important}.rot-spore-cloud,.rot-claw-slash{animation:none;opacity:.6}}

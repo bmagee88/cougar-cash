@@ -3,6 +3,8 @@ const {promotionLevel}=require('../src/TypingBoss/promotionRules');
 const {finishTimedBattle}=require('./typingBossLifecycle');
 const krakenCombat=require('./krakenCombat');
 const wyrmCombat=require('./wyrmCombat');
+const rotCombat=require('./rotCombat');
+const {ROT_ACTIONS}=require('../src/TypingBoss/rotRules');
 const {WYRM_ACTIONS}=require('../src/TypingBoss/wyrmRules');
 const {KRAKEN_ANIMATIONS}=require('../src/TypingBoss/krakenAnimationRules');
 const crypto = require("node:crypto");
@@ -22,6 +24,7 @@ const newState = ability => ({...createTypingState(crypto.randomBytes(4).readUIn
 const BOSS_ATTACK_LABELS = { bite: "Bite", fireball: "Fireball", tailWhip: "Tail Whip", flamethrower: "Flamethrower", tentacleStrike:"Tentacle Slam",tentacleSweep:"Multi-tentacle Assault",tidalWave:"Tidal Wave" };
 
 function chooseBossAttack(session, random, attack={}) {
+  if(session.boss.id==='ladyOfRot')return rotCombat.plan(session,attack,random);
   if(session.boss.id==='giantSandWyrm')return wyrmCombat.plan(session,attack,random);
   if(session.boss.id==='kraken')return krakenCombat.plan(session,attack,random);
   const roster = [...session.players.values()];
@@ -98,6 +101,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   const now = Date.now();
   const host = actor === session.typingHost;
   if(!host && (session.players.get(actor.code)!==actor || actor.timedOut))return false;
+  if(!host && attack.sleepWake) {broadcast(session);return 0;}
   const summoned=attack.summonSlot!==undefined;
   if(summoned && !livingSummons(actor).some(summon=>summon.slot===attack.summonSlot))return false;
   if(!host && !summoned && session.teamMode && actor.classId==='necromancer' && attack.gold) {
@@ -158,7 +162,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   const damageScale=ramp*windScale*(host?require('./bossForms').multiplier(session.boss):1);
   attack={...attack,power:attack.power*damageScale,multiplier:attack.multiplier*damageScale,damageMultiplier:ramp,secondWindMultiplier:windScale};
   for(const key of ['earnedPower','orangePower','criticalPower'])if(typeof attack[key]==='number')attack[key]*=damageScale;
-  if (attack.balanced && attack.power <= 0 && !(host && session.boss.id==='giantSandWyrm' && (attack.gold || session.boss.wyrmBurrowed))) return;
+  if (attack.balanced && attack.power <= 0 && !(host && ((session.boss.id==='ladyOfRot' && attack.gold) || (session.boss.id==='giantSandWyrm' && (attack.gold || session.boss.wyrmBurrowed))))) return;
   if(host)session.boss.turnsTaken=(session.boss.turnsTaken || 0)+1;
   const attackNumber = (host ? session.boss.turnsTaken : actor.turnsTaken) || 0;
   const bossAttack = host ? chooseBossAttack(session, random, attack) : null;
@@ -171,10 +175,11 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
     broadcast(session);return {duration:WYRM_ACTIONS[bossAttack.kind].duration,kind:bossAttack.kind};
   }
   const kraken=host && session.boss.id==='kraken';
+  const rot=host && session.boss.id==='ladyOfRot';
   if(kraken && attack.gold)krakenCombat.curse(session,targets,{schedule,broadcast,random},now);
   const breath = bossAttack?.kind === "flamethrower";
   const windup = kraken ? attack.gold ? KRAKEN_ANIMATIONS.special.duration : 0 : breath ? DRAGON_FLAME.windup : 0;
-  const travel = wyrm ? WYRM_ACTIONS[bossAttack.kind].impact : kraken ? KRAKEN_ANIMATIONS[bossAttack.kind].impact : breath ? DRAGON_FLAME.flight : 700;
+  const travel = rot ? ROT_ACTIONS[bossAttack.kind].impact : wyrm ? WYRM_ACTIONS[bossAttack.kind].impact : kraken ? KRAKEN_ANIMATIONS[bossAttack.kind].impact : breath ? DRAGON_FLAME.flight : 700;
   const share = attack.power / targets.length;
   const volley = targets.map(target => ({
     id: crypto.randomBytes(8).toString("hex"),
@@ -183,7 +188,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
     source: host ? "boss" : actor.code, sourceName: host ? session.boss.name : actor.name,
     target: host ? target.code : "boss", kind: host ? "boss" : "damage",
     bossId: session.boss.id, moveId: attack.moveId,
-    moveLabel: bossAttack ? (WYRM_ACTIONS[bossAttack.kind]?.label || BOSS_ATTACK_LABELS[bossAttack.kind]) : summoned?'Zombie strike':attack.moveLabel || (actor.promoted?"Promoted strike":attack.multiplier >= 2 ? "Power attack" : "Quick attack"),
+    moveLabel: bossAttack ? (ROT_ACTIONS[bossAttack.kind]?.label || WYRM_ACTIONS[bossAttack.kind]?.label || BOSS_ATTACK_LABELS[bossAttack.kind]) : summoned?'Zombie strike':attack.moveLabel || (actor.promoted?"Promoted strike":attack.multiplier >= 2 ? "Power attack" : "Quick attack"),
     ...(bossAttack ? { bossAttack: bossAttack.kind } : {}),
     ...(attack.balanced ? { balanced: true } : {}),
     multiplier: round(attack.multiplier), startedAt: now + windup, impactAt: now + windup + travel,
@@ -208,6 +213,11 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
       if(projectile.resolvedAt)continue;
       const target = host ? session.players.get(projectile.target) : session.boss;
       if(!target || target.timedOut)continue;
+      if(rot && bossAttack.kind==='sleepSpore') {
+        rotCombat.sleep(target);
+        Object.assign(projectile,{amount:0,willHit:true,resolvedAt:Date.now()});
+        continue;
+      }
       if(!host && wyrmCombat.invulnerable(session)){Object.assign(projectile,{amount:0,willHit:false,resolvedAt:Date.now()});continue;}
       if(host && target.consumedUntil>Date.now()){Object.assign(projectile,{amount:0,willHit:false,resolvedAt:Date.now()});continue;}
       const wasAlive = target.hp > 0;
@@ -296,7 +306,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
     if (session.status !== "active") { session.closedAt = Date.now(); clearDragonCombat(session); }
     broadcast(session);
   }, windup + travel);
-  return host ? { duration: wyrm ? WYRM_ACTIONS[bossAttack.kind].duration : (kraken?windup:0)+dragonAttackDuration(volley[0]), kind: bossAttack.kind, id: volley[0].id, actionAt:now+windup } : 0;
+  return host ? { duration: rot ? ROT_ACTIONS[bossAttack.kind].duration : wyrm ? WYRM_ACTIONS[bossAttack.kind].duration : (kraken?windup:0)+dragonAttackDuration(volley[0]), kind: bossAttack.kind, id: volley[0].id, actionAt:now+windup } : 0;
 }
 
 function submitWords(session, auth, records, callbacks) {
@@ -371,7 +381,7 @@ function submitWords(session, auth, records, callbacks) {
       combatChanged=true;
     }
     if (abilityKeys.some((key,index) => (state[key] ?? 0) !== before[index])) combatChanged = true;
-    if(auth.role==='player' && state.balanced && state.ability==='cleric' && state.balancedHealingDeposit>0) {
+    if(auth.role==='player' && !(state.sleepTurns>0) && state.balanced && state.ability==='cleric' && state.balancedHealingDeposit>0) {
       session.clericHealingPool=(session.clericHealingPool || 0)+state.balancedHealingDeposit;
       state.balancedHealingDeposit=0;
     }
@@ -524,7 +534,7 @@ function applyBalanced(session, value = false, randomColors = true) {
   const seed = session.typingHost.seed;
   actors.forEach((state, index) => {
     const player = index ? [...session.players.values()][index-1] : null;
-    Object.assign(state, createTypingState(seed, player ? player.classId || state.ability : session.boss.id==='giantSandWyrm'?'wyrm':session.boss.id==='kraken'?'kraken':"dragon"));
+    Object.assign(state, createTypingState(seed, player ? player.classId || state.ability : session.boss.id==='ladyOfRot'?'rot':session.boss.id==='giantSandWyrm'?'wyrm':session.boss.id==='kraken'?'kraken':"dragon"));
     initializeBalanced(state);
     state.balancedRandomColors = randomColors;
     state.balancedGuardMax = player ? player.maxHp : session.boss.maxHp;

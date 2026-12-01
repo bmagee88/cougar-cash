@@ -18,6 +18,7 @@ import useImpactShake from './useImpactShake';
 
 const colors = { blue: "#7dd3fc", orange: "#fdba74", red: "#ff6b6b", green: "#86efac", gold: "#fde047" };
 const goldAbilityText = {
+  rot: "Gold releases Sleep Spore on the class. Sleeping players keep typing teal letters. Their completed attack wakes them; letters and earned bonuses carry into the next attack. Repeated sleeps compound stored multipliers.",
   wyrm: "Gold prepares Burrow. Stay underground for the next full attack sequence, then release Consume. The target keeps typing inside the Wyrm and takes ten damage ticks over thirty seconds before being spat out. Overrun makes incoming attacks miss immediately.",
   cleric: "Turn your attack into a heal for the lowest-HP wounded player.",
   barbarian: "Each perfect gold adds two words to this run. Type them to earn more damage and color bonuses. No gold damage multiplier or carryover.",
@@ -249,6 +250,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
   }
 
   const current = model.current;
+  const sleeping=(current.sleepTurns || 0)>0;
   const damageScale=promotionDamageMultiplier(current);
   const scheduled=current.balanced && !current.balancedRandomColors;
   const word = typingWord(current);
@@ -264,8 +266,9 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
   const rowWords = Array.from({ length: attackWordLimit(current) + (previewExtension ? goldWordExtension(current) : 0) }, (_, offset) => typingWord(current, cycleStart + offset));
   const cursor = rowWords.slice(0, current.wordsInAttack).reduce((total, item) => total + item.text.length + 1, 0) + typed.current.length - (awaitingSpace.current ? 1 : 0);
 
-  return <Paper className="continuous-typing" elevation={0} sx={{ p: { xs: 2, md: 2.5 }, border: "1px solid #50627a", borderRadius: 2 }}>
+  return <Paper className={`continuous-typing${sleeping?' sleep-typing':''}`} elevation={0} sx={{ p: { xs: 2, md: 2.5 }, border: "1px solid #50627a", borderRadius: 2 }}>
     <Stack direction="row" flexWrap="wrap" gap={1}>
+      {sleeping?<Chip label="Asleep · finish this attack to wake up" sx={{color:'#2dd4bf'}}/>:<>
       {promotionLevel(current)>0 && <Chip label={promotionLevel(current)===2?'Double Promoted · Normal damage':'Promoted · 2× damage'} sx={{color:promotionLevel(current)===2?'#a5f3fc':'#fde68a',border:'1px solid currentColor'}}/>}
       {(scheduled || multiplier !== 1) && <Chip label={`${scheduled ? "Cadence" : current.balanced ? "Quality" : "Rhythm"} ×${multiplier.toFixed(scheduled ? 4 : 2)}`} sx={{ color: "#e9d5ff" }} />}
       {scheduled && <Chip label={`ATK ${combatNumber(chargedLetters(current,typed.current)*damageScale)}`} />}
@@ -283,6 +286,8 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
       {credentials.hostToken && !!current.gold && <Chip label={`Gold ×${current.gold}`} sx={{ color: colors.gold }} />}
       {current.red > 0 && <Chip label={`Crit ${Math.round(current.red * 100)}%`} sx={{ color: colors.red }} />}
       {current.green > 0 && <Chip label={`+${current.green * 4}% per correct word`} sx={{ color: colors.green }} />}
+      </>}
+      {(current.sleepBankCharacters || 0)>0 && <Chip label={`Stored letters ${current.sleepBankCharacters} · ×${(current.sleepBankMultiplier || 1).toFixed(2)}`} sx={{color:'#5eead4'}}/>}
     </Stack>
     {proneSeconds>0 && !profile?.battleDefeatPose && <Alert severity="info" role="status">Knocked prone · {proneSeconds}s. Typing resumes when you stand.</Alert>}
     {teamActivity && <TeamActivityCue activity={teamActivity} />}
@@ -291,18 +296,18 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
     {profile && <TypingPortrait {...profile} state={profileState} letters={(current.balanced ? live.balancedPower || 0 : chargedLetters(current, typed.current))*damageScale} />}
     <Box className="typing-word-input" onClick={() => input.current?.focus()} sx={{ mt: 2, position: "relative", cursor: active ? "text" : "default", border: `2px solid ${focused ? "#7dd3fc" : "#344256"}`, borderRadius: 2, p: 2, bgcolor: "#0b1220" }}>
       <div className="typing-word-rewards" aria-hidden="true">{rewards.map(reward => <WordRewardBurst key={reward.id} reward={reward} onDone={clearReward} />)}</div>
-      <span id={wordDescriptionId} hidden>{word.text}{word.color === "gold" && " — golden ability word"}{word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}{!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}</span>
+      <span id={wordDescriptionId} hidden>{word.text}{sleeping?' — sleep word; letters are stored':<>{word.color === "gold" && " — golden ability word"}{word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}{!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}</>}</span>
       <Box className="typing-word-window" sx={{ overflow: "hidden", my: 1, fontSize: { xs: 28, md: 36 }, fontFamily: "monospace", lineHeight: 1.5 }}>
         <Box key={cycleStart} data-testid="ten-word-row" aria-hidden="true" sx={{ whiteSpace: "pre", letterSpacing: 0, width: "max-content", transform: `translate3d(-${cursor}ch, 0, 0)`, transition: "transform 60ms linear", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
           {rowWords.map((item, offset) => {
             const index = cycleStart + offset;
             const prayerWord=current.balanced && current.ability==="cleric" && item.color==="orange";
             const text = index === current.nextWord ? typed.current : completedText.current[index] || "";
-            const glowing=scheduled ? item.trigger : item.color==='gold' || item.color==='red';
+            const glowing=!sleeping && (scheduled ? item.trigger : item.color==='gold' || item.color==='red');
             return <span key={index} data-testid="typing-word" data-word-index={index} data-summon-slot={item.summonSlot} data-trigger={Boolean(glowing)} aria-label={item.summonSlot!==undefined?`Zombie ${item.summonSlot+1}: ${item.text}`:undefined}>{item.text.split("").map((letter, position) => {
               const done = index < current.nextWord || position < text.length;
               const wrong = (position < text.length && text[position] !== letter) || (wrongLetter?.word===index && wrongLetter.position===position);
-              return <span key={position} data-incorrect={wrong || undefined} style={{ color: wrong ? "#fda4af" : done ? "#64748b" : item.summonSlot!==undefined ? '#71952c' : prayerWord ? "#facc15" : item.color ? colors[item.color] : "#f8fafc", fontWeight: glowing ? 800 : undefined, textShadow: !wrong && !done && glowing && item.color ? `0 0 8px ${prayerWord ? '#facc15' : colors[item.color]}` : 'none', borderBottom: !awaitingSpace.current && index === current.nextWord && position === text.length ? "3px solid #fff" : "3px solid transparent" }}>{letter}</span>;
+              return <span key={position} data-incorrect={wrong || undefined} style={{ color: sleeping ? "#2dd4bf" : wrong ? "#fda4af" : done ? "#64748b" : item.summonSlot!==undefined ? '#71952c' : prayerWord ? "#facc15" : item.color ? colors[item.color] : "#f8fafc", fontWeight: glowing ? 800 : undefined, textShadow: !wrong && !done && glowing && item.color ? `0 0 8px ${prayerWord ? '#facc15' : colors[item.color]}` : 'none', borderBottom: !awaitingSpace.current && index === current.nextWord && position === text.length ? "3px solid #fff" : "3px solid transparent" }}>{letter}</span>;
             })}<span data-testid={awaitingSpace.current && index===current.nextWord-1 ? 'pending-word-space' : undefined} style={{ borderBottom: (awaitingSpace.current && index===current.nextWord-1) || (index === current.nextWord && text.length === item.text.length) ? "3px solid #fff" : "3px solid transparent" }}>{" "}</span></span>;
           })}
         </Box>
@@ -330,7 +335,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
       {!current.balanced && <Typography variant="body2" sx={{ mt: 1 }}>
         30% colored words: perfect blue words block 10% of the next hit; orange adds 10% attack; red adds 10% crit chance; green adds 4% per following correct word.
         Bonuses stack. Attack bonuses reset when you fire; Block lasts until hit.
-        {credentials.hostToken && current.ability!=='wyrm' && " Dragon attacks: 50% Tail Whip targets a nearby group, 40% Bite or Fireball targets one player, and 10% Flamethrower targets everyone standing. Damage splits evenly among targets before defenses."}
+        {credentials.hostToken && !['wyrm','rot','kraken'].includes(current.ability || '') && " Dragon attacks: 50% Tail Whip targets a nearby group, 40% Bite or Fireball targets one player, and 10% Flamethrower targets everyone standing. Damage splits evenly among targets before defenses."}
       </Typography>}
       {current.ability && <Typography variant="body2" sx={{ mt: 1 }}>
         {current.balanced ? "Master earned gold words to activate your class ability." : `Gold words appear ${current.ability==='monk'?10:5}% of the time. Type them perfectly to earn your ability.`} {current.summonPrefix ? "Each special raises one zombie, up to three. Perfect rancid-green summon words attack before your ten words without adding to your ATK or color bonuses. Taking damage knocks out one zombie; later specials resurrect fallen summons. More living zombies draw more boss attention." : current.balanced && current.ability==='cleric' ? "Prayer replaces Charge. Yellow words build Prayer and ATK in scheduled mode; mistakes preserve saved Prayer. Perfect yellow triggers deposit the saved amount into the shared Prayer pool. On attack release, a gold special turns ATK including bonuses into shared healing, divided by all Clerics in the battle. It heals one random wounded living player from the accumulated pool, spending only their missing HP and saving the rest. That special deals no damage to the dragon." : current.balanced && ["paladin","necromancer","rogue"].includes(current.ability) ? "Necromancer gold picks a random player: a downed target is revived using full ATK divided by the Necromancer count, with leftover healing saved. A standing target means normal boss damage, with no saved revive charge. Paladin gives an ally Block using the 20% support budget. Rogue specials add extra dodge rolls." : goldAbilityText[current.ability]} {scheduled ? "Gold extensions commit on the last letter." : "A gold word extending a run needs Space even if it was previously the last word."}

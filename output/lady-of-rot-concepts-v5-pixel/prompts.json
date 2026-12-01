@@ -1,0 +1,46 @@
+{
+  "revision": 5,
+  "status": "Concept art for review; not integrated or animated.",
+  "generator": "Built-in image_gen",
+  "transparent_background": true,
+  "concepts": [
+    {
+      "stage": "adult",
+      "name": "Lady of Rot",
+      "file": "03-lady-of-rot-original-dress-pixel.png",
+      "prompt": "Use case: style-transfer.\nAsset type: adult Lady of Rot single full-body pixel-art concept sprite.\nInput image 1 is the EXACT approved earlier root-free adult design to convert. Preserve this character and her dress design. Input image 2 is ONLY a reference for the visible chunky pixel grid, limited palette shading and crisp pixel clusters; do not borrow its cute child proportions, face or costume.\nPrimary request: make authentic fantasy RPG PIXEL ART of image 1, faithfully preserving the earlier design BEFORE the mushroom-fan dress redesign. Keep her mature, wicked pale face with narrowed eyes; sweeping long silver-lavender hair; raised clawed hand; matching lowered hand; amber mushroom crown with teal undersides; slender regal torso; and long flowing deep-plum gown with irregular torn ivory outer layers and moss. Preserve the dress's flowing vertical folds, ragged ivory overlays, holes in the outer lace-like layer, sweeping sleeves, irregular hem and embedded amber mushrooms. The underlying gown is fully opaque and modest. DO NOT replace the original gown with broad uniform turkey-tail shelves, concentric bracket-fungus fans or neat stacked scalloped plates. The user specifically wants this earlier dress restored.\nPreserve the removal of all root tentacles: no coiling brown roots around the feet, no serpentine side appendages, tails, vines or octopus limbs. Her long hair is hair and should remain. Preserve full-body pose, silhouette and leftward facial direction from image 1. Simplify tiny ornament and texture only as needed for readable pixels; do not redesign the silhouette or dress.\nStyle/medium: clean hand-placed 16-bit fantasy RPG battle-sprite pixel art, like image 2's pixel rendering. Clearly visible consistent square pixels, hard stepped outlines, deliberate chunky clusters, about 192-240 logical pixels tall enlarged cleanly, 3-5 solid shade steps per material, selective dark outline and crisp teal highlights. No smooth gradients, painterly grain, airbrush or photorealistic texture. The adult remains elegant and intimidating rather than chibi.\nComposition: one complete character centered, generous transparent margin on ALL sides including above the raised fingertips and below the gown, no cropping. Genuine transparent background. No scenery, ground, shadow blob, text, border, weapon or other characters. No blood or gore."
+    },
+    {
+      "stage": "juvenile",
+      "name": "Blightborn",
+      "file": "02-blightborn-toothy-grin-left-pixel.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: juvenile Blightborn fungal demon single full-body pixel-art concept sprite.\nInput image 1 is the MOST RECENT left-facing semi-childish pixel-art juvenile, the MAIN EDIT TARGET: keep its body, proportions, pose, pixel art and left-facing direction. Input image 2 is the earlier menacing fungal-armored juvenile: use its bold dark tooth-lined mouth and fungal teeth as face/expression reference only. Input image 3 is the earlier toothy-grinning demon: borrow ONLY the jagged mischievous grin and narrowed brow energy, not its skull anatomy, lanky body or clothing.\nPrimary request: make image 1 look more like the earlier MENACING TOOTHY-GRINNED monster, while retaining image 1's youthful, somewhat cute proportions. The face is the main change. Replace the current downturned frown/underbite with a broad sharply upturned toothy grin, clearly visible from the left-facing three-quarter battle angle. Show a clean jagged upper AND lower row of ivory fungal teeth against a dark plum mouth; an impish triangular smile silhouette, cheek corners rising on both sides, a few large pointed teeth mixed with short ones. This must read as a toothy GRIN, not a scream, a sad frown or an empty round mouth. Slightly narrow the teal eyes under a sharper brow for sly, playful menace. Eyes remain expressive and somewhat oversized, with a large head/cap and stout compact body so this is a semi-childish teenage monster, not a horrific adult.\nPreserve image 1's layered amber/brown and plum conk armor, short cream hedgehog-fungus spines, small teal-gilled mushrooms, forked fungal crown, heavy arms, broad claws, short sturdy legs and stout appealing silhouette. Subtly sharpen the jawline and claws only if needed. Avoid humanoid skin, a big cartoon mammal nose or an ornamental skull. Keep the whole creature turned LEFT: face, gaze, torso, knees and feet point toward the left edge. Do not mirror rightward or return to a frontal stance. No cloth, rags, robes, lace, skirts or capes; all surfaces are solid fungus.\nStyle/medium: preserve image 1's crisp chunky square-pixel fantasy RPG sprite rendering, limited plum/ochre/ivory/amber/teal palette, readable pixel clusters and stepped dark contours. No smooth paint, microtexture or 3D rendering. One complete character centered with transparent margin around every extremity. Genuine transparent background, no ground, scene, text, borders, extra characters, blood, gore or violent action."
+    }
+  ],
+  "child": {
+    "file": "../lady-of-rot-concepts-v4-pixel/01-rotcap-child-pixel.png",
+    "status": "Retained from the previous revision."
+  },
+  "reference_roles": [
+    {
+      "path": "../lady-of-rot-concepts-v3/03-lady-of-rot-adult-v3.png",
+      "role": "Adult design to preserve: earlier root-free Lady of Rot with the original flowing dress."
+    },
+    {
+      "path": "../lady-of-rot-concepts-v4-pixel/01-rotcap-child-pixel.png",
+      "role": "Adult pixel-art treatment reference only."
+    },
+    {
+      "path": "../lady-of-rot-concepts-v4-pixel/02-blightborn-juvenile-left-pixel.png",
+      "role": "Juvenile main edit target: youthful proportions, body, left-facing pose and pixel art."
+    },
+    {
+      "path": "../lady-of-rot-concepts-v3/02-blightborn-juvenile-v3.png",
+      "role": "Juvenile fungal teeth and menacing expression reference."
+    },
+    {
+      "path": "../lady-of-rot-concepts-v2/02-blightborn-juvenile.png",
+      "role": "Juvenile jagged grin and brow reference only."
+    }
+  ]
+}
