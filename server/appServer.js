@@ -1981,6 +1981,7 @@ function closeTypingBossSessionsForShutdown() {
 }
 
 function requirePromotionPassword(res,value) {
+  if(!process.env.TYPING_BOSS_PROMOTION_PASSWORD?.trim()){sendError(res,503,'Promotion access is not configured on the backend.');return false;}
   if(require('./bossForms').passwordMatches(value))return true;
   sendError(res,403,'Incorrect promotion password.');return false;
 }

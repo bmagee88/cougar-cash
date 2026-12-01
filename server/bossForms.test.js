@@ -19,3 +19,10 @@ test('real Kraken and Wyrm attacks resolve at normal, double, normal damage',()=
 });
 test('existing dragon forms retain their age tiers',()=>{assert.equal(level({id:'emberWhelp'}),0);assert.equal(level({id:'cindermaw'}),1);assert.equal(level({id:'infernalDragon'}),2);});
 test('promotion credentials are checked on the server',()=>{const previous=process.env.TYPING_BOSS_PROMOTION_PASSWORD;process.env.TYPING_BOSS_PROMOTION_PASSWORD='test-secret';try{assert.equal(passwordMatches('test-secret'),true);for(const value of [undefined,null,{},'','wrong'])assert.equal(passwordMatches(value),false);}finally{if(previous===undefined)delete process.env.TYPING_BOSS_PROMOTION_PASSWORD;else process.env.TYPING_BOSS_PROMOTION_PASSWORD=previous;}});
+test('missing or blank promotion configuration never authorizes a request',()=>{
+  const previous=process.env.TYPING_BOSS_PROMOTION_PASSWORD;
+  try{for(const configured of [undefined,'','   ']){
+    if(configured===undefined)delete process.env.TYPING_BOSS_PROMOTION_PASSWORD;else process.env.TYPING_BOSS_PROMOTION_PASSWORD=configured;
+    for(const supplied of [undefined,'','   ','wrong'])assert.equal(passwordMatches(supplied),false);
+  }}finally{if(previous===undefined)delete process.env.TYPING_BOSS_PROMOTION_PASSWORD;else process.env.TYPING_BOSS_PROMOTION_PASSWORD=previous;}
+});
