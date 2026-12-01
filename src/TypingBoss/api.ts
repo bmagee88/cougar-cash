@@ -1,3 +1,4 @@
+import {askPromotionPassword} from './promotionPassword';
 import {readDevicePromotion,promotionLevel as getPromotionLevel} from './promotion';
 import {
   CreateTypingBossSessionResponse,
@@ -150,10 +151,10 @@ export function unlockTypingBossCreation(password: string) {
   return apiFetch<{ allowed: boolean }>("/api/typing-boss/creation-access", { method: "POST", json: { password }, timeoutMs: 30000 });
 }
 
-export async function createTypingBossSession(name: string, bossId: TypingBossId, mode: TypingBossMode = "proportional", creationPassword?: string) {
+export async function createTypingBossSession(name: string, bossId: TypingBossId, mode: TypingBossMode = "proportional", creationPassword?: string, formStage?:number) {
   const response = await apiFetch<CreateTypingBossSessionResponse>("/api/typing-boss/sessions", {
     method: "POST",
-    json: { name, bossId, mode, creationPassword, ...(mode === "proportional" ? { goldWords: true } : {}) },
+    json: { name, bossId, mode, creationPassword, formStage, ...(mode === "proportional" ? { goldWords: true } : {}) },
   });
   if ((response.session?.mode ?? "old") !== mode) {
     throw new Error("The Typing Boss backend returned a different battle mode. Update the backend to match this version of the game, then try again.");
@@ -220,12 +221,15 @@ export function submitTypingBossActivity(sessionId:string,credentials:TypingBoss
   return apiFetch(`/api/typing-boss/sessions/${sessionId}/activity`,{method:'POST',json:credentialsBody(credentials)});
 }
 
-export async function startTypingBossSession(sessionId: string, hostToken: string, hpMultiplier = 1, gradeLevels?: number[], sentiments?: string[], balanced = false, balancedRandomColors = true, teamMode = true, timeLimitSeconds: number | null = 300, networkMode: BattleNetworkMode = 'lan') {
+export async function startTypingBossSession(sessionId: string, hostToken: string, hpMultiplier = 1, gradeLevels?: number[], sentiments?: string[], balanced = false, balancedRandomColors = true, teamMode = true, timeLimitSeconds: number | null = 300, networkMode: BattleNetworkMode = 'lan', formStage?:number) {
+  const stage=formStage ?? 2;
+  const promotionPassword=stage>0?await askPromotionPassword():undefined;
+  if(stage>0 && promotionPassword===null)throw new Error('Start cancelled.');
   const response = await apiFetch<TypingBossSessionResponse>(
     `/api/typing-boss/sessions/${sessionId}/start`,
     {
       method: "POST",
-      json: { hostToken, hpMultiplier, gradeLevels, sentiments, balanced, balancedRandomColors, teamMode, timeLimitSeconds, networkMode },
+      json: { hostToken, hpMultiplier, gradeLevels, sentiments, balanced, balancedRandomColors, teamMode, timeLimitSeconds, networkMode, formStage, promotionPassword },
     }
   );
   if (Boolean(response.session.balanced) !== balanced) {
@@ -302,9 +306,9 @@ export async function promoteTypingBossPlayer(sessionId:string,playerToken:strin
   if(getPromotionLevel(response.session.typing)!==promotionLevel)throw new Error('The backend did not apply this promotion tier. Restart or deploy the matching Typing Boss backend.');
   return response;
 }
-export async function setTypingBossPlayerPromotion(sessionId:string,hostToken:string,playerCode:string,promotion:TypingBossPromotionLevel|boolean) {
+export async function setTypingBossPlayerPromotion(sessionId:string,hostToken:string,playerCode:string,promotion:TypingBossPromotionLevel|boolean,password?:string) {
   const promotionLevel=typeof promotion==='boolean'?(promotion?1:0):promotion;
-  const response=await apiFetch<TypingBossSessionResponse>(`/api/typing-boss/sessions/${sessionId}/player-promotion`,{method:'POST',json:{hostToken,playerCode,promotionLevel,promoted:promotionLevel===1}});
+  const response=await apiFetch<TypingBossSessionResponse>(`/api/typing-boss/sessions/${sessionId}/player-promotion`,{method:'POST',json:{hostToken,playerCode,promotionLevel,password,promoted:promotionLevel===1}});
   if(getPromotionLevel(response.session.players.find(player=>player.code===playerCode))!==promotionLevel)throw new Error('The backend did not apply this promotion tier. Restart or deploy the matching Typing Boss backend.');
   return response;
 }

@@ -14,7 +14,7 @@ test('host can choose a dragon, name and mode before creating the lobby',()=>{
       onCreate={()=>create({bossId,mode,name})} busy={false} error=""/>;
   }
   render(<Harness/>);
-  fireEvent.change(screen.getByLabelText('Boss type'),{target:{value:'infernalDragon'}});
+  fireEvent.click(screen.getByRole('button',{name:'Ancient Red Dragon'}));
   expect(screen.getByRole('button',{name:'Ancient Red Dragon'}).getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(screen.getByRole('button',{name:/Classic quiz battle/}));
   expect(screen.getByText(/155,000 HP · 12 second charge/)).toBeTruthy();
@@ -31,4 +31,18 @@ test('pending room creation disables choices and shows failures',()=>{
   expect((screen.getByRole('button',{name:'Creating your lobby...'}) as HTMLButtonElement).disabled).toBe(true);
   expect((screen.getByRole('button',{name:'Ancient Red Dragon'}) as HTMLButtonElement).disabled).toBe(true);
   expect(screen.getByRole('alert').textContent).toContain('Please try again.');
+});
+
+test('boss family cards contain evolution buttons and carry the selected Kraken stage',()=>{
+  const change=jest.fn(),stage=jest.fn();
+  const choices=[...bosses,{...bosses[0],id:'kraken' as TypingBossId,name:'Abyssal Kraken'},{...bosses[0],id:'giantSandWyrm' as TypingBossId,name:'Giant Sand Wyrm'}];
+  const view=render(<HostSetup bosses={choices} bossId="kraken" onBossChange={change} formStage={1} onFormChange={stage} mode="proportional" onModeChange={()=>{}} name="Raid" onNameChange={()=>{}} onCreate={()=>{}} busy={false} error=""/>);
+  expect(screen.getByRole('region',{name:'Dragon evolutions'})).toBeTruthy();
+  expect(screen.getByRole('region',{name:'Kraken evolutions'})).toBeTruthy();
+  expect(screen.getByRole('region',{name:'Sand Wyrm evolutions'})).toBeTruthy();
+  expect(screen.getByRole('heading',{name:'Stormcoil'})).toBeTruthy();
+  expect(screen.getByRole('button',{name:'Stormcoil'}).getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(screen.getByRole('button',{name:'Dunereaver'}));expect(change).toHaveBeenCalledWith('giantSandWyrm');expect(stage).toHaveBeenCalledWith(1);
+  view.rerender(<HostSetup bosses={choices} bossId="emberWhelp" onBossChange={change} mode="old" onModeChange={()=>{}} name="Raid" onNameChange={()=>{}} onCreate={()=>{}} busy={false} error=""/>);
+  expect(screen.queryByRole('region',{name:'Kraken evolutions'})).toBeNull();
 });

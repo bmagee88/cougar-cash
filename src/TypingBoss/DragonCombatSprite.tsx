@@ -1,3 +1,4 @@
+import BossFormSprite from './BossFormSprite';
 import visualRegistration from './bossVisualRegistration';
 import WyrmSprite from './WyrmVisuals';
 import BossIdleSprite from './BossIdleSprite';
@@ -96,5 +97,6 @@ function DragonSprite({ bossId, width, pose, clock: providedClock, inspectFrame 
 }
 
 export default function DragonCombatSprite(props:{bossId:TypingBossId;width:number|{xs:number;md:number};glow:string;pose:CombatAnimation;clock?:React.MutableRefObject<number>;inspectFrame?:number;krakenCast?:{id:string;at:number;until:number}|null;bossState?:TypingBossBoss}) {
+  if(props.bossState && (props.bossState.formStage===0 || props.bossState.formStage===1) && ['kraken','giantSandWyrm'].includes(props.bossId))return <BossFormSprite boss={props.bossState} pose={props.pose} width={props.width} clock={props.clock} cast={props.krakenCast} inspectFrame={props.inspectFrame}/>;
   return props.bossId==='giantSandWyrm'?<WyrmSprite boss={props.bossState || {}} pose={props.pose} width={props.width} clock={props.clock}/>:props.bossId==='kraken'?<KrakenSprite width={props.width} pose={props.pose} clock={props.clock} cast={props.krakenCast} quiet={props.inspectFrame===0}/>:<DragonSprite {...props} bossId={props.bossId}/>;
 }

@@ -6,12 +6,13 @@ import {promotionLevel} from './promotion';
 
 export default function HostPromotionMenu({session,hostToken,onUpdate}:{session:TypingBossSessionSnapshot;hostToken:string;onUpdate:(session:TypingBossSessionSnapshot)=>void}) {
   const [open,setOpen]=useState(false);
+  const [password,setPassword]=useState('');
   const [pending,setPending]=useState<string|null>(null);
   const [error,setError]=useState('');
   async function toggle(code:string,level:TypingBossPromotionLevel) {
     setPending(code);setError('');
     try {
-      const result=await setTypingBossPlayerPromotion(session.id,hostToken,code,level);
+      const result=await setTypingBossPlayerPromotion(session.id,hostToken,code,level,password);
       onUpdate(result.session);
     } catch(caught) {
       setError(caught instanceof Error?caught.message:'Could not update promotion. Try again.');
@@ -24,6 +25,7 @@ export default function HostPromotionMenu({session,hostToken,onUpdate}:{session:
     <Dialog open={open} onClose={()=>setOpen(false)} fullWidth maxWidth="sm" aria-labelledby="player-promotions-title">
       <DialogTitle id="player-promotions-title">Player promotions</DialogTitle>
       <DialogContent dividers>
+        <TextField fullWidth type="password" label="Promotion password" value={password} onChange={e=>setPassword(e.target.value)} sx={{mb:2}} autoComplete="off"/>
         <Typography variant="body2" sx={{mb:2}}>Promoted gives 2× damage. Double Promoted gives an upgraded appearance with normal damage.</Typography>
         {error && <Alert severity="error" sx={{mb:2}}>{error}</Alert>}
         {!session.players.length && <Typography>No players have joined yet.</Typography>}

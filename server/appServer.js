@@ -1272,6 +1272,9 @@ function createTypingBossSession(body) {
   const mode = body.mode === "proportional" ? "proportional" : "old";
   const bossProfile = normalizeTypingBossProfile(body.bossId || body.bossType || (mode === "proportional" ? "infernalDragon" : undefined));
   if(['kraken','giantSandWyrm'].includes(bossProfile.id) && mode!=='proportional')throw new Error('This boss requires Host vs. players mode.');
+  const forms=require('./bossForms');
+  const initialStage=forms.names[bossProfile.id]?(body.formStage ?? 0):forms.level({id:bossProfile.id});
+  if(![0,1,2].includes(initialStage))throw new Error('Choose Child, Juvenile or Adult.');
   const session = {
     id,
     mode,
@@ -1293,7 +1296,8 @@ function createTypingBossSession(body) {
     closedAt: null,
     boss: {
       id: bossProfile.id,
-      name: bossProfile.name,
+      name: forms.names[bossProfile.id]?.[initialStage] || bossProfile.name,
+      formStage:initialStage,
       difficulty: bossProfile.difficulty,
       hp: mode === 'proportional' ? 100 : bossProfile.maxHp,
       maxHp: mode === 'proportional' ? 100 : bossProfile.maxHp,
@@ -1976,6 +1980,11 @@ function closeTypingBossSessionsForShutdown() {
   }
 }
 
+function requirePromotionPassword(res,value) {
+  if(!process.env.TYPING_BOSS_PROMOTION_PASSWORD?.trim()){sendError(res,503,'Promotion access is not configured on the backend.');return false;}
+  if(require('./bossForms').passwordMatches(value))return true;
+  sendError(res,403,'Incorrect promotion password.');return false;
+}
 function requireTypingBossCreationPassword(res,value) {
   const allowed=checkCreationPassword(value);
   if(allowed===null) {
@@ -2166,6 +2175,13 @@ async function handleStartTypingBossSession(req, res, session, url) {
     return;
   }
 
+  const forms=require('./bossForms');
+  const formStage=forms.level(session.boss,body.formStage);
+  if(!forms.names[session.boss.id] && formStage!==forms.level(session.boss)){sendError(res,400,'This dragon has a fixed promotion tier.');return;}
+  if(![0,1,2].includes(formStage)){sendError(res,400,'Choose Child, Juvenile or Adult.');return;}
+  if(session.mode==='proportional' && formStage>0 && !requirePromotionPassword(res,body.promotionPassword))return;
+  session.boss.formStage=formStage;
+  if(forms.names[session.boss.id])session.boss.name=forms.names[session.boss.id][formStage];
   const now = Date.now();
   const timeLimitSeconds = body.timeLimitSeconds === undefined ? 300 : body.timeLimitSeconds;
   if (body.networkMode !== undefined && !['lan','wan'].includes(body.networkMode)) {
@@ -2258,7 +2274,7 @@ async function handleCloseTypingBossSession(req, res, session, url) {
 async function handlePromoteTypingBossPlayer(req,res,session,url) {
   const body=await readJson(req),auth=authenticateTypingBoss(session,url,body);
   if(!auth || auth.role!=='player'){sendError(res,401,'A private player token is required.');return;}
-  if(!requireTypingBossCreationPassword(res,body.password))return;
+  if(!requirePromotionPassword(res,body.password))return;
   if(session.mode!=='proportional' || !['setup','active'].includes(session.status)){sendError(res,409,'Promotion requires an open Host vs. Players battle.');return;}
   const level=body.promotionLevel===undefined?1:body.promotionLevel;
   if(!validPromotionLevel(level)){sendError(res,400,'Choose Normal, Promoted or Double Promoted.');return;}
@@ -2270,6 +2286,7 @@ async function handlePromoteTypingBossPlayer(req,res,session,url) {
 async function handleHostPlayerPromotion(req,res,session,url) {
   const body=await readJson(req),auth=authenticateTypingBoss(session,url,body);
   if(!requireTypingBossHost(res,session,auth))return;
+  if(!requirePromotionPassword(res,body.password))return;
   if(session.mode!=='proportional' || !['setup','active'].includes(session.status)){sendError(res,409,'Promotion requires an open Host vs. Players battle.');return;}
   const level=body.promotionLevel===undefined && typeof body.promoted==='boolean'?(body.promoted?1:0):body.promotionLevel;
   if(!validPromotionLevel(level)){sendError(res,400,'Choose Normal, Promoted or Double Promoted.');return;}

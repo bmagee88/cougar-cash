@@ -195,6 +195,7 @@ export interface TypingBossPlayer {
 
 export interface WyrmAction {id:string;kind:'wyrmBite'|'slam'|'overrun'|'burrow'|'consume'|'spitOut';at:number;until:number;targetCode?:string}
 export interface TypingBossBoss {
+  formStage?:number;
   wyrmSpitAt?:number|null;
   wyrmAction?:WyrmAction|null;
   wyrmBurrowed?:boolean;

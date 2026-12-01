@@ -1,0 +1,662 @@
+PASS src/TypingBoss/BattleScene.test.tsx (21.986 s)
+  ● Console
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.pause
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:121:5)
+          at HTMLAudioElement.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:157:34)
+          at stop (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:34:32)
+          at sync (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:64:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:101:5
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22509:20)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListMount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10758:29)
+          at commitHookPassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10880:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12653:13)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12755:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12657:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15460:13)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15324:11
+          at flushActQueue (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:862:34)
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1151:10)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at renderRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:188:26)
+          at Object.rerender (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:209:7)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleScene.test.tsx:73:8
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-each\build\bind.js:79:13)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:218:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:155:3)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      32 |     const now = () => Date.now()+clock.current;
+      33 |     const cancelFade = () => { if(fadeTimer!==undefined)clearInterval(fadeTimer);fadeTimer=undefined; };
+    > 34 |     const stop = () => { media.pause();setBlocked(false); };
+         |                                ^
+      35 |     const setTrack = (track:string,loop:boolean) => {
+      36 |       if(currentTrack!==track) { media.pause();media.src=`${ASSETS}/${track}`;currentTrack=track;media.load(); }
+      37 |       media.loop=loop;
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.pause (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:121:5)
+      at HTMLAudioElement.pause (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:157:34)
+      at stop (src/TypingBoss/BattleMusic.tsx:34:32)
+      at sync (src/TypingBoss/BattleMusic.tsx:64:22)
+      at src/TypingBoss/BattleMusic.tsx:101:5
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22509:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:10758:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10880:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12653:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12755:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12657:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15460:13)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:15324:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:862:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1151:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:188:26)
+      at Object.rerender (node_modules/@testing-library/react/dist/pure.js:209:7)
+      at src/TypingBoss/BattleScene.test.tsx:73:8
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.pause
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:121:5)
+          at HTMLAudioElement.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:157:34)
+          at stop (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:34:32)
+          at Object.current (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:64:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:109:30
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22509:20)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListMount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10758:29)
+          at commitHookPassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10880:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12653:13)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12755:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12657:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15460:13)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15324:11
+          at flushActQueue (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:862:34)
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1151:10)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at renderRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:188:26)
+          at Object.rerender (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:209:7)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleScene.test.tsx:73:8
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-each\build\bind.js:79:13)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:218:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:155:3)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      32 |     const now = () => Date.now()+clock.current;
+      33 |     const cancelFade = () => { if(fadeTimer!==undefined)clearInterval(fadeTimer);fadeTimer=undefined; };
+    > 34 |     const stop = () => { media.pause();setBlocked(false); };
+         |                                ^
+      35 |     const setTrack = (track:string,loop:boolean) => {
+      36 |       if(currentTrack!==track) { media.pause();media.src=`${ASSETS}/${track}`;currentTrack=track;media.load(); }
+      37 |       media.loop=loop;
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.pause (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:121:5)
+      at HTMLAudioElement.pause (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:157:34)
+      at stop (src/TypingBoss/BattleMusic.tsx:34:32)
+      at Object.current (src/TypingBoss/BattleMusic.tsx:64:22)
+      at src/TypingBoss/BattleMusic.tsx:109:30
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22509:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:10758:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10880:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12653:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12755:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12657:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15460:13)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:15324:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:862:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1151:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:188:26)
+      at Object.rerender (node_modules/@testing-library/react/dist/pure.js:209:7)
+      at src/TypingBoss/BattleScene.test.tsx:73:8
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.pause
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:121:5)
+          at HTMLAudioElement.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:157:34)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:103:40
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22521:13)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListUnmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10848:17)
+          at commitHookPassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10895:11)
+          at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:13067:13)
+          at recursivelyTraversePassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12965:13)
+          at commitPassiveUnmountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12992:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15459:13)
+          at commitRootImpl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15390:49)
+          at commitRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15251:11)
+          at performWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14445:15)
+          at performSyncWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15946:7)
+          at flushSyncWorkAcrossRoots_impl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15807:21)
+          at flushSyncWork$1 (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14640:12)
+          at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:24499:11)
+          at Object.unmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:163:12)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:302:12
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:48:24
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1081:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:301:28
+          at Array.forEach (<anonymous>)
+          at cleanup (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:297:22)
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\index.js:28:25)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusHook (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:181:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:158:5)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      101 |     sync();
+      102 |     return () => {
+    > 103 |       disposed=true;cancelFade();media.pause();media.removeEventListener('loadedmetadata',seek);
+          |                                        ^
+      104 |       media.removeAttribute('src');media.load();
+      105 |       document.removeEventListener('pointerdown',gesture,true);
+      106 |       document.removeEventListener('keydown',gesture,true);
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.pause (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:121:5)
+      at HTMLAudioElement.pause (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:157:34)
+      at src/TypingBoss/BattleMusic.tsx:103:40
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22521:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:10848:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10895:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:13067:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12965:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12992:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15459:13)
+      at commitRootImpl (node_modules/react-dom/cjs/react-dom-client.development.js:15390:49)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15251:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14445:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15946:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:15807:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:14640:12)
+      at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:24499:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:302:12
+      at node_modules/@testing-library/react/dist/act-compat.js:48:24
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1081:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at node_modules/@testing-library/react/dist/pure.js:301:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:297:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.load
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.load (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:112:5)
+          at HTMLAudioElement.load (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:111:34)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:104:42
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22521:13)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListUnmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10848:17)
+          at commitHookPassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10895:11)
+          at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:13067:13)
+          at recursivelyTraversePassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12965:13)
+          at commitPassiveUnmountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12992:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15459:13)
+          at commitRootImpl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15390:49)
+          at commitRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15251:11)
+          at performWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14445:15)
+          at performSyncWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15946:7)
+          at flushSyncWorkAcrossRoots_impl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15807:21)
+          at flushSyncWork$1 (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14640:12)
+          at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:24499:11)
+          at Object.unmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:163:12)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:302:12
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:48:24
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1081:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:301:28
+          at Array.forEach (<anonymous>)
+          at cleanup (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:297:22)
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\index.js:28:25)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusHook (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:181:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:158:5)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      102 |     return () => {
+      103 |       disposed=true;cancelFade();media.pause();media.removeEventListener('loadedmetadata',seek);
+    > 104 |       media.removeAttribute('src');media.load();
+          |                                          ^
+      105 |       document.removeEventListener('pointerdown',gesture,true);
+      106 |       document.removeEventListener('keydown',gesture,true);
+      107 |     };
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.load (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:112:5)
+      at HTMLAudioElement.load (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:111:34)
+      at src/TypingBoss/BattleMusic.tsx:104:42
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22521:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:10848:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10895:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:13067:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12965:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12992:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15459:13)
+      at commitRootImpl (node_modules/react-dom/cjs/react-dom-client.development.js:15390:49)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15251:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14445:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15946:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:15807:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:14640:12)
+      at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:24499:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:302:12
+      at node_modules/@testing-library/react/dist/act-compat.js:48:24
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1081:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at node_modules/@testing-library/react/dist/pure.js:301:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:297:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.pause
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:121:5)
+          at HTMLAudioElement.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:157:34)
+          at stop (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:34:32)
+          at sync (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:64:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:101:5
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22509:20)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListMount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10758:29)
+          at commitHookPassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10880:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12653:13)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12755:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12657:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15460:13)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15324:11
+          at flushActQueue (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:862:34)
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1151:10)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at renderRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:188:26)
+          at Object.rerender (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:209:7)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleScene.test.tsx:73:8
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-each\build\bind.js:79:13)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:218:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:155:3)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      32 |     const now = () => Date.now()+clock.current;
+      33 |     const cancelFade = () => { if(fadeTimer!==undefined)clearInterval(fadeTimer);fadeTimer=undefined; };
+    > 34 |     const stop = () => { media.pause();setBlocked(false); };
+         |                                ^
+      35 |     const setTrack = (track:string,loop:boolean) => {
+      36 |       if(currentTrack!==track) { media.pause();media.src=`${ASSETS}/${track}`;currentTrack=track;media.load(); }
+      37 |       media.loop=loop;
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.pause (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:121:5)
+      at HTMLAudioElement.pause (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:157:34)
+      at stop (src/TypingBoss/BattleMusic.tsx:34:32)
+      at sync (src/TypingBoss/BattleMusic.tsx:64:22)
+      at src/TypingBoss/BattleMusic.tsx:101:5
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22509:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:10758:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10880:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12653:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12755:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12657:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15460:13)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:15324:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:862:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1151:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:188:26)
+      at Object.rerender (node_modules/@testing-library/react/dist/pure.js:209:7)
+      at src/TypingBoss/BattleScene.test.tsx:73:8
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.pause
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:121:5)
+          at HTMLAudioElement.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:157:34)
+          at stop (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:34:32)
+          at Object.current (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:64:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:109:30
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22509:20)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListMount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10758:29)
+          at commitHookPassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10880:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12653:13)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12755:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12646:11)
+          at recursivelyTraversePassiveMountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12627:11)
+          at commitPassiveMountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12657:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15460:13)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15324:11
+          at flushActQueue (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:862:34)
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1151:10)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at renderRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:188:26)
+          at Object.rerender (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:209:7)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleScene.test.tsx:73:8
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-each\build\bind.js:79:13)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:218:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:155:3)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      32 |     const now = () => Date.now()+clock.current;
+      33 |     const cancelFade = () => { if(fadeTimer!==undefined)clearInterval(fadeTimer);fadeTimer=undefined; };
+    > 34 |     const stop = () => { media.pause();setBlocked(false); };
+         |                                ^
+      35 |     const setTrack = (track:string,loop:boolean) => {
+      36 |       if(currentTrack!==track) { media.pause();media.src=`${ASSETS}/${track}`;currentTrack=track;media.load(); }
+      37 |       media.loop=loop;
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.pause (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:121:5)
+      at HTMLAudioElement.pause (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:157:34)
+      at stop (src/TypingBoss/BattleMusic.tsx:34:32)
+      at Object.current (src/TypingBoss/BattleMusic.tsx:64:22)
+      at src/TypingBoss/BattleMusic.tsx:109:30
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22509:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:10758:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10880:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12653:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12755:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12646:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12627:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12657:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15460:13)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:15324:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:862:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1151:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:188:26)
+      at Object.rerender (node_modules/@testing-library/react/dist/pure.js:209:7)
+      at src/TypingBoss/BattleScene.test.tsx:73:8
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.pause
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:121:5)
+          at HTMLAudioElement.pause (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:157:34)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:103:40
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22521:13)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListUnmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10848:17)
+          at commitHookPassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10895:11)
+          at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:13067:13)
+          at recursivelyTraversePassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12965:13)
+          at commitPassiveUnmountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12992:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15459:13)
+          at commitRootImpl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15390:49)
+          at commitRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15251:11)
+          at performWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14445:15)
+          at performSyncWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15946:7)
+          at flushSyncWorkAcrossRoots_impl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15807:21)
+          at flushSyncWork$1 (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14640:12)
+          at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:24499:11)
+          at Object.unmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:163:12)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:302:12
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:48:24
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1081:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:301:28
+          at Array.forEach (<anonymous>)
+          at cleanup (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:297:22)
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\index.js:28:25)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusHook (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:181:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:158:5)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      101 |     sync();
+      102 |     return () => {
+    > 103 |       disposed=true;cancelFade();media.pause();media.removeEventListener('loadedmetadata',seek);
+          |                                        ^
+      104 |       media.removeAttribute('src');media.load();
+      105 |       document.removeEventListener('pointerdown',gesture,true);
+      106 |       document.removeEventListener('keydown',gesture,true);
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.pause (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:121:5)
+      at HTMLAudioElement.pause (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:157:34)
+      at src/TypingBoss/BattleMusic.tsx:103:40
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22521:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:10848:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10895:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:13067:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12965:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12992:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15459:13)
+      at commitRootImpl (node_modules/react-dom/cjs/react-dom-client.development.js:15390:49)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15251:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14445:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15946:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:15807:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:14640:12)
+      at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:24499:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:302:12
+      at node_modules/@testing-library/react/dist/act-compat.js:48:24
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1081:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at node_modules/@testing-library/react/dist/pure.js:301:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:297:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+    console.error
+      Error: Not implemented: HTMLMediaElement.prototype.load
+          at module.exports (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+          at HTMLAudioElementImpl.load (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\nodes\HTMLMediaElement-impl.js:112:5)
+          at HTMLAudioElement.load (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jsdom\lib\jsdom\living\generated\HTMLMediaElement.js:111:34)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\src\TypingBoss\BattleMusic.tsx:104:42
+          at Object.react-stack-bottom-frame (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:22521:13)
+          at runWithFiberInDEV (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:543:16)
+          at commitHookEffectListUnmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10848:17)
+          at commitHookPassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:10895:11)
+          at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:13067:13)
+          at recursivelyTraversePassiveUnmountEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12965:13)
+          at commitPassiveUnmountOnFiber (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:12992:11)
+          at flushPassiveEffects (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15459:13)
+          at commitRootImpl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15390:49)
+          at commitRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15251:11)
+          at performWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14445:15)
+          at performSyncWorkOnRoot (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15946:7)
+          at flushSyncWorkAcrossRoots_impl (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:15807:21)
+          at flushSyncWork$1 (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:14640:12)
+          at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react-dom\cjs\react-dom-client.development.js:24499:11)
+          at Object.unmount (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:163:12)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:302:12
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:48:24
+          at Object.<anonymous>.process.env.NODE_ENV.exports.act (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\react\cjs\react.development.js:1081:22)
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\act-compat.js:47:25
+          at C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:301:28
+          at Array.forEach (<anonymous>)
+          at cleanup (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\pure.js:297:22)
+          at Object.<anonymous> (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\@testing-library\react\dist\index.js:28:25)
+          at Promise.then.completed (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:391:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\utils.js:316:10)
+          at _callCircusHook (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:181:40)
+          at _runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:158:5)
+          at _runTestsForDescribeBlock (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:66:9)
+          at run (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\run.js:25:3)
+          at runAndTransformResultsToJestFormat (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapterInit.js:170:21)
+          at jestAdapter (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:82:19)
+          at runTestInternal (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:389:16)
+          at runTest (C:\Users\Kathleen Dippyolito\Documents\Clemente Projects\cougar-cash\node_modules\jest-runner\build\runTest.js:475:34) undefined
+
+      102 |     return () => {
+      103 |       disposed=true;cancelFade();media.pause();media.removeEventListener('loadedmetadata',seek);
+    > 104 |       media.removeAttribute('src');media.load();
+          |                                          ^
+      105 |       document.removeEventListener('pointerdown',gesture,true);
+      106 |       document.removeEventListener('keydown',gesture,true);
+      107 |     };
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at module.exports (node_modules/jsdom/lib/jsdom/browser/not-implemented.js:12:26)
+      at HTMLAudioElementImpl.load (node_modules/jsdom/lib/jsdom/living/nodes/HTMLMediaElement-impl.js:112:5)
+      at HTMLAudioElement.load (node_modules/jsdom/lib/jsdom/living/generated/HTMLMediaElement.js:111:34)
+      at src/TypingBoss/BattleMusic.tsx:104:42
+      at Object.react-stack-bottom-frame (node_modules/react-dom/cjs/react-dom-client.development.js:22521:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:543:16)
+      at commitHookEffectListUnmount (node_modules/react-dom/cjs/react-dom-client.development.js:10848:17)
+      at commitHookPassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:10895:11)
+      at commitPassiveUnmountEffectsInsideOfDeletedTree_begin (node_modules/react-dom/cjs/react-dom-client.development.js:13067:13)
+      at recursivelyTraversePassiveUnmountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:12965:13)
+      at commitPassiveUnmountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:12992:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:15459:13)
+      at commitRootImpl (node_modules/react-dom/cjs/react-dom-client.development.js:15390:49)
+      at commitRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15251:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14445:15)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:15946:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:15807:21)
+      at flushSyncWork$1 (node_modules/react-dom/cjs/react-dom-client.development.js:14640:12)
+      at ReactDOMRoot.Object.<anonymous>.process.env.NODE_ENV.ReactDOMHydrationRoot.unmount.ReactDOMRoot.unmount [as unmount] (node_modules/react-dom/cjs/react-dom-client.development.js:24499:11)
+      at Object.unmount (node_modules/@testing-library/react/dist/pure.js:163:12)
+      at node_modules/@testing-library/react/dist/pure.js:302:12
+      at node_modules/@testing-library/react/dist/act-compat.js:48:24
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:1081:22)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at node_modules/@testing-library/react/dist/pure.js:301:28
+          at Array.forEach (<anonymous>)
+      at cleanup (node_modules/@testing-library/react/dist/pure.js:297:22)
+      at Object.<anonymous> (node_modules/@testing-library/react/dist/index.js:28:25)
+
+PASS src/TypingBoss/bossEvolutionSize.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       32 passed, 32 total
+Snapshots:   0 total
+Time:        32.291 s
+Ran all test suites matching /bossEvolutionSize.test|BattleScene.test/i.

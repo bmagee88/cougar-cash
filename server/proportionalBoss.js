@@ -155,7 +155,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   if(!host && !summoned)attack=promotedAttack(actor,attack);
   const ramp=damageMultiplier(session.countdownEndsAt,now);
   const windScale=!host && !summoned && actor.secondWindWordsRemaining>0 ? (session.teamMode ? .8 : SECOND_WIND_DAMAGE) : 1;
-  const damageScale=ramp*windScale;
+  const damageScale=ramp*windScale*(host?require('./bossForms').multiplier(session.boss):1);
   attack={...attack,power:attack.power*damageScale,multiplier:attack.multiplier*damageScale,damageMultiplier:ramp,secondWindMultiplier:windScale};
   for(const key of ['earnedPower','orangePower','criticalPower'])if(typeof attack[key]==='number')attack[key]*=damageScale;
   if (attack.balanced && attack.power <= 0 && !(host && session.boss.id==='giantSandWyrm' && (attack.gold || session.boss.wyrmBurrowed))) return;

@@ -795,3 +795,23 @@ TS2769: No overload matches this call.
     43 | });
     44 |
 
+ERROR in src/TypingBoss/BossFormSprite.tsx:9:56
+TS2339: Property 'formStage' does not exist on type 'TypingBossBoss'.
+     7 | export default function BossFormSprite({boss,pose,width,clock,cast,inspectFrame}:{boss:TypingBossBoss;pose:CombatAnimation;width:number|{xs:number;md:number};clock?:React.MutableRefObject<number>;cast?:{at:number;until:number};inspectFrame?:number}){
+     8 |   const [,tick]=useState(0),now=Date.now()+(clock?.current || 0),action=pose.action || pose;
+  >  9 |   const wyrm=boss.id==='giantSandWyrm',form=wyrm?(boss.formStage===0?'duneling':'dunereaver'):(boss.formStage===0?'tidelet':'stormcoil');
+       |                                                        ^^^^^^^^^
+    10 |   const visual=wyrm?wyrmVisual(boss,pose,now):null;
+    11 |   let row=visual?.row ?? (pose.state==='death'||pose.state==='defeated'?11:pose.hurtTier?pose.hurtTier==='critical'?10:pose.hurtTier==='power'?9:8:cast && now<cast.until?4:action.krakenAttack==='tentacleSweep'?2:action.krakenAttack==='tidalWave'?3:action.state==='bite'?1:action.state==='tailWhip'?2:action.state==='weakAttack'||action.state==='strongAttack'?3:0);
+    12 |   const at=visual?.at || cast?.at || pose.at,duration=visual?.duration || (cast?cast.until-cast.at:pose.duration) || 1500;
+
+ERROR in src/TypingBoss/BossFormSprite.tsx:9:101
+TS2339: Property 'formStage' does not exist on type 'TypingBossBoss'.
+     7 | export default function BossFormSprite({boss,pose,width,clock,cast,inspectFrame}:{boss:TypingBossBoss;pose:CombatAnimation;width:number|{xs:number;md:number};clock?:React.MutableRefObject<number>;cast?:{at:number;until:number};inspectFrame?:number}){
+     8 |   const [,tick]=useState(0),now=Date.now()+(clock?.current || 0),action=pose.action || pose;
+  >  9 |   const wyrm=boss.id==='giantSandWyrm',form=wyrm?(boss.formStage===0?'duneling':'dunereaver'):(boss.formStage===0?'tidelet':'stormcoil');
+       |                                                                                                     ^^^^^^^^^
+    10 |   const visual=wyrm?wyrmVisual(boss,pose,now):null;
+    11 |   let row=visual?.row ?? (pose.state==='death'||pose.state==='defeated'?11:pose.hurtTier?pose.hurtTier==='critical'?10:pose.hurtTier==='power'?9:8:cast && now<cast.until?4:action.krakenAttack==='tentacleSweep'?2:action.krakenAttack==='tidalWave'?3:action.state==='bite'?1:action.state==='tailWhip'?2:action.state==='weakAttack'||action.state==='strongAttack'?3:0);
+    12 |   const at=visual?.at || cast?.at || pose.at,duration=visual?.duration || (cast?cast.until-cast.at:pose.duration) || 1500;
+

@@ -1,0 +1,38 @@
+{
+  "duneling": {
+    "atlas": "duneling.webp",
+    "portrait": "duneling-portrait.webp",
+    "source": "duneling-source.png",
+    "registration": "duneling-registration.json",
+    "frames": 72,
+    "columns": 6,
+    "rows": 12
+  },
+  "dunereaver": {
+    "atlas": "dunereaver.webp",
+    "portrait": "dunereaver-portrait.webp",
+    "source": "dunereaver-source.png",
+    "registration": "dunereaver-registration.json",
+    "frames": 72,
+    "columns": 6,
+    "rows": 12
+  },
+  "tidelet": {
+    "atlas": "tidelet.webp",
+    "portrait": "tidelet-portrait.webp",
+    "source": "tidelet-source.png",
+    "registration": "tidelet-registration.json",
+    "frames": 72,
+    "columns": 6,
+    "rows": 12
+  },
+  "stormcoil": {
+    "atlas": "stormcoil.webp",
+    "portrait": "stormcoil-portrait.webp",
+    "source": "stormcoil-source.png",
+    "registration": "stormcoil-registration.json",
+    "frames": 72,
+    "columns": 6,
+    "rows": 12
+  }
+}

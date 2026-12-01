@@ -1,3 +1,4 @@
+import BossFormsPreview from './BossFormsPreview';
 import React, { useRef, useState } from "react";
 import { Box, Button, Checkbox, Chip, Container, FormControlLabel, Paper, Slider, Stack, Switch, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
@@ -43,8 +44,9 @@ export default function AnimationPreview() {
     <Typography variant="h4" fontWeight={900}>Animation preview</Typography>
     <Typography sx={{color:"text.secondary",my:1}}>Replay animations or inspect their drawn frames. This preview does not affect a live room.</Typography>
     <Stack component="nav" aria-label="Animation groups" direction="row" gap={1} flexWrap="wrap" sx={{my:2}}>
-      {([['wyrm','Sand Wyrm'],['dragons','Dragons'],['kraken','Kraken'],['heroes','Heroes'],['zombies','Zombie summons']] as const).map(([id,label])=><Button key={id} variant={section===id?'contained':'outlined'} aria-pressed={section===id} onClick={()=>setSection(id)}>{label}</Button>)}
+      {([['forms','Young bosses'],['wyrm','Sand Wyrm'],['dragons','Dragons'],['kraken','Kraken'],['heroes','Heroes'],['zombies','Zombie summons']] as const).map(([id,label])=><Button key={id} variant={section===id?'contained':'outlined'} aria-pressed={section===id} onClick={()=>setSection(id)}>{label}</Button>)}
     </Stack>
+    {section==='forms' && <BossFormsPreview/>}
     {section==='wyrm' && <WyrmAnimationPreview/>}
     {section==='kraken' && <KrakenPreview/>}
     {section==='zombies' && <>
