@@ -90,7 +90,7 @@ function recordBalancedWord(state, text, expected, gaps, correct, color, commit=
   if (commit && color === "gold") state.balancedSpecialAt = (Math.floor(state.balancedCharacters / 150) + 1) * 150;
   if (commit && color === "red") state.balancedCritAt = (Math.floor(state.balancedCharacters / 134) + 1) * 134;
   if (correct) {
-    if (color === "blue") {
+    if (color === "blue" && state.ability!=='rot') {
       const capacity=Math.max(0,(state.balancedGuardMax || 100)-(state.balancedGuard || 0));
       const grant=Math.min(capacity,state.balancedBlockBank || 0);
       state.balancedGuard=(state.balancedGuard || 0)+grant;
@@ -132,7 +132,7 @@ function recordScheduledWord(state,text,expected,gaps,correct,color,commit) {
     state[triggerField(trigger)]=deadline+Math.max(1,Math.floor((state.balancedCharacters-deadline)/interval)+1)*interval;
   }
   if(commit && correct && trigger===color) {
-    if(color==='blue') {
+    if(color==='blue' && state.ability!=='rot') {
       const grant=Math.min(Math.max(0,(state.balancedGuardMax || 100)-(state.balancedGuard || 0)),state.balancedBlockBank);
       state.balancedGuard=(state.balancedGuard || 0)+grant;state.balancedBlockBank-=grant;
     }

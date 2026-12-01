@@ -10,14 +10,14 @@ function legacyHurt(events: readonly CombatAnimationEvent[], now: number): Drago
   const ordered = events.filter(event => event.at <= now).slice().sort((a, b) => a.at - b.at);
   for (const event of ordered) {
     if (event.channel === "action") {
-      if (hurt?.tier === "basic") hurt = null;
+      if (hurt?.tier === "basic" && !hurt.rotcapOverflow) hurt = null;
       continue;
     }
     if (event.state !== "hit") continue;
     const tier = event.hurtTier || (event.critical ? "critical" : "basic");
     if (hurt && hurt.until > event.at && DRAGON_HURT[hurt.tier].rank >= DRAGON_HURT[tier].rank) continue;
-    if (tier === "basic" && ordered.some(action => action.channel === "action" && action.at <= event.at && action.at + action.duration > event.at)) continue;
-    hurt = { id: event.id, tier, at: event.at, until: event.at + DRAGON_HURT[tier].duration };
+    if (tier === "basic" && !event.rotcapOverflow && ordered.some(action => action.channel === "action" && action.at <= event.at && action.at + action.duration > event.at)) continue;
+    hurt = { id: event.id, tier, at: event.at, until: event.at + DRAGON_HURT[tier].duration, rotcapOverflow:event.rotcapOverflow };
   }
   return hurt;
 }
@@ -35,7 +35,7 @@ export function selectDragonCombatAnimation(events: readonly CombatAnimationEven
   // authoritative reaction or restart its sprite frames.
   const base = selectCombatAnimation(events.filter(event => event.state !== "hit"), now);
   const hurt = authoritativeHurt === undefined ? legacyHurt(events, now) : authoritativeHurt;
-  if (!hurt || now < hurt.at || now >= hurt.until || (hurt.tier === "basic" && base.action)) return base;
+  if (!hurt || now < hurt.at || now >= hurt.until || (hurt.tier === "basic" && base.action && !hurt.rotcapOverflow)) return base;
   const reaction: CombatAnimationEvent = { id: `dragon-hurt:${hurt.id}`, state: "hit", at: hurt.at,
     duration: hurt.until - hurt.at, channel: "reaction", hurtTier: hurt.tier, critical: hurt.tier === "critical" };
   return { ...reaction, reaction, block: base.block, nextAt: hurt.until };

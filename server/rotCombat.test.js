@@ -1,9 +1,10 @@
-const {test}=require('node:test');
+const {test,mock}=require('node:test');
 const assert=require('node:assert/strict');
 const rules=require('../src/TypingBoss/proportionalRules');
 const {beginSleep}=require('../src/TypingBoss/sleepRules');
 const rot=require('./rotCombat');
 const engine=require('./proportionalBoss');
+const integrity=require('./typingBossIntegrity');
 function complete(state,colors=Array(10).fill(null)){
   const start=state.nextWord;
   state.issuedWords=Array.from({length:30},(_,i)=>({index:start+i,text:'mushroom',color:colors[i] || null}));
@@ -123,4 +124,115 @@ test('zombie prefix words stay separate from a sleeping Necromancer owner and st
   engine.submitWords(s,{role:'player',actorCode:'0'},[[0,'cat ',3,600,120000]],{schedule:()=>{},broadcast:()=>{},random:()=>1});
   assert.equal(s.projectiles.length,1);assert.equal(s.projectiles[0].summonSlot,0);assert.equal(s.projectiles[0].amount,4);
   assert.equal(p.typing.characters,0);assert.equal(p.typing.attackAcceptedCharacters || 0,0);assert.equal(p.typing.sleepBankCharacters || 0,0);
+});
+
+test('perfect blue words spend the standard or random-color Block earnings on Rotcap HP',()=>{
+  for(const randomColors of [false,true]) {
+    const state=rules.createTypingState(1,'rot');
+    if(randomColors)Object.assign(rules.initializeBalanced(state),{balancedRandomColors:true});
+    state.issuedWords=[{index:0,text:'cat',color:'blue'}];
+    const result=rules.finishWord(state,'cat ',3,300,30000,undefined,[100,100,100]);
+    assert.equal(result.rotcapBlock,randomColors?5:.1);
+    assert.equal(state.shield,0);
+    assert.equal(state.balancedGuard || 0,0);
+    assert.equal(state.balancedBlockBank || 0,0);
+  }
+});
+
+test('ticketed blue triggers cap the roster at three and issue base-damage prefix claws once',t=>{
+  let now=1_000_000;
+  const clock=mock.method(Date,'now',()=>now);
+  t.after(()=>clock.mock.restore());
+  const s=room(2),state=rules.initializeBalanced(engine.newState('rot'));
+  s.typingHost=state;s.balanced=true;s.startedAt=now-60_000;
+  const callbacks={schedule:()=>{},broadcast:()=>{},random:()=>0};
+  const submit=record=>engine.submitWords(s,{role:'host'},[record],callbacks);
+  const type=(mistakes=0)=>{
+    const word=integrity.publicTypingState(s,state).issuedWords.find(item=>item.index===state.nextWord);
+    assert.ok(word);
+    const count=word.text.length-(state.wordsInAttack===0?1:0);
+    now+=3000;
+    const record=[word.index,word.text,count,count*100,count*10000,state.wordsInAttack?100:null,Array(count).fill(100),{ticket:word.ticket,mistakes}];
+    return {result:submit(record),record};
+  };
+  Object.assign(state,{balancedOrangeAt:Infinity,balancedGreenAt:Infinity,balancedCritAt:Infinity,balancedSpecialAt:Infinity});
+  state.balancedCharacters=21;state.balancedBlueAt=Infinity;
+  assert.equal(rules.typingWord(state).color,'blue');
+  assert.equal(rules.typingWord(state).trigger,false);
+  type();assert.equal(s.boss.rotcaps,undefined);
+  assert.ok(state.balancedBlockBank>0,'non-trigger blue letters bank summon HP');
+  state.balancedBlueAt=state.balancedCharacters;
+  type(1);assert.equal(s.boss.rotcaps,undefined);
+  const grants=[];
+  for(let i=0;i<4;i++) {
+    state.balancedBlueAt=state.balancedCharacters;
+    const bank=state.balancedBlockBank;
+    const {record}=type();
+    grants.push(bank+record[1].length*.625);
+    submit(record);
+  }
+  assert.deepEqual(s.boss.rotcaps.map(item=>item.slot),[0,1,2]);
+  assert.deepEqual(s.boss.rotcaps.map(item=>item.maxHp),[grants[0]+grants[3],grants[1],grants[2]]);
+  assert.deepEqual(state.summonPrefix,[], 'already issued words keep their original slots');
+  assert.equal(state.balancedGuard,0);
+  assert.equal(state.balancedBlockBank,0);
+  let result;
+  while(state.wordsInAttack!==0)({result}=type());
+  assert.deepEqual(result.summonPrefix,[0,1,2]);
+  assert.equal(result.summonWaiting,false);
+  assert.equal(result.previewWords.length,13);
+  assert.deepEqual(result.issuedWords.slice(0,3).map(word=>[word.summonSlot,word.color]),[[0,null],[1,null],[2,null]]);
+  const before=s.projectiles.length;
+  const {record}=type();
+  const claw=s.projectiles.at(-1);
+  assert.equal(claw.moveLabel,'Rotcap Claw');
+  assert.equal(claw.summonSlot,0);
+  assert.equal(claw.amount,record[1].length);
+  assert.equal(s.boss.turnsTaken,1);
+  assert.equal(s.bossAttackIndex,1);
+  assert.equal(state.balancedPower,0);
+  assert.equal(state.characters,0);
+  submit(record);
+  assert.equal(s.projectiles.length,before+1);
+});
+
+test('concurrent strikes can share a surviving Rotcap and carry only excess damage to Lady of Rot',()=>{
+  const s=room(1),hero=s.players.get('0'),impacts=[];
+  const callbacks={schedule:(_session,callback)=>impacts.push(callback),broadcast:()=>{},random:()=>0};
+  for(const hp of [20,8,6])assert.equal(rot.summonRotcap(s.boss,hp),true);
+  s.typingHost.dodgeBank=100;
+  for(let i=0;i<5;i++)engine.launchAttack(s,hero,{base:12,power:12,multiplier:1,moveId:'weak'},callbacks);
+  assert.deepEqual(s.projectiles.map(shot=>shot.rotcapGuardSlot),[0,0,1,2,undefined]);
+  assert.ok(s.boss.rotcaps.every(item=>item.alive));
+  assert.equal(s.boss.hp,1000);
+  impacts.shift()();
+  assert.equal(s.boss.rotcaps[0].hp,8);
+  assert.equal(s.boss.rotcaps[0].hurt.tier,'basic');
+  assert.equal(s.boss.hurt,undefined,'a fully absorbed hit does not animate Lady of Rot');
+  s.dragonCombat={attackUntil:Date.now()+1200};
+  impacts.shift()();
+  assert.equal(s.boss.hurt.rotcapOverflow,true,'a normal carryover still animates during a cast');
+  impacts.forEach(impact=>impact());
+  assert.deepEqual(s.projectiles.map(shot=>shot.amount),[0,4,4,6,0]);
+  assert.deepEqual(s.projectiles.map(shot=>shot.rotcapAbsorbed),[12,8,8,6,undefined]);
+  assert.equal(s.boss.hp,986);
+  assert.equal(hero.totalDamage,48);
+  assert.equal(s.typingHost.totalTaken,14);
+  assert.ok(s.boss.rotcaps.every(item=>!item.alive));
+  assert.equal(rot.summonRotcap(s.boss,17),true);
+  assert.deepEqual(s.boss.rotcaps.filter(item=>item.alive).map(item=>[item.slot,item.hp]),[[0,17]]);
+});
+
+test('full Rotcap roster heals greatest missing HP first and increases front HP with the remainder',()=>{
+  const {boss}=room(1);
+  for(const hp of [20,11,5])rot.summonRotcap(boss,hp,100);
+  for(const [slot,amount,impact] of [[0,8,{}],[1,5,{moveId:'strong'}],[2,2,{critical:true}]]) {
+    assert.equal(rot.intercept(boss,{...impact,id:String(slot),rotcapGuardSlot:slot},amount,200),amount);
+  }
+  assert.deepEqual(boss.rotcaps.map(item=>item.hurt.tier),['basic','power','critical']);
+  rot.summonRotcap(boss,9,300);
+  assert.deepEqual(boss.rotcaps.map(item=>item.hp),[20,7,3]);
+  rot.summonRotcap(boss,8,400);
+  assert.deepEqual(boss.rotcaps.map(item=>[item.hp,item.maxHp]),[[22,22],[11,11],[5,5]]);
+  assert.ok(boss.rotcaps.every(item=>item.changedAt===100),'reinforcing does not replay the summon');
 });

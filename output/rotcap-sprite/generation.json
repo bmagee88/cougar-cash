@@ -1,0 +1,12 @@
+{
+  "generator": "Built-in image_gen",
+  "reference": "output/lady-of-rot-concepts-v2/01-rotcap-child.png",
+  "prompt": "Use case: stylized-concept. Asset: transparent crisp fantasy RPG pixel-art sprite sheet for Rotcap, Lady of Rot's scary mushroom minion. The supplied image is the exact character design reference: keep its rough and menacing childhood monster silhouette, oversized amber and plum ragged mushroom cap with teal glowing gills, narrow eyes, jagged little fungal maw, moss, wooden root limbs with claws. Re-create that specific ugly scary character, no cute face, no human anatomy, no redesign. Safe for school, fantasy and no wounds, no blood.\nExactly 6 equally spaced square cells horizontally by 4 equally spaced square cells vertically, a single 3:2 canvas, 24 sprites. No borders, labels, text, ground, or additional characters. Genuine alpha outside each pose. Render every figure completely contained in its own cell at 74% cell width and 76% maximum height, with lots of empty transparent gutter within each cell. Same size, camera, anchor at the middle of each cell with feet at 86% cell height, three-quarter facing LEFT toward heroes. Keep high and consistent native pixel art detail, distinct square pixel clusters, amber cap and turquoise gills. No major flares or effects spilling across cell borders.\nRow 1: six subtle looping idle poses, same feet, cap and moss sway, small gill pulse.\nRow 2: magical summoning, starts as a tiny cap with a few teal spores, rapidly sprouts a cap and root limbs across six readable poses, fully grown resting pose at frame six. No ground panel.\nRow 3: single claw swipe toward LEFT, idle, draw one claw back, crouch, lunge and swipe LEFT, follow-through, recover idle. The whole arm and claw stay inside the roomy cell. No other attack.\nRow 4: hit and collapse after interception, initial standing recoil, cap tilts back, knees buckle, falls forward and cap sinks, final two frames down on ground at same feet baseline, harmless KO, no gore, no disintegration.",
+  "asset": "public/assets/typing-boss/rot/rotcap/combat.webp",
+  "rows": [
+    "Idle",
+    "Summon",
+    "Claw",
+    "Collapse"
+  ]
+}

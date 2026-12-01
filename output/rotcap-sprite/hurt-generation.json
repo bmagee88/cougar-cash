@@ -1,0 +1,11 @@
+{
+  "generator": "Built-in image_gen",
+  "reference": "output/rotcap-sprite/combat.png",
+  "prompt": "Use case: stylized-concept. Asset: transparent fantasy RPG pixel-art animation sprite sheet with SURVIVING hit reactions for Rotcap. The supplied 24-frame sheet is the exact character and quality reference. Keep its same left-facing ugly scary school-appropriate mushroom monster, bark limbs, jagged mushroom maw, small glowing turquoise eyes, teal gills, moss tendrils and amber/ochre/plum cap. Match its anchored standing design and crisp detailed pixels, at the same native detail across all poses. No wounds, no blood, no changes to silhouette other than the impact movement.\nDraw exactly SIX equal SQUARE cells across and THREE equal SQUARE rows (18 individual poses), 2:1 canvas. Target 1536x768, 256px cells if possible. No backgrounds, panels, floor, text, borders, labels, grid, halos or extra characters. Actual transparency. One full character per cell, center feet toward roughly 90 percent of cell height. Each full character about 78 percent cell height, max 86 percent wide; absolutely keep all details inside its own cell with broad alpha gutters.\nRow 1 NORMAL HIT: idle, slight flinch backwards right, cap tilts a little, claw pulls back, steady, idle. Subtle movement.\nRow 2 POWERFUL HIT: idle, abrupt backward lean right, deep leg crouch with claws bracing, cap springs and moss whips, straightens up, idle.\nRow 3 CRITICAL HIT: idle, strong stagger right with cap tipping sharply, one root leg briefly lifts and claws splay, catches itself crouched low, rises and rebalances, idle. Remains standing at the end. Distinct character motion, no drawn stars or shockwave effects, keep root feet and limbs visible. Do not add a defeat or a sinking pose.",
+  "asset": "public/assets/typing-boss/rot/rotcap/hurt.webp",
+  "rows": [
+    "Standard hit",
+    "Powerful hit",
+    "Critical hit"
+  ]
+}

@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Alert, Box, Button, Chip, LinearProgress, Paper, Stack, Typography } from "@mui/material";
 import { submitTypingBossWords } from "./api";
 import { BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, goldWordExtension, attackWordLimit, consistencyMultiplier, effectiveDodgeChance, finishWord, requiresWordSpace, releaseAttack, typingAttackProgress, typingWord } from "./proportionalRules";
+import {ROTCAP_SLOTS} from './rotcapRules';
 import { usePublishAttackProgress } from "./AttackProgress";
 import { TypingBossCredentials, TypingBossSessionSnapshot, TypingBossTypingState, TypingBossWordResult } from "./types";
 import "./continuousBattle.css";
@@ -76,6 +77,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
   credentialsRef.current = credentials;
   const activeRef = useRef(canType);
   activeRef.current = canType && !profile?.player.timedOut;
+  const rotcapCount = hostProfile?.boss.rotcaps?.filter(summon=>summon.alive).length || 0;
 
   useEffect(() => {
     if (canType) input.current?.focus({ preventScroll: true });
@@ -227,9 +229,11 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
       const before = { ...current };
       const result = finishWord(current, typed.current, currentTiming.count, currentTiming.sum, currentTiming.squares, record[5] ?? undefined, record[6],record[7]?.mistakes || 0);
       const reward = wordReward(before, current, expectedWord.text, result.correct, result.color);
-      if(result.summonSlot!==undefined && profile?.player.summons?.some(summon=>summon.slot===result.summonSlot && !summon.alive)) {
+      const summons=current.ability==='rot' ? hostProfile?.boss.rotcaps : profile?.player.summons;
+      if(result.summonSlot!==undefined && summons?.some(summon=>summon.slot===result.summonSlot && !summon.alive)) {
         reward.label='Summon is KO';reward.color='#64748b';
       }
+      if(result.rotcapBlock && rotcapCount>=ROTCAP_SLOTS)reward.label='Rotcaps reinforced!';
       setRewards([reward]);
       completedText.current[record[0]] = typed.current;
       queue.current.push(record);
@@ -243,13 +247,14 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
       if(scheduled)awaitingSpace.current=!released;
       typed.current = "";
       currentTiming.count = 0; currentTiming.sum = 0; currentTiming.squares = 0; currentTiming.mistakes=0; currentTiming.transitionMs = undefined; currentTiming.gaps = [];
-      if ((profile?.player.secondWindWordsRemaining || 0)>0 || current.wordProtocol===1 || scheduled || released || effectiveDodgeChance(current) !== previousDodge || (result.correct && result.color === "gold") || (current.balanced && result.correct && (result.color === "red" || result.color === "blue" || (result.color==='orange' && current.ability==='cleric'))) || (!current.balanced && result.correct && result.color === "blue") || queue.current.length >= 20) flush();
+      if ((profile?.player.secondWindWordsRemaining || 0)>0 || current.wordProtocol===1 || scheduled || released || (result.correct && result.summonSlot!==undefined) || effectiveDodgeChance(current) !== previousDodge || (result.correct && result.color === "gold") || (current.balanced && result.correct && (result.color === "red" || result.color === "blue" || (result.color==='orange' && current.ability==='cleric'))) || (!current.balanced && result.correct && result.color === "blue") || queue.current.length >= 20) flush();
     }
     publishProgress(current.nextWord, typed.current.length, typingAttackProgress(current, typed.current.length), released);
     redraw(value => value + 1);
   }
 
   const current = model.current;
+  const rot = current.ability==='rot';
   const sleeping=(current.sleepTurns || 0)>0;
   const damageScale=promotionDamageMultiplier(current);
   const scheduled=current.balanced && !current.balancedRandomColors;
@@ -296,7 +301,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
     {profile && <TypingPortrait {...profile} state={profileState} letters={(current.balanced ? live.balancedPower || 0 : chargedLetters(current, typed.current))*damageScale} />}
     <Box className="typing-word-input" onClick={() => input.current?.focus()} sx={{ mt: 2, position: "relative", cursor: active ? "text" : "default", border: `2px solid ${focused ? "#7dd3fc" : "#344256"}`, borderRadius: 2, p: 2, bgcolor: "#0b1220" }}>
       <div className="typing-word-rewards" aria-hidden="true">{rewards.map(reward => <WordRewardBurst key={reward.id} reward={reward} onDone={clearReward} />)}</div>
-      <span id={wordDescriptionId} hidden>{word.text}{sleeping?' — sleep word; letters are stored':<>{word.color === "gold" && " — golden ability word"}{word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}{!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}</>}</span>
+      <span id={wordDescriptionId} hidden>{word.text}{sleeping?' — sleep word; letters are stored':<>{word.summonSlot!==undefined && ` — ${rot?'Rotcap claw':'zombie summon'} word`}{word.color === "gold" && " — golden ability word"}{rot && word.color==='blue' && (!scheduled || word.trigger) ? ' — summon a Rotcap' : word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}{!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}</>}</span>
       <Box className="typing-word-window" sx={{ overflow: "hidden", my: 1, fontSize: { xs: 28, md: 36 }, fontFamily: "monospace", lineHeight: 1.5 }}>
         <Box key={cycleStart} data-testid="ten-word-row" aria-hidden="true" sx={{ whiteSpace: "pre", letterSpacing: 0, width: "max-content", transform: `translate3d(-${cursor}ch, 0, 0)`, transition: "transform 60ms linear", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
           {rowWords.map((item, offset) => {
@@ -304,7 +309,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
             const prayerWord=current.balanced && current.ability==="cleric" && item.color==="orange";
             const text = index === current.nextWord ? typed.current : completedText.current[index] || "";
             const glowing=!sleeping && (scheduled ? item.trigger : item.color==='gold' || item.color==='red');
-            return <span key={index} data-testid="typing-word" data-word-index={index} data-summon-slot={item.summonSlot} data-trigger={Boolean(glowing)} aria-label={item.summonSlot!==undefined?`Zombie ${item.summonSlot+1}: ${item.text}`:undefined}>{item.text.split("").map((letter, position) => {
+            return <span key={index} data-testid="typing-word" data-word-index={index} data-summon-slot={item.summonSlot} data-trigger={Boolean(glowing)} aria-label={item.summonSlot!==undefined?`${rot?'Rotcap':'Zombie'} ${item.summonSlot+1}: ${item.text}`:undefined}>{item.text.split("").map((letter, position) => {
               const done = index < current.nextWord || position < text.length;
               const wrong = (position < text.length && text[position] !== letter) || (wrongLetter?.word===index && wrongLetter.position===position);
               return <span key={position} data-incorrect={wrong || undefined} style={{ color: sleeping ? "#2dd4bf" : wrong ? "#fda4af" : done ? "#64748b" : item.summonSlot!==undefined ? '#71952c' : prayerWord ? "#facc15" : item.color ? colors[item.color] : "#f8fafc", fontWeight: glowing ? 800 : undefined, textShadow: !wrong && !done && glowing && item.color ? `0 0 8px ${prayerWord ? '#facc15' : colors[item.color]}` : 'none', borderBottom: !awaitingSpace.current && index === current.nextWord && position === text.length ? "3px solid #fff" : "3px solid transparent" }}>{letter}</span>;
@@ -319,12 +324,13 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
     </Box>
     {dragonProfile && <DragonPortrait {...dragonProfile} />}
     </div>
+    {rot && <Chip size="small" label={`Rotcaps ${rotcapCount} / ${ROTCAP_SLOTS} · Blue summons or reinforces`} sx={{mt:1,color:'#a3e635'}}/>}
     <Box component="details" sx={{ mt: 1, color: "text.secondary", fontSize: 13 }}>
       <Box component="summary" sx={{ cursor: "pointer", width: "fit-content" }}>Help</Box>
       <Typography variant="body2">Correct letters earn attack power. Mistakes earn nothing and never subtract earned ATK or drain saved color banks. A bonus trigger still requires a fully correct word. Cadence and rhythm can add power, never reduce base damage.</Typography>
       {current.balanced && current.balancedRandomColors && <Typography variant="body2">Random colors: {Object.entries(current.ability==='monk'?MONK_BALANCED_COLOR_CHANCES:BALANCED_COLOR_CHANCES).map(([color,chance])=>`${color==='red'?'crit':color==='gold'?'special':color} ${Number(chance.toFixed(2))}%`).join(', ')}. Quality adds up to 25% to white-letter power and orange, blue, and red bank earnings when the gap is within twice your recent median plus 100 ms, with at least 300 ms allowed. Charge and crit banks still accumulate; perfect colored words activate bonuses. Colors are fixed for each generated word.</Typography>}
-      {current.balanced && !scheduled && <Typography variant="body2" sx={{mt:1}}>White words build ATK. Orange words build Charge (yellow Prayer for Clerics); blue builds Block; red builds crit; green earns Dodge from smooth word transitions. Each character builds only its color category. Perfect colored words confirm their bonus immediately. Blue Block never waits for attack release. Special words activate class abilities. Mistakes never drain saved power.</Typography>}
-      {scheduled && <Typography variant="body2" sx={{mt:1}}>All colors build ATK. Red banks crit, blue banks Block, orange banks extra attack (Prayer for Clerics), and green banks Dodge. Glowing triggers activate saved power. Block builds at half the former rate. Cadence rewards low deviation from each word’s running mean, adds to this attack at release, and resets with the next attack. Dodge measures Space-to-first-letter smoothness against the new word’s letter pace, banking up to half a point per perfect green word. Banked defense has no active visual until triggered.</Typography>}
+      {current.balanced && !scheduled && <Typography variant="body2" sx={{mt:1}}>White words build ATK. Orange words build Charge (yellow Prayer for Clerics); blue {rot?'builds HP for Rotcaps':'builds Block'}; red builds crit; green earns Dodge from smooth word transitions. Each character builds only its color category. Perfect colored words confirm their bonus immediately. Special words activate class abilities. Mistakes never drain saved power.</Typography>}
+      {scheduled && <Typography variant="body2" sx={{mt:1}}>All colors build ATK. Red banks crit, blue {rot?'banks HP for Rotcaps':'banks Block'}, orange banks extra attack (Prayer for Clerics), and green banks Dodge. Glowing triggers activate saved power. Cadence rewards low deviation from each word’s running mean, adds to this attack at release, and resets with the next attack. Dodge measures Space-to-first-letter smoothness against the new word’s letter pace, banking up to half a point per perfect green word. Banked defense has no active visual until triggered.</Typography>}
       <Typography variant="body2" sx={{ mt: 1 }}>
         Click the words to focus. Press space between words; the final word fires on its last letter. {scheduled ? "Correct letters add damage; each word commits on its last letter. Space moves to the next word." : "Correct letters and spaces add damage."} {current.wordProtocol===1 ? "Wrong keys keep the cursor in place; backspace is disabled." : "Errors stay; backspace is disabled."}
         Rest between attacks is free. {!current.balanced && "Rhythm allows 200 ms of timing variation."}
@@ -333,12 +339,13 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
         Start each new word promptly after Space to bank up to 1 Dodge point per transition, with no storage cap. Smooth transitions earn more; slower transitions never remove saved dodge. Banked points give up to a 100% dodge chance. A successful dodge avoids the entire incoming hit, spends 100 points (minimum zero), and keeps your Block. Rest between attacks does not count.
       </Typography>}
       {!current.balanced && <Typography variant="body2" sx={{ mt: 1 }}>
-        30% colored words: perfect blue words block 10% of the next hit; orange adds 10% attack; red adds 10% crit chance; green adds 4% per following correct word.
-        Bonuses stack. Attack bonuses reset when you fire; Block lasts until hit.
+        30% colored words: perfect blue words {rot?'summon a Rotcap':'block 10% of the next hit'}; orange adds 10% attack; red adds 10% crit chance; green adds 4% per following correct word.
+        Bonuses stack. Attack bonuses reset when you fire. {!rot && 'Block lasts until hit.'}
         {credentials.hostToken && !['wyrm','rot','kraken'].includes(current.ability || '') && " Dragon attacks: 50% Tail Whip targets a nearby group, 40% Bite or Fireball targets one player, and 10% Flamethrower targets everyone standing. Damage splits evenly among targets before defenses."}
       </Typography>}
+      {rot && <Typography variant="body2" sx={{mt:1}}>Perfect blue triggers spend Block HP to summon a Rotcap. When all three are standing, blue restores their HP and adds any extra to the front Rotcap. A Rotcap takes the incoming hit, and damage beyond its remaining HP carries through to Lady of Rot. Each living Rotcap adds a green word to the next attack. Type it perfectly for a claw strike at base damage.</Typography>}
       {current.ability && <Typography variant="body2" sx={{ mt: 1 }}>
-        {current.balanced ? "Master earned gold words to activate your class ability." : `Gold words appear ${current.ability==='monk'?10:5}% of the time. Type them perfectly to earn your ability.`} {current.summonPrefix ? "Each special raises one zombie, up to three. Perfect rancid-green summon words attack before your ten words without adding to your ATK or color bonuses. Taking damage knocks out one zombie; later specials resurrect fallen summons. More living zombies draw more boss attention." : current.balanced && current.ability==='cleric' ? "Prayer replaces Charge. Yellow words build Prayer and ATK in scheduled mode; mistakes preserve saved Prayer. Perfect yellow triggers deposit the saved amount into the shared Prayer pool. On attack release, a gold special turns ATK including bonuses into shared healing, divided by all Clerics in the battle. It heals one random wounded living player from the accumulated pool, spending only their missing HP and saving the rest. That special deals no damage to the dragon." : current.balanced && ["paladin","necromancer","rogue"].includes(current.ability) ? "Necromancer gold picks a random player: a downed target is revived using full ATK divided by the Necromancer count, with leftover healing saved. A standing target means normal boss damage, with no saved revive charge. Paladin gives an ally Block using the 20% support budget. Rogue specials add extra dodge rolls." : goldAbilityText[current.ability]} {scheduled ? "Gold extensions commit on the last letter." : "A gold word extending a run needs Space even if it was previously the last word."}
+        {current.balanced ? "Master earned gold words to activate your class ability." : `Gold words appear ${current.ability==='monk'?10:5}% of the time. Type them perfectly to earn your ability.`} {!rot && current.summonPrefix ? "Each special raises one zombie, up to three. Perfect rancid-green summon words attack before your ten words without adding to your ATK or color bonuses. Taking damage knocks out one zombie; later specials resurrect fallen summons. More living zombies draw more boss attention." : current.balanced && current.ability==='cleric' ? "Prayer replaces Charge. Yellow words build Prayer and ATK in scheduled mode; mistakes preserve saved Prayer. Perfect yellow triggers deposit the saved amount into the shared Prayer pool. On attack release, a gold special turns ATK including bonuses into shared healing, divided by all Clerics in the battle. It heals one random wounded living player from the accumulated pool, spending only their missing HP and saving the rest. That special deals no damage to the dragon." : current.balanced && ["paladin","necromancer","rogue"].includes(current.ability) ? "Necromancer gold picks a random player: a downed target is revived using full ATK divided by the Necromancer count, with leftover healing saved. A standing target means normal boss damage, with no saved revive charge. Paladin gives an ally Block using the 20% support budget. Rogue specials add extra dodge rolls." : goldAbilityText[current.ability]} {scheduled ? "Gold extensions commit on the last letter." : "A gold word extending a run needs Space even if it was previously the last word."}
       </Typography>}
     </Box>
     {error && <Alert severity="warning" sx={{ mt: 1 }}>{error} Your completed words will retry automatically. <Button onClick={flush}>Retry</Button></Alert>}

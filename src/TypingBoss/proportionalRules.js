@@ -127,7 +127,8 @@ function createTypingState(seed, ability) {
     intervalCount: 0, intervalSum: 0, intervalSquares: 0,
     orange: 0, red: 0, green: 0, growth: 0, shield: 0,
     consistency: 1, totalTaken: 0, totalCharacters: 0, dodgeSamples: [],
-    ...(ability ? { ability, gold: 0, attackWords: ability==='kraken'?8:10, ...(ability==='kraken'?{krakenAttackIndex:0}:{}), dodgeExtraRolls: 0, paladinShield: 0 } : {}) };
+    ...(ability ? { ability, gold: 0, attackWords: ability==='kraken'?8:10, ...(ability==='kraken'?{krakenAttackIndex:0}:{}), dodgeExtraRolls: 0, paladinShield: 0 } : {}),
+    ...(ability==='rot' ? {summonPrefix:[],summonWaiting:false} : {}) };
 }
 
 function dodgeChance(state) {
@@ -191,7 +192,7 @@ function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mi
   if (correct) {
     if (!state.balanced) {
       state.growth += state.green * 0.04;
-      if (word.color === "blue") state.shield = Math.min(1, state.shield + 0.1/Math.max(1,state.combatDivisor || 1));
+      if (word.color === "blue" && state.ability !== 'rot') state.shield = Math.min(1, state.shield + 0.1/Math.max(1,state.combatDivisor || 1));
       if (word.color === "orange") state.orange += 0.1;
       if (word.color === "red") state.red = Math.min(1, state.red + 0.1);
       if (word.color === "green") state.green += 1;
@@ -201,7 +202,14 @@ function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mi
       if (extendsAttack(state)) state.attackWords = (state.attackWords ?? 10) + goldWordExtension(state);
     }
   }
-  return { correct, color: word.color };
+  const rotcapSummon = state.ability==='rot' && correct && word.color==='blue' && (!scheduled || word.trigger);
+  if (rotcapSummon) {
+    // Standard Block is a percentage. Balanced Block is already measured in HP.
+    const rotcapBlock = state.balanced ? state.balancedBlockBank || 0 : .1/Math.max(1,state.combatDivisor || 1);
+    if(state.balanced)state.balancedBlockBank=0;
+    return {correct,color:word.color,rotcapBlock};
+  }
+  return {correct,color:word.color};
 }
 
 function finishWord(state, text, count, sum, squares, transitionMs, gaps, mistakes=0) {

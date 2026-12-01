@@ -20,6 +20,7 @@ import { initializeBalanced, proportionalPlayerPoint } from "./proportionalRules
 import { generateJoinName, shortJoinCode } from "./joinNames";
 import { VolcanicBackdrop, VolcanicForeground } from "./VolcanicScenery";
 import RotScenery from './RotScenery';
+import RotcapSprites from './RotcapSprites';
 import BattleCountdown,{useBattleCountdown} from "./BattleCountdown";
 import BattleStatus from './BattleStatus';
 import {BATTLE_WIDTH,BATTLE_HEIGHT,battleScale} from './battleLayout';
@@ -3115,6 +3116,8 @@ export function BattleScene({ session, ownCode, sceneRef }: {
         style={{...(proportional?{position:'absolute' as const,left:'50%',top:'50%',width:BATTLE_WIDTH,height:BATTLE_HEIGHT,transform:`translate(-50%, -50%) scale(${worldScale})`,transformOrigin:'center'}:{}),...victoryColor.style}}>
       <BattlefieldShell rot={session.boss.id==='ladyOfRot'} desert={session.boss.id==='giantSandWyrm'} kraken={session.boss.id==='kraken'} sceneRef={sceneRef} minHeight={proportional?BATTLE_HEIGHT:640}>
         <BossNode consumePoint={positions.get(session.boss.wyrmAction?.targetCode || '')} quiet={quiet} session={session} point={bossPoint} size="host" events={animations.get("boss") || NO_ANIMATION_EVENTS} clock={clock} />
+        {session.boss.id==='ladyOfRot' && <RotcapSprites summons={session.boss.rotcaps} origin={bossPoint} clock={clock}
+          defeatedAt={session.boss.hp<=0 && session.closedAt ? Date.parse(session.closedAt) : undefined}/>}
         <BossAttackNameBar session={session}/>
         <WyrmSceneEffects session={session} positions={positions}/>
         {session.players.map((player) => (
@@ -3135,7 +3138,8 @@ export function BattleScene({ session, ownCode, sceneRef }: {
             clock={clock}
           />
         ))}
-        {!quiet && <ProjectileLayer projectiles={session.projectiles} positions={positions} bossPoint={impactPoint} players={session.players} serverNow={session.serverNow} />}
+        {!quiet && <ProjectileLayer projectiles={session.projectiles} positions={positions} bossPoint={impactPoint} players={session.players} serverNow={session.serverNow}
+          rotcapOrigin={session.boss.id==='ladyOfRot' ? bossPoint : undefined}/>}
         {finisherAt!==undefined && ending.playing && <DragonVictoryBlast at={finisherAt} now={ending.now} bossPoint={impactPoint}/>}
       </BattlefieldShell>
       </Box>
@@ -3482,23 +3486,27 @@ const PlayerNode = React.memo(function PlayerNode({
   );
 });
 
-function ProjectileLayer({ projectiles, positions, bossPoint, players, serverNow, personal = false }: {
+function ProjectileLayer({ projectiles, positions, bossPoint, players, serverNow, personal = false, rotcapOrigin }: {
   projectiles: TypingBossProjectile[];
   positions: Map<string, Point>;
   bossPoint: Point;
   players: TypingBossPlayer[];
   serverNow?: number;
   personal?: boolean;
+  rotcapOrigin?: Point;
 }) {
   const playerByCode = useMemo(() => new Map(players.map(player => [player.code, player])), [players]);
   const offset = useRef(0);
   if (serverNow) offset.current = serverNow - Date.now();
   return <>{projectiles.map(projectile => {
-    const { from, to, targetOffscreen } = projectileEndpoints(projectile, positions, bossPoint);
+    const { from, to, targetOffscreen } = projectileEndpoints(projectile, positions, bossPoint, rotcapOrigin);
+    const intercepted=projectile.rotcapGuardSlot!==undefined;
     return <ProjectileMotion key={projectile.id} projectile={projectile} from={from} to={to}
       art={projectileArtFor(projectile, playerByCode)} serverOffset={offset.current}
       targetOffscreen={targetOffscreen}
-      hitPoint={!personal && serverNow && players.length > 1 && projectile.target === "boss" ? from : undefined}
+      showFlight={!personal || !intercepted}
+      showRotcapImpact={!personal && Boolean(rotcapOrigin)}
+      hitPoint={intercepted ? bossPoint : !personal && serverNow && players.length > 1 && projectile.target === "boss" ? from : undefined}
       labelOffset={personal ? 0 : serverNow && players.length > 1 ? projectile.target === "boss" ? -5 : 4 : 0} />;
   })}</>;
 }

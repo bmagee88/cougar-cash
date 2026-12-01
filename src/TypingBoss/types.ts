@@ -17,7 +17,7 @@ export type TypingBossClassId =
 export type TypingBossId = "emberWhelp" | "cindermaw" | "infernalDragon" | "kraken" | "giantSandWyrm" | "ladyOfRot";
 export type TypingBossDifficulty = "easy" | "medium" | "hard";
 export type DragonHurtTier = "basic" | "power" | "critical";
-export interface DragonHurt { id: string; tier: DragonHurtTier; at: number; until: number }
+export interface DragonHurt { id: string; tier: DragonHurtTier; at: number; until: number; rotcapOverflow?:boolean }
 export interface DragonFlameBreath { krakenAttack?:'tidalWave'; id: string; at: number; until: number }
 export type TypingBossMode = "old" | "proportional";
 export type BattleNetworkMode = "lan" | "wan";
@@ -144,6 +144,10 @@ export interface TypingBossTypingState {
 // index, typed word, interval count, sum, squared sum, optional Space-to-first-character gap.
 export type TypingBossIssuedWord = {index:number;text:string;color:'blue'|'orange'|'red'|'green'|'gold'|null;ticket:string;trigger?:boolean;summonSlot?:number};
 export interface ZombieSummon {slot:number;alive:boolean;changedAt:number;event:'spawn'|'resurrection'|'death';attackAt?:number;attackId?:string}
+export interface RotcapSummon {
+  slot:number;alive:boolean;hp:number;maxHp:number;changedAt:number;attackAt?:number;attackId?:string;
+  hurt?:{id:string;at:number;tier:DragonHurtTier};
+}
 export type TypingBossWordResult = [number, string, number, number, number, (number | null)?, (number[] | null)?, {ticket:string;mistakes:number}?];
 export type TypingBossMoveId = "weak" | "strong" | "special" | "potion";
 export type TypingBossProjectileKind =
@@ -205,6 +209,7 @@ export interface TypingBossPlayer {
 
 export interface WyrmAction {id:string;kind:'wyrmBite'|'slam'|'overrun'|'burrow'|'consume'|'spitOut';at:number;until:number;targetCode?:string}
 export interface TypingBossBoss {
+  rotcaps?: RotcapSummon[];
   formStage?:number;
   wyrmSpitAt?:number|null;
   wyrmAction?:WyrmAction|null;
@@ -232,6 +237,8 @@ export interface TypingBossBoss {
 }
 
 export interface TypingBossProjectile {
+  rotcapGuardSlot?:number;
+  rotcapAbsorbed?:number;
   consumeTick?:boolean;
   summonSlot?:number;
   promoted?:boolean;

@@ -1,6 +1,6 @@
 # Lady of Rot
 
-The adult uses the approved v5 concept with the original plum/ivory gown and no root tentacles. Child and juvenile concepts remain separate review assets.
+The adult uses the approved v5 concept with the original plum/ivory gown and no root tentacles. Her Rotcap summon uses the original scary child concept.
 
 The animation preview is `/typing-boss/animations?section=rot`. It exposes every sequence and all six frames. The game atlas is `public/assets/typing-boss/rot/combat.webp`; the exportable sheet is `combat.png`. Both are 2592×5184, with six columns, twelve rows, 432px cells and 24px outer padding per cell. All 72 frames were regenerated in six matching high-resolution batches, with 362px native cells and over 300px of standing character detail. The old sources mixed roughly 135px and 208px figures. Registration retains native pixels at 1:1 scale across every sequence, preserving detail density and the collapsed defeat pose. Wide sleeves are extracted at the transparent source gutters so they are not cut at nominal grid lines. Runtime WebP is lossless.
 
@@ -13,6 +13,8 @@ The fungal forest uses three independent artwork layers in `public/assets/typing
 ## Combat
 
 Lady of Rot is an adult boss in Host vs. players mode. She uses normal adult damage and the existing promotion password gate at Start. Basic attacks rotate through Claw (one standing player), Spore Bomb (a local group), and Spore Wave (everyone standing). A gold attack replaces the basic attack with Sleep Spore on all participating heroes, including players typing Second Wind. Sleep applies at impact without direct HP damage.
+
+A perfect blue activation spends the Block it would have granted on a Rotcap's hidden HP. With three live Rotcaps, the most injured is healed first. Remaining Block restores the other Rotcaps and then raises the front Rotcap's current and maximum HP. Shots reserve the incoming damage against the first available Rotcap. On impact a surviving Rotcap recoils with a normal, powerful, or critical pose. Any damage above its remaining HP is shown on Lady of Rot with her hit animation. Damage to either counts toward the player's total. Each living Rotcap adds a green prefix word to the next run. A perfect prefix word makes one base-damage claw strike, separate from Lady of Rot's ten words and color bonuses. The prefix stays fixed while that run is being typed.
 
 Sleeping heroes use their held KO artwork in both the scene and typing portrait, with a `Zzz` marker. Their HP and typing access remain intact. All displayed letters are teal and bonus notices are suppressed. Underlying issued words and tickets do not change, so a cast cannot invalidate text already in flight.
 
