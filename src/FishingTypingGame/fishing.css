@@ -414,8 +414,15 @@ button.f-fish-card:hover { background: #2a5143; }
 /* Dark-adapted distance loses color; the lantern restores color only nearby. */
 .f-scene { --weather-saturation: 1; --foreground-filter: brightness(calc(var(--time-brightness, 1) * var(--weather-brightness, 1))) saturate(calc(var(--time-saturation, 1) * var(--weather-saturation, 1) * (1 - var(--night-amount, 0)) + var(--night-amount, 0))) contrast(var(--weather-contrast, 1)); --background-filter: contrast(calc(var(--weather-contrast, 1) - var(--night-amount, 0) * .14)) brightness(calc(var(--time-brightness, 1) * var(--weather-brightness, 1))) saturate(calc(var(--time-saturation, 1) * var(--weather-saturation, 1) * (1 - var(--night-amount, 0) * .92))); }
 
-.f-scene .f-scene-layer, .f-scene .f-angler-body, .f-scene .f-rod, .f-scene .f-landed-fish, .f-scene .f-water-action { filter: var(--foreground-filter); transition: filter 8s ease; }
+.f-scene .f-scene-layer, .f-scene .f-angler-body, .f-scene .f-rod, .f-scene .f-landed-fish, .f-scene .f-water-action { filter: var(--foreground-filter); transition: filter var(--lighting-filter-transition,8s) ease; }
 .f-scene [data-scene-depth="background"] { filter: var(--background-filter); }
+.f-static-dock { --foreground-filter:none; --background-filter:none; --lighting-filter-transition:0s; --environment-transition:0s; }
+.f-static-dock-backdrop { position: absolute; z-index: 0; pointer-events: none; transform:translateX(calc(var(--scene-x, 0px) * .02)); }
+.f-static-dock::before, .f-static-dock::after { content: none; }
+.f-static-dock :is(.f-celestial-sky, .f-lantern-station) { transition:none; }
+.f-static-dock .f-moving-sun { box-shadow:none; }
+.f-static-dock .f-moon { filter:none; }
+.f-static-dock .f-angler-shadow-cast { display:none; }
 .f-scene .f-mountain-haze { transition: opacity 8s ease, filter 8s ease; }
 .f-time-tint { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--time-tint, transparent); transition: background-color 8s ease; }
 .f-moonlight { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse at var(--moonlight-x, 50%) var(--moonlight-y, 15%), #a2bdd3, #537697 58%, #20394e); mix-blend-mode: screen; transition: opacity 8s ease; }
@@ -767,7 +774,7 @@ button.f-fish-card:hover { background: #2a5143; }
 }
 
 .f-butterfly-visitors { display:contents; }
-.f-butterfly-visit { position:absolute; left:-20%; top:50%; padding:0; border:0; border-radius:0; background:transparent; pointer-events:auto; transform:translate(-50%,-50%); filter:var(--foreground-filter); transition:filter 8s ease; will-change:left,top,width,height; touch-action:manipulation; }
+.f-butterfly-visit { position:absolute; left:-20%; top:50%; padding:0; border:0; border-radius:0; background:transparent; pointer-events:auto; transform:translate(-50%,-50%); filter:var(--foreground-filter); transition:filter var(--lighting-filter-transition,8s) ease; will-change:left,top,width,height; touch-action:manipulation; }
 .f-butterfly-visit:disabled { pointer-events:none; }
 .f-butterfly-visit canvas { display:block; width:100%; height:100%; pointer-events:none; }
 .f-reduced-motion .f-butterfly-visitors { display:none; }
@@ -928,7 +935,7 @@ button.f-fish-card:hover { background: #2a5143; }
 .f-plant-map circle { fill:#b6f59866; stroke:#c3ffad; stroke-width:1; vector-effect:non-scaling-stroke; }
 .f-plant-map text { font:9px monospace; fill:#e8ffdf; stroke:#123224; stroke-width:2px; paint-order:stroke; }
 .f-seasonal-foliage { display:contents; pointer-events:none; }
-.f-flower-plant { position:absolute; z-index:7; pointer-events:none; transform:translate3d(calc(var(--scene-x,0px) * var(--flower-parallax-x,0)),calc(var(--scene-y,0px) * var(--flower-parallax-y,0)),0); filter:var(--plant-filter); transition:filter 8s ease; }
+.f-flower-plant { position:absolute; z-index:7; pointer-events:none; transform:translate3d(calc(var(--scene-x,0px) * var(--flower-parallax-x,0)),calc(var(--scene-y,0px) * var(--flower-parallax-y,0)),0); filter:var(--plant-filter); transition:filter var(--lighting-filter-transition,8s) ease; }
 .f-flower-stalk { display:block; width:100%; height:100%; object-fit:contain; transform-origin:var(--flower-root-x) var(--flower-root-y); transform:rotate(var(--flower-lean)) scaleX(var(--flower-flip)); mask-image:linear-gradient(#000 93%,transparent 99%); }
 .f-shore-plants { display:contents; pointer-events:none; }
 .f-dock-plant-frame { position:absolute; left:var(--ground-left); bottom:0; width:var(--ground-width); height:var(--ground-height); transform:translate3d(calc(var(--scene-x,0px) * var(--ground-parallax)),0,0); }
@@ -936,7 +943,7 @@ button.f-fish-card:hover { background: #2a5143; }
 .f-dock-reed-plants { z-index:6; }
 .f-floating-plant-layer { position:absolute; inset:0; z-index:6; pointer-events:none; }
 .f-floating-plant-patch { position:absolute; aspect-ratio:1; transform-origin:50% 50%; transform:translate(-50%,-50%) scale(var(--plant-distance-scale,1)); transition:opacity 8s ease; }
-.f-floating-plant-motion { position:absolute; inset:0; filter:var(--foreground-filter); transition:filter 8s ease; animation:f-water-plant-rock var(--water-period) ease-in-out infinite; animation-delay:var(--water-phase); }
+.f-floating-plant-motion { position:absolute; inset:0; filter:var(--foreground-filter); transition:filter var(--lighting-filter-transition,8s) ease; animation:f-water-plant-rock var(--water-period) ease-in-out infinite; animation-delay:var(--water-phase); }
 .f-floating-plant-patch[data-water-growing="false"] .f-floating-plant-motion { animation-play-state:paused; }
 .f-pad-leaf { position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); }
 .f-pad-leaf img { display:block; width:100%; height:100%; object-fit:contain; filter:brightness(.72) saturate(.68) contrast(1.12); transform:scaleY(var(--water-flatten)) rotate(var(--leaf-angle)) scaleX(var(--flip-x)); }
@@ -945,7 +952,7 @@ button.f-fish-card:hover { background: #2a5143; }
 .f-scene-paused .f-floating-plant-motion { animation-play-state:paused; }
 .f-reduced-motion .f-floating-plant-motion { animation:none; }
 @media(prefers-reduced-motion:reduce) { .f-floating-plant-motion { animation:none; } }
-.f-perch-reeds { position:absolute; z-index:8; pointer-events:none; transform:translateY(calc(var(--reed-root-y) * -1)); filter:var(--foreground-filter); transition:filter 8s ease; }
+.f-perch-reeds { position:absolute; z-index:8; pointer-events:none; transform:translateY(calc(var(--reed-root-y) * -1)); filter:var(--foreground-filter); transition:filter var(--lighting-filter-transition,8s) ease; }
 .f-perch-reed-art { display:block; width:100%; height:100%; object-fit:contain; transform-origin:var(--reed-root-x) var(--reed-root-y); transform:scaleX(var(--flip-x)); mask-image:linear-gradient(#000 93%,transparent 100%); }
 .f-perch-reed-art { filter:contrast(1.16) saturate(1.08); }
 /* Preserve the source plant artwork; share only foreground scene lighting. */
@@ -954,8 +961,8 @@ button.f-fish-card:hover { background: #2a5143; }
 .f-life-sprite { position:absolute; display:block; pointer-events:none; }
 .f-life-art { display:block; width:100%; height:100%; max-width:none; object-fit:fill; transform-origin:var(--life-root-x) var(--life-root-y); transform:scale(var(--life-stretch,1),var(--life-flat,1)) rotate(var(--life-angle,0deg)) scaleX(var(--flower-flip,1)); }
 .f-dock-water-plants .f-life-pad { filter:drop-shadow(0 .7px .2px #102c2f80); }
-.f-life-reeds { position:absolute; z-index:8; transform-origin:50% 96%; transform:translate(-50%,-96%) scale(var(--plant-distance-scale,1)); filter:var(--plant-filter); transition:filter 8s ease; }
-.f-life-water-motion { position:absolute; inset:0; filter:var(--plant-filter); transition:filter 8s ease; animation:f-life-water-bob linear infinite; }
+.f-life-reeds { position:absolute; z-index:8; transform-origin:50% 96%; transform:translate(-50%,-96%) scale(var(--plant-distance-scale,1)); filter:var(--plant-filter); transition:filter var(--lighting-filter-transition,8s) ease; }
+.f-life-water-motion { position:absolute; inset:0; filter:var(--plant-filter); transition:filter var(--lighting-filter-transition,8s) ease; animation:f-life-water-bob linear infinite; }
 @keyframes f-life-water-bob { 0%,50%,100% { transform:translateY(0); } 25% { transform:translateY(-.7px); } 75% { transform:translateY(.7px); } }
 .f-reduced-motion .f-life-water-motion { animation:none; }
 .f-life-map-water { animation:f-life-map-bob linear infinite; }
@@ -989,14 +996,14 @@ button.f-fish-card:hover { background: #2a5143; }
 .f-shallow-bottom { z-index:4; filter:var(--foreground-filter); transition:filter var(--environment-transition,8s) ease; }
 .f-shallow-bed { opacity:calc(.94 - var(--weather-veil,0) * .34); }
 .f-dock-shallow-right { position:absolute; right:-8%; bottom:-3%; width:calc(var(--right-bank-width,max(30%,160px)) * 2.1); height:auto; aspect-ratio:600 / 340; overflow:visible; pointer-events:none; transform:translate3d(calc(var(--scene-x,0px) * .7125),0,0); }
-.f-shore-wavelets { position:absolute; z-index:6; pointer-events:none; filter:var(--foreground-filter); transition:filter 8s ease; --shore-wave-tempo:1; --shore-wave-gain:.7; }
+.f-shore-wavelets { position:absolute; z-index:6; pointer-events:none; filter:var(--foreground-filter); transition:filter var(--lighting-filter-transition,8s) ease; --shore-wave-tempo:1; --shore-wave-gain:.7; }
 .f-shore-surface-frame { inset:0; width:100%; height:100%; }
 .f-wave-dock-bank { z-index:4; }
 .f-wave-dock-right { z-index:5; }
 .f-wave-dock-posts { z-index:7; }
 .f-shore-wavelet { position:absolute; transform-origin:50% var(--wave-crest); transform:translate(-50%,calc(var(--wave-crest) * -1)) rotate(var(--wave-angle)); }
 .f-shore-wavelet-motion { display:block; width:100%; height:100%; opacity:0; transform-origin:50% var(--wave-crest); animation:f-shore-wavelet-arrival calc(var(--wave-period) * var(--shore-wave-tempo)) linear infinite; animation-delay:var(--wave-phase); }
-.f-shore-glints { z-index:4; pointer-events:none; filter:var(--foreground-filter); transition:filter 8s ease; }
+.f-shore-glints { z-index:4; pointer-events:none; filter:var(--foreground-filter); transition:filter var(--lighting-filter-transition,8s) ease; }
 .f-caustic-glints { opacity:calc(.75 - var(--weather-veil,0) * .6); }
 .f-caustic-light { opacity:.035; transform-box:fill-box; transform-origin:center; animation:f-caustic-light 12.7s ease-in-out infinite alternate; }
 .f-caustic-light-second { animation-duration:16.3s; animation-delay:-7.1s; animation-direction:alternate-reverse; }

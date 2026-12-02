@@ -191,7 +191,9 @@ test.each([10, 11, 20, 21, 30])("host and student battlefield share the formatio
 
 test("all projectiles animate in the battlefield and personal projectiles also appear beside profiles", () => {
   const session = room(2), now = Date.now();
-  session.typing = createTypingState(1, "paladin");
+  session.players[0].classId = "cleric";
+  session.players[1].classId = "monk";
+  session.typing = createTypingState(1, "cleric");
   const base = { moveLabel: "Attack", moveId: "weak", startedAt: now, impactAt: now + 700, resolvedAt: null, result: "pending" as const, amount: null };
   session.projectiles = [
     { ...base, id: "own-damage", source: "hero0", target: "boss", kind: "damage" },
@@ -220,6 +222,50 @@ test("all projectiles animate in the battlefield and personal projectiles also a
     expect(calls.some(call => call[0][0].transform === "translate(87.1%, 86.73%)")).toBe(true);
     view.unmount();
   } finally { bounds.mockRestore(); HTMLElement.prototype.animate = native; }
+});
+
+test("melee heroes strike in the battlefield and finish their return after the winning blow", () => {
+  jest.useFakeTimers("modern");
+  jest.setSystemTime(1000);
+  try {
+    const session = room(4);
+    const classes = ["rogue", "barbarian", "paladin", "cleric"] as const;
+    session.players.forEach((player,index) => Object.assign(player,{classId:classes[index],defeated:false}));
+    session.projectiles = session.players.map((player,index) => ({
+      id:player.code, source:player.code, target:"boss", kind:"damage", moveLabel:"Attack",
+      moveId:index===1?"strong":"weak", startedAt:1000, impactAt:1700, resolvedAt:null, result:"pending", amount:null,
+    }));
+    const view=render(<BattleScene session={session}/>);
+    const actors=screen.getAllByTestId("combat-character");
+    expect(view.container.querySelectorAll(".actor-melee-travel")).toHaveLength(0);
+    expect(view.container.querySelectorAll(".boss-projectile")).toHaveLength(1);
+
+    act(()=>jest.advanceTimersByTime(100));
+    const bodies=actors.slice(0,3).map(actor=>actor.querySelector<HTMLElement>(".actor-melee-travel")!);
+    expect(bodies.every(body=>parseFloat(body.style.getPropertyValue("--melee-x"))>0)).toBe(true);
+    expect(bodies[0].style.getPropertyValue("--melee-approach")).toBe("620ms");
+    expect(actors[1].getAttribute("data-animation")).toBe("strongAttack");
+
+    act(()=>jest.advanceTimersByTime(600));
+    session.projectiles[0]={...session.projectiles[0],resolvedAt:1700,result:"hit",amount:10};
+    view.rerender(<BattleScene session={{...session,status:"victory",serverNow:1700,closedAt:new Date(1700).toISOString(),boss:{...session.boss,hp:0}}}/>);
+    expect(actors[0].querySelector(".actor-melee-travel")).toBe(bodies[0]);
+    act(()=>jest.advanceTimersByTime(450));
+    expect(actors[0].querySelector(".actor-melee-travel")).toBeNull();
+    expect(actors[0].getAttribute("data-animation")).toBe("victory");
+  } finally { jest.useRealTimers(); }
+});
+
+test("long player names can wrap in battlefield slots and damage cards and appear in the typing profile", () => {
+  const session=room(30),player=session.players[0];
+  player.name="Alexandra Montgomery";
+  session.typing=createTypingState(1,"paladin");
+  const view=render(<PlayerTypingBattle session={session} me={player} code={player.code} active={false}/>);
+  const battleName=within(screen.getByRole("region",{name:"Player battle scene"})).getByText(player.name);
+  expect(getComputedStyle(battleName).overflowWrap).toBe("anywhere");
+  expect(within(screen.getByTestId("typing-portrait")).getByText(player.name)).toBeTruthy();
+  view.rerender(<DamageBoard session={session}/>);
+  expect(getComputedStyle(screen.getByText(player.name)).overflowWrap).toBe("anywhere");
 });
 
 test("the student dragon profile reacts only to their hits and relevant incoming attacks", () => {

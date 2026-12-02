@@ -1,7 +1,8 @@
 import {ROT_ACTIONS,RotAttack} from './rotRules';
 import {KRAKEN_ANIMATIONS} from './krakenAnimationRules';
-import { DragonHurtTier, TypingBossProjectile } from "./types";
+import { DragonHurtTier, TypingBossClassId, TypingBossProjectile } from "./types";
 import { DRAGON_FLAME } from "./dragonHurtRules";
+import { isMeleeAttack, MELEE_APPROACH_MS, MELEE_RETURN_MS } from "./meleeAnimation";
 
 export type CombatPose = "idle" | "weakAttack" | "strongAttack" | "healCast" | "selfHeal" | "healed" |
   "shieldCast" | "shielded" | "buffCast" | "buffed" | "evasionReady" | "reviveCast" | "reviving" | "dodge" | "hit" | "block" |
@@ -16,16 +17,27 @@ export const POSE_ROW: Record<CombatPose, number> = {
   shieldCast:2, shielded:5, buffCast:2, buffed:0, evasionReady:0, reviveCast:2, reviving:6,
   dodge:4, hit:5, block:5, death:7, defeated:7, bite:1, tailWhip:1, flamethrower:1, victory:2,
 };
-export type CombatAnimationEvent = { rotAttack?:RotAttack; incomingAttack?:TypingBossProjectile['bossAttack']; krakenAttack?:'tentacleStrike'|'tentacleSweep'|'tidalWave'; id:string; state:CombatPose; at:number; duration:number; channel:"action"|"reaction"; critical?:boolean; hurtTier?:DragonHurtTier; rotcapOverflow?:boolean };
-export type CombatAnimation = { rotAttack?:RotAttack; krakenAttack?:'tentacleStrike'|'tentacleSweep'|'tidalWave'; state:CombatPose; id:string; at:number; duration:number; action?:CombatAnimationEvent; reaction?:CombatAnimationEvent; block?:CombatAnimationEvent; nextAt?:number; hurtTier?:DragonHurtTier };
+type MeleeAttack = Pick<TypingBossProjectile, "target" | "impactAt" | "rotcapGuardSlot">;
+export type CombatAnimationEvent = { rotAttack?:RotAttack; incomingAttack?:TypingBossProjectile['bossAttack']; krakenAttack?:'tentacleStrike'|'tentacleSweep'|'tidalWave'; id:string; state:CombatPose; at:number; duration:number; channel:"action"|"reaction"; critical?:boolean; hurtTier?:DragonHurtTier; rotcapOverflow?:boolean; melee?:MeleeAttack };
+export type CombatAnimation = { rotAttack?:RotAttack; krakenAttack?:'tentacleStrike'|'tentacleSweep'|'tidalWave'; state:CombatPose; id:string; at:number; duration:number; action?:CombatAnimationEvent; reaction?:CombatAnimationEvent; block?:CombatAnimationEvent; nextAt?:number; hurtTier?:DragonHurtTier; melee?:MeleeAttack };
 export const NO_ANIMATION_EVENTS: readonly CombatAnimationEvent[] = [];
 
-export function collectCombatAnimations(projectiles: readonly TypingBossProjectile[]) {
+export function collectCombatAnimations(projectiles: readonly TypingBossProjectile[], playerClasses?: ReadonlyMap<string, TypingBossClassId>) {
   const actors = new Map<string,CombatAnimationEvent[]>();
   const add = (actor:string, projectile:TypingBossProjectile, state:CombatPose, at:number, channel:"action"|"reaction") => {
     const kraken=actor==='boss' && channel==='action' && projectile.bossId==='kraken' && projectile.bossAttack && projectile.bossAttack in KRAKEN_ANIMATIONS ? projectile.bossAttack as 'tentacleStrike'|'tentacleSweep'|'tidalWave' : undefined;
     const rot=actor==='boss' && channel==='action' && projectile.bossId==='ladyOfRot' && projectile.bossAttack && projectile.bossAttack in ROT_ACTIONS ? projectile.bossAttack as RotAttack : undefined;
-    const event = {...(rot?{rotAttack:rot}:{}),...(kraken?{krakenAttack:kraken}:{}),...(channel==='reaction' && projectile.source==='boss'?{incomingAttack:projectile.bossAttack}:{}),id:`${projectile.id}:${channel}`,state,at,duration:rot?ROT_ACTIONS[rot].duration:kraken?KRAKEN_ANIMATIONS[kraken].duration:POSE_MS[state],channel,critical:projectile.critical,
+    const { target, impactAt, rotcapGuardSlot } = projectile;
+    const melee = channel === "action" && impactAt > at && isMeleeAttack(projectile, playerClasses?.get(actor))
+      ? { target, impactAt, rotcapGuardSlot } : undefined;
+    // Use the tail of longer flights so the strike meets the scheduled hit.
+    const startsAt = melee ? Math.max(at, impactAt - MELEE_APPROACH_MS) : at;
+    const duration = melee ? impactAt - startsAt + MELEE_RETURN_MS
+      : rot ? ROT_ACTIONS[rot].duration : kraken ? KRAKEN_ANIMATIONS[kraken].duration : POSE_MS[state];
+    const event: CombatAnimationEvent = {
+      id: `${projectile.id}:${channel}`, state, at: startsAt, duration, channel, critical: projectile.critical, melee,
+      ...(rot ? {rotAttack:rot} : {}), ...(kraken ? {krakenAttack:kraken} : {}),
+      ...(channel === "reaction" && projectile.source === "boss" ? {incomingAttack:projectile.bossAttack} : {}),
       ...(actor === "boss" && state === "hit" ? { hurtTier: projectile.critical ? "critical" as const : projectile.moveId === "strong" ? "power" as const : "basic" as const,rotcapOverflow:Boolean(projectile.rotcapAbsorbed) } : {})};
     const list = actors.get(actor) || []; list.push(event); actors.set(actor,list);
   };
@@ -71,7 +83,7 @@ export function selectCombatAnimation(events:readonly CombatAnimationEvent[], no
   }
   // Revival is completed before normal attacks resume visually; incoming feedback still overlays it.
   const revival=live.find(event=>event.state==="reviving");
-  const primary=revival || latest([...(action?[action]:[]),...(reaction?[reaction]:[])]);
+  const primary=revival || (action?.melee ? action : latest([...(action?[action]:[]),...(reaction?[reaction]:[])]));
   const future=events.filter(event=>event.at>now).map(event=>event.at);
   const nextAt=Math.min(...[action,reaction,block,revival].filter(Boolean).map(event=>event!.at+event!.duration),...future);
   return primary ? {...primary,action,reaction,block,nextAt:Number.isFinite(nextAt)?nextAt:undefined} :
