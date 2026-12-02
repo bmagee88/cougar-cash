@@ -16,7 +16,7 @@ function LeaderboardCard({ entry }: { entry: TypingBossLeaderboardEntry }) {
   return <Paper component="article" aria-label={`${entry.name} battle results`} variant="outlined"
     sx={{ p: 2, borderColor: entry.retreated ? "#f59e0b" : entry.isBoss ? "#fb923c" : entry.rank === 1 ? "#facc15" : "#344256", bgcolor:entry.retreated?'rgba(245,158,11,.10)':undefined }}>
     <Stack direction="row" alignItems="center" gap={1}>
-      <Typography fontWeight={900}>{entry.isBoss ? entry.name : `#${entry.rank} ${entry.name}`}</Typography>
+      <Typography fontWeight={900} sx={{ minWidth: 0, overflowWrap: "anywhere" }}>{entry.isBoss ? entry.name : `#${entry.rank} ${entry.name}`}</Typography>
       {entry.isBoss && <Chip label="Boss" size="small" sx={{ color: "#fb923c" }} />}
       {entry.retreated && <Chip label="Retreated · Inactive" size="small" sx={{color:'#fbbf24',border:'1px solid #f59e0b'}}/>}
     </Stack>

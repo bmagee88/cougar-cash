@@ -8,6 +8,7 @@ export const SKY_SAMPLE_WIDTH = 96, SKY_CACHE_LIMIT = 4;
 export function useSkyColor(src: string, xPercent: number, yPercent: number) {
   const [pixels, setPixels] = useState<SkyPixels | undefined>(() => cache.get(src));
   useEffect(() => {
+    if (!src) return;
     const cached = cache.get(src);
     setPixels(cached);
     if (cached) return;

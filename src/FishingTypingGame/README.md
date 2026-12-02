@@ -56,6 +56,21 @@ samples, wildlife and fishing animations continue. The preference saves in this
 browser; new and older saves keep drift enabled until it is switched off. Reduce
 animation and the system reduced-motion preference still override camera drift.
 
+Settings → **Animations off** uses still weather and time-of-day lighting at
+The Old Dock. The browser draws the selected season, time period, weather and
+events into one 1280 × 640 canvas when that combination changes. Sunny uses the
+seasonal art without a weather overlay. The sun and moon move across the same
+skyline. Wildlife, plants, and fishing keep their animations, and camera drift
+and Reduce animation keep their own settings.
+
+The 24 WebP files live in `public/assets/fishing/static-dock/`. Run
+`python scripts/build-static-dock-backgrounds.py` with Pillow to rebuild the
+season images and overlays from the existing paintings and effect settings.
+Sailor’s Delight uses a built-in ImageGen master supplied with `--sunset-art`.
+The prompt called for a transparent 3:2 game overlay of naturalistic,
+hand-painted gouache cirrus and broken stratocumulus lit from below in muted
+coral, peach and dusty rose, confined to the upper third with clear space below.
+
 All assets are bundled in `public/assets/fishing/`, including retained reference/vector alternatives; there is no third-party image hosting or font dependency. The subfolders contain seasonal locations, character art, rod, lure, normal/albino fish illustrations, cloud/weather/moon artwork, ripple effects, and a UI mark.
 
 The transparent distant shore at `locations/cedar/distant-shore.png` was created using the built-in imagegen tool. Final prompt: “Wide panoramic transparent distant scenery layer for a layered 2D fishing game: tranquil temperate North American lake shore, blue-green rolling mountains behind pine and deciduous forest, a few golden autumn trees, atmospheric depth; polished painterly vector-like game illustration, muted teal and sage, golden highlights. Only distant mountains and trees, transparent sky and lower area; no water, character, rod, foreground, text, or watermark.”

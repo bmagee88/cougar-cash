@@ -39,6 +39,7 @@ import ShoreShallows from './ShoreShallows';
 import ShorePlants from './ShorePlants';
 import {plantSnapshot} from '../engine/plantLifecycle';
 import ControlledDragonfly from './ControlledDragonfly';
+import StaticDockBackdrop from './StaticDockBackdrop';
 
 export const SceneLayer = memo(function SceneLayer({ layer, lanternLit = false }: { layer: SceneAsset; lanternLit?: boolean }) {
   const p = layer.position;
@@ -79,7 +80,7 @@ export function characterState(game: GameState, preview?: CharacterState): Chara
   if (game.phase === 'result') return game.outcome === 'caught' ? 'success' : 'escape';
   return 'idle';
 }
-export const CharacterAnimator = memo(function CharacterAnimator({ state, tipRef, handRef, dockLayer, shoreLayer, caughtFish, landingOriginRef, reducedMotion = false, season = 'spring', lanternLit = false }: { state: CharacterState; tipRef?: React.RefObject<HTMLElement>; handRef?: React.RefObject<HTMLElement>; dockLayer?: SceneAsset; shoreLayer?: SceneAsset; caughtFish?: Encounter; landingOriginRef?: React.RefObject<HTMLDivElement>; reducedMotion?: boolean; season?: Season; lanternLit?: boolean }) {
+export const CharacterAnimator = memo(function CharacterAnimator({ state, tipRef, handRef, dockLayer, shoreLayer, caughtFish, landingOriginRef, reducedMotion = false, season = 'spring', lanternLit = false, relightLantern = true }: { state: CharacterState; tipRef?: React.RefObject<HTMLElement>; handRef?: React.RefObject<HTMLElement>; dockLayer?: SceneAsset; shoreLayer?: SceneAsset; caughtFish?: Encounter; landingOriginRef?: React.RefObject<HTMLDivElement>; reducedMotion?: boolean; season?: Season; lanternLit?: boolean; relightLantern?: boolean }) {
   const rig = ANGLER_RIG;
   const dock = dockLayer?.position;
   // The sloped grassy bank meets the hips lower in its source art than the dock planks.
@@ -103,7 +104,7 @@ export const CharacterAnimator = memo(function CharacterAnimator({ state, tipRef
     <div className="f-lantern"><i className="f-lantern-halo" /><img data-asset="lantern" src={FISHING_ART.lantern} alt="" draggable={false} />{!reducedMotion&&<LanternInsects/>}</div>
   </div>}<div className={`f-character f-character-${state} ${dock || shoreLayer?.seat ? 'f-character-seated' : ''}`} data-character-state={state} style={characterStyle}>
     <img className="f-angler-body" data-asset="fisherman" data-outfit-season={season} src={ANGLER_OUTFITS[season]} alt="" />
-    {lanternLit && <img className="f-angler-body f-lantern-relit" data-lantern-surface="angler" src={ANGLER_OUTFITS[season]} alt="" aria-hidden="true" />}
+    {lanternLit && relightLantern && <img className="f-angler-body f-lantern-relit" data-lantern-surface="angler" src={ANGLER_OUTFITS[season]} alt="" aria-hidden="true" />}
     {caughtFish && landingOriginRef && <FishLanding key={caughtFish.id} encounter={caughtFish} originRef={landingOriginRef} reducedMotion={reducedMotion} />}
     <i ref={handRef} className="f-angler-hand" style={{ left: `${rig.hand.x * 100}%`, top: `${rig.hand.y * 100}%` }} />
     <div className="f-rod" style={rodStyle}><img data-asset="rod" src={FISHING_ART.rod} alt="" /><i ref={tipRef} className="f-rod-tip" style={{ left: `${rig.rod.tip.x * 100}%`, top: `${rig.rod.tip.y * 100}%` }} /></div>
@@ -217,12 +218,15 @@ export const WeatherSystem = memo(function WeatherSystem({ weather, visuals = we
     <div className={`f-heat-haze ${heatMoving ? '' : 'f-effect-dormant'}`} data-layer="heat-haze" aria-hidden="true" style={{ opacity: visuals.heat }} />
   </>;
 });
-export default function FishingScene({ game, location, weather, reducedMotion, world, preview, manifest = CEDAR_SCENE, weatherState, lightningPreview, butterflyPreview, checkPreview, onObserveButterfly, intervalMs = 0, cameraDrift = true, skyPreview, wildlifePreview, onObserveVisitor, onObserveBird, santaYears, audio, showTreeMap = false,plantsEnabled=true,plantDayPreview }: {
+export default function FishingScene({ game, location, weather, reducedMotion, world, preview, manifest = CEDAR_SCENE, weatherState, lightningPreview, butterflyPreview, checkPreview, onObserveButterfly, intervalMs: environmentInterval = 0, cameraDrift = true, skyPreview, wildlifePreview, onObserveVisitor, onObserveBird, santaYears, audio, showTreeMap = false,plantsEnabled=true,plantDayPreview, animationsOff = false }: {
   onObserveBird?:ObserveBird;
+  animationsOff?: boolean;
   game: GameState; location: string; weather: Weather; reducedMotion: boolean; intervalMs?:number; cameraDrift?:boolean; world: WorldConditions; preview?: CharacterState; manifest?: SceneAsset[]; weatherState?: WeatherVisuals; lightningPreview?: number; butterflyPreview?: number; checkPreview?: FishCheck; onObserveButterfly?:ObserveButterfly; skyPreview?: SkyPreview; wildlifePreview?:WildlifePreview; onObserveVisitor?:ObserveButterfly; santaYears?:readonly number[]; audio?:LakeSoundControls; showTreeMap?:boolean;plantsEnabled?:boolean;plantDayPreview?:number;
 }) {
   const tipRef = useRef<HTMLElement>(null); const handRef = useRef<HTMLElement>(null); const sceneRef = useRef<HTMLDivElement>(null);
   const landingOriginRef = useRef<HTMLDivElement>(null);
+  const staticDock = animationsOff && location === 'dock';
+  const intervalMs = staticDock ? 0 : environmentInterval;
   const caughtFish = game.phase === 'landing' || (game.phase === 'result' && game.outcome === 'caught') ? game.encounter : undefined;
   const battle = useFishBattle(game);
   useSceneParallax(sceneRef, reducedMotion, intervalMs, cameraDrift);
@@ -237,13 +241,26 @@ export default function FishingScene({ game, location, weather, reducedMotion, w
   const solarFrame = useSolarFrame(sceneRef);
   const skyEvents = useMemo(() => skyEventsAt(world, skyPreview), [world, skyPreview]);
   const morningFog = useMemo(() => lakeFogAt(world), [world]);
-  const fogDensity = Math.max(morningFog.density, weather === 'fog' ? weatherFogDensity(world) : 0);
-  const solarLight = useMemo(() => solarLightAt(world, location, solarFrame.width, solarFrame.height, skyEvents), [world, location, solarFrame.width, solarFrame.height, skyEvents]);
+  const fogDensity = Math.max(morningFog.density, !staticDock && weather === 'fog' ? weatherFogDensity(world) : 0);
+  const solarLight = useMemo(() => staticDock ? undefined : solarLightAt(world, location, solarFrame.width, solarFrame.height, skyEvents),
+    [staticDock, world, location, solarFrame.width, solarFrame.height, skyEvents]);
   useWeatherMotion(sceneRef, weatherLook.wind, reducedMotion, intervalMs);
-  const light = weatherLighting(world.hour, world.moonPhase, weather, weatherLook);
-  const lanternLit = useLayerPresence(light.nightAmount > 0, reducedMotion ? 0 : intervalMs ? environmentTransitionMs(intervalMs) : 8000);
-  useLanternLighting(sceneRef, lanternLit, seasonalManifest);
-  const moonlight = moonlightAt(world.hour, world.moonPhase, weatherLook.celestial);
+  const dark = world.hour < 6 || world.hour > 18;
+  const light = staticDock ? undefined : weatherLighting(world.hour, world.moonPhase, weather, weatherLook);
+  const nightAmount = light?.nightAmount ?? Number(dark);
+  const lanternLit = useLayerPresence(nightAmount > 0, reducedMotion || staticDock ? 0 : intervalMs ? environmentTransitionMs(intervalMs) : 8000);
+  const relightScenery = !staticDock && lanternLit;
+  useLanternLighting(sceneRef, relightScenery, seasonalManifest);
+  const moonlight = staticDock ? 0 : moonlightAt(world.hour, world.moonPhase, weatherLook.celestial);
+  const dimLight = light ? light.brightness < .8 : dark || world.period === 'dusk' || weatherLook.rain > 0;
+  const staticLighting = { '--lantern-strength': nightAmount, '--night-amount': nightAmount, '--celestial-opacity': weatherLook.celestial };
+  const sceneLighting = light && solarLight ? {
+    ...staticLighting, ...solarStyle(solarLight, weatherLook.celestial), ...anglerShadowStyle(world.hour, world.moonPhase, weatherLook.celestial),
+    '--time-brightness': light.brightness, '--time-saturation': light.saturation, '--time-tint': light.tint,
+    '--weather-brightness': weatherLook.brightness, '--weather-saturation': weatherLook.saturation,
+    '--weather-contrast': weatherLook.contrast, '--weather-veil': weatherLook.veil,
+    '--mountain-haze-opacity': Math.max(weatherLook.greyDeck, weatherLook.darkDeck, weatherLook.tower * .25),
+  } : staticLighting;
   const moon = celestialPosition(world.hour, true);
   const dockLayer = seasonalManifest.find(layer => (layer.id === 'dock' || layer.id==='cove-bank') && (!layer.spots || layer.spots.includes(location)));
   const shoreLayer = seasonalManifest.find(layer => ['cove-seat', 'birch-seat'].includes(layer.id));
@@ -259,39 +276,46 @@ export default function FishingScene({ game, location, weather, reducedMotion, w
     lastPhase.current = phase;
     return () => clearTimeout(timer);
   }, [phase, mappedAnimation]);
-  return <div ref={sceneRef} data-garden-day={plants?.calendar.seasonDate} data-garden-game-day={plants?.calendar.gameDay} data-plant-cycle={plants?.calendar.cycle} data-plant-generation-version={plants?.world.generationVersion} data-environment-render-ms={intervalMs} className={`f-scene ${intervalMs ? 'f-scene-stepped' : ''} f-spot-${location} f-climate-${weather} f-season-${world.season} f-period-${world.period} ${light.brightness < .8 ? 'f-dim-light' : ''} ${battle.struggling ? 'f-battle-danger' : ''} ${reducedMotion ? 'f-reduced-motion' : ''}`} style={{ ...solarStyle(solarLight, weatherLook.celestial), ...anglerShadowStyle(world.hour, world.moonPhase, weatherLook.celestial), '--time-brightness': light.brightness, '--time-saturation': light.saturation, '--time-tint': light.tint, '--night-amount': light.nightAmount, '--lantern-strength': light.nightAmount, '--weather-brightness': weatherLook.brightness, '--weather-saturation': weatherLook.saturation, '--weather-contrast': weatherLook.contrast, '--weather-veil': weatherLook.veil, '--celestial-opacity': weatherLook.celestial, '--mountain-haze-opacity': Math.max(weatherLook.greyDeck, weatherLook.darkDeck, weatherLook.tower * .25) } as CSSProperties} data-season={world.season} data-period={world.period} data-sailors-delight={!!skyEvents.sailorsDelight} role={onObserveButterfly||onObserveVisitor||onObserveBird?'group':'img'} aria-label={`Animated freshwater lake at ${LOCATIONS.find(spot => spot.id === location)?.spot ?? location}, ${SEASON_LABELS[world.season]}, ${PERIOD_LABELS[world.period]}, ${weather} weather`}>
-    <div className="f-scene-base" aria-hidden="true" /><CelestialSky world={world} background={sky?.src || ''} location={location} skyPreview={skyPreview} solarLight={solarLight} /><div className="f-sky-grain" />
+  return <div ref={sceneRef} data-garden-day={plants?.calendar.seasonDate} data-garden-game-day={plants?.calendar.gameDay} data-plant-cycle={plants?.calendar.cycle} data-plant-generation-version={plants?.world.generationVersion} data-environment-render-ms={intervalMs} className={`f-scene ${staticDock ? 'f-static-dock' : ''} ${intervalMs ? 'f-scene-stepped' : ''} f-spot-${location} f-climate-${weather} f-season-${world.season} f-period-${world.period} ${dimLight ? 'f-dim-light' : ''} ${battle.struggling ? 'f-battle-danger' : ''} ${reducedMotion ? 'f-reduced-motion' : ''}`} style={sceneLighting as CSSProperties} data-season={world.season} data-period={world.period} data-sailors-delight={!!skyEvents.sailorsDelight} role={onObserveButterfly||onObserveVisitor||onObserveBird?'group':'img'} aria-label={`Animated freshwater lake at ${LOCATIONS.find(spot => spot.id === location)?.spot ?? location}, ${SEASON_LABELS[world.season]}, ${PERIOD_LABELS[world.period]}, ${weather} weather`}>
+    {!staticDock && <div className="f-scene-base" aria-hidden="true" />}
+    <CelestialSky world={world} background={sky?.src || ''} location={location} skyPreview={skyPreview} solarLight={solarLight} dockSkyFrame={staticDock ? solarFrame : undefined} />
+    {!staticDock && <div className="f-sky-grain" />}
     {/* Surface pads clear the z=4 water veil, but precede the z=5 opaque bank. */}
     {location==='dock'&&plants&&<ShorePlants snapshot={plants}/>}
     {seasonalManifest.filter(l => !l.spots || l.spots.includes(location)).map(layer => {
-      if (layer.id === 'weather') return <WeatherSystem intervalMs={intervalMs} key={layer.id} weather={weather} visuals={weatherLook} location={location} reducedMotion={reducedMotion} />;
-      if (layer.id === 'clouds') return <CloudSystem intervalMs={intervalMs} key={layer.id} visuals={weatherLook} reducedMotion={reducedMotion} lightningPreview={lightningPreview} solarLight={solarLight} />;
-      if (layer.id === 'angler') return shoreLayer ? null : <CharacterAnimator key={layer.id} lanternLit={lanternLit} season={world.season} state={preview || animation} tipRef={tipRef} handRef={handRef} dockLayer={dockLayer} caughtFish={caughtFish} landingOriginRef={landingOriginRef} reducedMotion={reducedMotion} />;
+      if (layer.id === 'weather') return staticDock ? null : <WeatherSystem intervalMs={intervalMs} key={layer.id} weather={weather} visuals={weatherLook} location={location} reducedMotion={reducedMotion} />;
+      if (layer.id === 'clouds') return staticDock ? null : <CloudSystem intervalMs={intervalMs} key={layer.id} visuals={weatherLook} reducedMotion={reducedMotion} lightningPreview={lightningPreview} solarLight={solarLight} />;
+      if (layer.id === 'angler') return shoreLayer ? null : <CharacterAnimator key={layer.id} lanternLit={lanternLit} relightLantern={!staticDock} season={world.season} state={preview || animation} tipRef={tipRef} handRef={handRef} dockLayer={dockLayer} caughtFish={caughtFish} landingOriginRef={landingOriginRef} reducedMotion={reducedMotion} />;
       if (['birch-trunks', 'birch-right-plants'].includes(layer.id)) return null;
       if (['cove-seat', 'birch-seat'].includes(layer.id)) return <div key={layer.id} className="f-cove-ground-plane" style={shoreFrameStyle(location, layer.seat?.x ?? .29, layer.parallax) as CSSProperties}>
         {(location==='birch'||location==='cove')&&<ShoreShallows location={location} shoreSrc={layer.src}/>}
         {plants&&<ShorePlants snapshot={plants}/>}
-        {groundArt && <SceneLayer layer={groundArt} lanternLit={lanternLit} />}
+        {groundArt && <SceneLayer layer={groundArt} lanternLit={relightScenery} />}
         {hasAngler && <CharacterAnimator lanternLit={lanternLit} season={world.season} state={preview || animation} tipRef={tipRef} handRef={handRef} shoreLayer={layer} caughtFish={caughtFish} landingOriginRef={landingOriginRef} reducedMotion={reducedMotion} />}
-        {seasonalManifest.filter(art => ['birch-trunks', 'birch-right-plants'].includes(art.id)).map(art => <SceneLayer key={art.id} layer={art} lanternLit={lanternLit} />)}
+        {seasonalManifest.filter(art => ['birch-trunks', 'birch-right-plants'].includes(art.id)).map(art => <SceneLayer key={art.id} layer={art} lanternLit={relightScenery} />)}
       </div>;
       if (layer.id === 'water-interactions') return <FishingLine key={layer.id} checkPreview={checkPreview} game={game} tipRef={tipRef} handRef={handRef} landingOriginRef={landingOriginRef} reducedMotion={reducedMotion} {...battle} />;
-      if (layer.id === 'lake-background') return <LakeBackdrop key={layer.id} layer={layer} season={world.season} />;
-      if (layer.id === 'foreground-reeds') return <React.Fragment key={layer.id}><SceneLayer layer={layer} lanternLit={lanternLit}/><SceneLayer layer={{...layer,id:'foreground-reeds-right'}} lanternLit={lanternLit}/></React.Fragment>;
-      return <SceneLayer key={layer.id} layer={layer} lanternLit={lanternLit} />;
+      if (layer.id === 'lake-background') return staticDock
+        ? <StaticDockBackdrop key={layer.id} season={world.season} period={world.period} weather={weather}
+            aurora={dark && !!skyEvents.aurora} meteors={dark && !!skyEvents.meteors} sailorsDelight={!!skyEvents.sailorsDelight} lakeMist={morningFog.density > 0} />
+        : <LakeBackdrop key={layer.id} layer={layer} season={world.season} />;
+      if (layer.id === 'foreground-reeds') return <React.Fragment key={layer.id}><SceneLayer layer={layer} lanternLit={relightScenery}/><SceneLayer layer={{...layer,id:'foreground-reeds-right'}} lanternLit={relightScenery}/></React.Fragment>;
+      return <SceneLayer key={layer.id} layer={layer} lanternLit={relightScenery} />;
     })}
     {location === 'dock' && <DockShallows />}
     {plants&&<SeasonalFoliage sceneRef={sceneRef} snapshot={plants}/>}
     <TreeBirds sceneRef={sceneRef} location={location} reducedMotion={reducedMotion} soloPreview={wildlifePreview?.treeBirds} flockPreview={wildlifePreview?.treeFlock} flybyPreview={wildlifePreview?.treeFlyby} showMap={showTreeMap} onObserve={onObserveBird}/>
     {showTreeMap && <PlantMapOverlay sceneRef={sceneRef} location={location}/>}
-    <LakeFog active={fogDensity > 0} density={fogDensity} distanceHaze={weather === 'fog' ? 1 : .66} world={world} location={location} reducedMotion={reducedMotion} intervalMs={intervalMs} />
+    {!staticDock && <LakeFog active={fogDensity > 0} density={fogDensity} distanceHaze={weather === 'fog' ? 1 : .66} world={world} location={location} reducedMotion={reducedMotion} intervalMs={intervalMs} />}
     <ButterflyVisitors sceneRef={sceneRef} season={world.season} hour={world.hour} weather={weather} location={location} reducedMotion={reducedMotion} preview={butterflyPreview} onObserve={onObserveButterfly}/>
     <ButterflyVisitors family="odonates" sceneRef={sceneRef} season={world.season} hour={world.hour} weather={weather} location={location} reducedMotion={reducedMotion} preview={wildlifePreview?.odonates} onObserve={onObserveVisitor}/>
     {process.env.NODE_ENV==='development'&&<ControlledDragonfly sceneRef={sceneRef} spawn={wildlifePreview?.controlledDragonfly??0} reducedMotion={reducedMotion} location={location}/>}
     <SantaVisitor sceneRef={sceneRef} period={world.period} years={santaYears} preview={wildlifePreview?.santa} onObserve={onObserveVisitor} reducedMotion={reducedMotion}/>
     <LakeWildlife frame={solarFrame} location={location} audio={audio} sceneRef={sceneRef} season={world.season} weather={weather} reducedMotion={reducedMotion} preview={wildlifePreview} onSplash={audio?.play}/>
-    <div className="f-time-tint" /><div className="f-overcast-light" aria-hidden="true"/>
-    <div className="f-moonlight" data-testid="fishing-moonlight" data-moonlight-intensity={moonlight.toFixed(4)} aria-hidden="true" style={{ opacity: moonlight * .20, '--moonlight-x': `${moon.x}%`, '--moonlight-y': `${moon.y}%` } as CSSProperties} />
+    {!staticDock && <>
+      <div className="f-time-tint" /><div className="f-overcast-light" aria-hidden="true"/>
+      <div className="f-moonlight" data-testid="fishing-moonlight" data-moonlight-intensity={moonlight.toFixed(4)} aria-hidden="true" style={{ opacity: moonlight * .20, '--moonlight-x': `${moon.x}%`, '--moonlight-y': `${moon.y}%` } as CSSProperties} />
+    </>}
   </div>;
 }
 

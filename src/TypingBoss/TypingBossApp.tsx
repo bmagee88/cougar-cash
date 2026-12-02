@@ -20,7 +20,7 @@ import { initializeBalanced, proportionalPlayerPoint } from "./proportionalRules
 import { generateJoinName, shortJoinCode } from "./joinNames";
 import { VolcanicBackdrop, VolcanicForeground } from "./VolcanicScenery";
 import RotScenery from './RotScenery';
-import RotcapSprites from './RotcapSprites';
+import RotcapSprites, { rotcapPoint } from './RotcapSprites';
 import BattleCountdown,{useBattleCountdown} from "./BattleCountdown";
 import BattleStatus from './BattleStatus';
 import {BATTLE_WIDTH,BATTLE_HEIGHT,battleScale} from './battleLayout';
@@ -130,6 +130,7 @@ import { usePortraitProjectileLayout } from "./usePortraitProjectileLayout";
 import SleepStatus,{sleepPose} from './SleepStatus';
 import CombatCharacter, { useCombatAnimation, useCombatClock } from "./CombatCharacter";
 import { collectCombatAnimations, CombatAnimation, CombatAnimationEvent, NO_ANIMATION_EVENTS } from "./combatAnimation";
+import { isMeleeAttack } from "./meleeAnimation";
 const KrakenPreview = process.env.NODE_ENV === "development" ? React.lazy(() => import("./KrakenPreview")) : null;
 const AnimationPreview = React.lazy(() => import("./AnimationPreview"));
 const BattleLayoutPreview = process.env.NODE_ENV === 'development' ? React.lazy(()=>import('./BattleLayoutPreview')) : null;
@@ -940,10 +941,6 @@ function classIcon(classId: TypingBossClassId) {
   if (classId === "rogue") return <AutoFixHighIcon />;
   if (classId === "necromancer") return <FavoriteIcon />;
   return <BoltIcon />;
-}
-
-function PlayerCharacterSprite(props: { classId: TypingBossClassId; color: string; size?: number; highlight?: boolean; pose?: CombatAnimation; clock?: React.MutableRefObject<number>; inspectFrame?:number;kneeling?:boolean }) {
-  return <CombatCharacter {...props} />;
 }
 
 function playerHealthColor(hp:number,maxHp:number,defeated=false) {
@@ -2914,7 +2911,7 @@ export function BattleStatsModal({
                   </Typography>
                   <ClassMark classId={player.classId} size={34} />
                   <Box sx={{ minWidth: 0, flex: 1 }}>
-                    <Typography sx={{ fontWeight: 900 }}>{player.name}</Typography>
+                    <Typography sx={{ fontWeight: 900, overflowWrap: "anywhere" }}>{player.name}</Typography>
                     <Typography variant="caption" sx={{ color: "text.secondary" }}>
                       Dmg {combatNumber(player.totalDamage)} | Heal {combatNumber(player.totalHealing)} | Buff{" "}
                       {player.totalBuffs} | Revive {player.totalResurrections}
@@ -3052,7 +3049,7 @@ export function PlayerTypingBattle({ session, me, code, playerToken, active }: {
   const positions = useBattlePositions(session.players, arena.hostSpawns);
   const layout = usePortraitProjectileLayout(rootRef, sceneRef, profileRef, positions, arena.hostBossPoint, me.code, dragonRef);
   const ownProjectiles = useMemo(()=>session.projectiles.filter(shot=>shot.source===me.code || shot.target===me.code),[session.projectiles,me.code]);
-  const personalAnimations=useMemo(()=>collectCombatAnimations(ownProjectiles),[ownProjectiles]);
+  const personalAnimations=useMemo(()=>collectCombatAnimations(ownProjectiles,new Map([[me.code,me.classId]])),[ownProjectiles,me.code,me.classId]);
   const ending=useDragonEnding(session);
   const events=personalAnimations.get(me.code) || NO_ANIMATION_EVENTS;
   const dragonEvents=personalAnimations.get('boss') || NO_ANIMATION_EVENTS;
@@ -3082,13 +3079,16 @@ export function BattleScene({ session, ownCode, sceneRef }: {
   const arena = arenaForBoss(session.boss.id);
   const bossPoint = arena.hostBossPoint;
   const wideBoss=useMediaQuery('(min-width:900px)');
-  const impactPoint=session.mode==='proportional'?bossEvolutionImpactPoint(session.boss,bossPoint,wideBoss,BATTLE_HEIGHT):bossPoint;
+  const {id:bossId,formStage}=session.boss;
+  const impactPoint=useMemo(()=>session.mode==='proportional'?bossEvolutionImpactPoint({id:bossId,formStage},bossPoint,wideBoss,BATTLE_HEIGHT):bossPoint,
+    [session.mode,bossId,formStage,bossPoint,wideBoss]);
   const clock = useCombatClock(session.serverNow);
   const quiet=false;
   const ending = useDragonEnding(session);
   const finisherAt = ending.ending?.kind==='blast' ? ending.ending.at : undefined;
   const victoryColor = useBossVictoryColor(session);
-  const animations = useMemo(() => quiet ? new Map<string,CombatAnimationEvent[]>() : collectCombatAnimations(session.projectiles), [session.projectiles,quiet]);
+  const playerClasses=useMemo(()=>new Map(session.players.map(player=>[player.code,player.classId])),[session.players]);
+  const animations = useMemo(() => quiet ? new Map<string,CombatAnimationEvent[]>() : collectCombatAnimations(session.projectiles,playerClasses), [session.projectiles,playerClasses,quiet]);
   const basePositions = useBattlePositions(session.players, arena.hostSpawns, session.mode === 'proportional');
   const positions=useMemo(()=>session.mode==='proportional'?new Map([...basePositions].map(([id,p])=>[id,{x:p.x-(session.boss.id==='kraken'?3.5:0),y:session.boss.id==='kraken'?64+(p.y-60)*.65:58+(p.y-60)*1.25}])):basePositions,[basePositions,session.boss.id,session.mode]);
   const stageRef=useRef<HTMLDivElement>(null),[stageWidth,setStageWidth]=useState(BATTLE_WIDTH),[stageHeight,setStageHeight]=useState(BATTLE_HEIGHT);
@@ -3104,6 +3104,9 @@ export function BattleScene({ session, ownCode, sceneRef }: {
   },[]);
   const worldScale=battleScale(stageWidth,stageHeight);
   const proportional=session.mode==='proportional';
+  const sceneWidth=proportional?BATTLE_WIDTH:stageWidth;
+  const sceneHeight=proportional?BATTLE_HEIGHT:stageHeight;
+  const rotcapOrigin=session.boss.id==='ladyOfRot'?bossPoint:undefined;
   const consumedSeconds=useBattleCountdown(session.status==='active'?session.players.find(p=>p.code===ownCode)?.consumedUntil:null,session.serverNow);
   const density = session.players.length > 20 && !quiet ? "minimal" : session.players.length > 10 ? "compact" : "normal";
 
@@ -3129,6 +3132,11 @@ export function BattleScene({ session, ownCode, sceneRef }: {
             teamMode={session.teamMode}
             quiet={quiet}
             point={positions.get(player.code) || { x: 50, y: 80 }}
+            positions={positions}
+            bossPoint={impactPoint}
+            rotcapOrigin={rotcapOrigin}
+            sceneWidth={sceneWidth}
+            sceneHeight={sceneHeight}
             compact={session.mode === "proportional" || session.players.length > 6}
             proportional={session.mode === "proportional"}
             density={density}
@@ -3139,7 +3147,7 @@ export function BattleScene({ session, ownCode, sceneRef }: {
           />
         ))}
         {!quiet && <ProjectileLayer projectiles={session.projectiles} positions={positions} bossPoint={impactPoint} players={session.players} serverNow={session.serverNow}
-          rotcapOrigin={session.boss.id==='ladyOfRot' ? bossPoint : undefined}/>}
+          rotcapOrigin={rotcapOrigin}/>}
         {finisherAt!==undefined && ending.playing && <DragonVictoryBlast at={finisherAt} now={ending.now} bossPoint={impactPoint}/>}
       </BattlefieldShell>
       </Box>
@@ -3324,6 +3332,11 @@ const PlayerNode = React.memo(function PlayerNode({
   teamMode=false,
   player,
   point,
+  positions,
+  bossPoint,
+  rotcapOrigin,
+  sceneWidth,
+  sceneHeight,
   compact = false,
   quiet = false,
   highlight = false,
@@ -3338,6 +3351,11 @@ const PlayerNode = React.memo(function PlayerNode({
   teamMode?: boolean;
   player: TypingBossPlayer;
   point: Point;
+  positions: ReadonlyMap<string, Point>;
+  bossPoint: Point;
+  rotcapOrigin?: Point;
+  sceneWidth: number;
+  sceneHeight: number;
   compact?: boolean;
   quiet?:boolean;
   highlight?: boolean;
@@ -3353,19 +3371,51 @@ const PlayerNode = React.memo(function PlayerNode({
   const prone=!victoryPose && !defeatPose && player.proneUntil && player.proneUntil>Date.now()+clock.current;
   const formation = proportional && compact;
   const width = formation ? "5.8%" : compact ? 132 : 170;
+  const nameRef = useRef<HTMLParagraphElement>(null);
+  const nameLineHeight = 1.1;
+  React.useLayoutEffect(() => {
+    const label = nameRef.current;
+    if (!formation || !label) return;
+    // The Kraken's rows are the tightest. Fit the full name in two lines so
+    // it stays above the next row's label without moving the actor's slot.
+    label.style.removeProperty("font-size");
+    if (player.name.includes(" ")) label.style.overflowWrap = "normal";
+    for (let size = 12; size > 5 && (label.offsetHeight > 2 * size * nameLineHeight + 1 || label.scrollWidth > label.clientWidth);) {
+      size -= 1;
+      if (size === 8) label.style.removeProperty("overflow-wrap");
+      label.style.fontSize = `${size}px`;
+    }
+    label.style.removeProperty("overflow-wrap");
+  }, [formation, player.name]);
   const defense = defensePercentForPlayer(player);
   const attack = attackStrengthForPlayer(player);
   const combatPose = useCombatAnimation(quiet || player.timedOut ? NO_ANIMATION_EVENTS : events, player.defeated && !player.timedOut, clock);
-  const pose = defeatPose || victoryPose || (!victoryAt?sleepPose(player):undefined) || combatPose;
+  const finishingAttack = combatPose.melee && victoryAt!==undefined && combatPose.melee.impactAt<=victoryAt;
+  const pose = defeatPose || (finishingAttack ? combatPose : victoryPose) || (!victoryAt?sleepPose(player):undefined) || combatPose;
+  const guardSlot = pose.melee?.rotcapGuardSlot;
+  const guardPoint = rotcapOrigin && guardSlot!==undefined ? rotcapPoint(rotcapOrigin,guardSlot) : undefined;
+  const target = !pose.melee || consumed || prone ? undefined : pose.melee.target === "boss"
+    ? guardPoint || bossPoint
+    : positions.get(pose.melee.target);
+  let meleeTravel: Point | undefined;
+  if (target) {
+    const dx = (target.x-point.x)*sceneWidth/100;
+    const clearance = Math.min(Math.abs(dx)*.55, guardPoint ? 30 : 65);
+    meleeTravel = {
+      x: dx - Math.sign(dx)*clearance,
+      y: (target.y-point.y)*sceneHeight/100 + (guardPoint ? 12 : 26),
+    };
+  }
   return (
     <Box
       sx={{
         position: "absolute",
         left: `${point.x}%`,
-        top: `${point.y}%`,
-        transform: "translate(-50%, -50%)",
+        top: formation ? `calc(${point.y}% - 44px)` : `${point.y}%`,
+        marginLeft: formation ? "-2.9%" : undefined,
+        transform: formation ? undefined : "translate(-50%, -50%)",
         width,
-        zIndex: 5,
+        zIndex: formation ? undefined : meleeTravel ? 7 : 5,
       }}
     >
       <Stack className={defeatPose?'dragon-finishing-party':consumed && !victoryPose?'wyrm-consumed-actor':spatOut && !victoryPose?'wyrm-spat-out':undefined} direction="column" spacing={0.5} alignItems="center" sx={player.timedOut?{animation:'tb-retreat 900ms ease-in forwards','@keyframes tb-retreat':{'0%':{transform:'translateX(0)',opacity:1},'100%':{transform:'translateX(-1200px)',opacity:0,visibility:'hidden'}}}:undefined}>
@@ -3374,6 +3424,7 @@ const PlayerNode = React.memo(function PlayerNode({
           spacing={0.5}
           alignItems="center"
           justifyContent="center"
+          sx={formation ? { position: "relative", zIndex: meleeTravel ? 7 : 5 } : undefined}
         >
           <Box data-prone={Boolean(prone)} className={promotionVisualClass(player)} sx={{ position: "relative", flexShrink: 0 }}>
           <RecoveryBar player={player} clock={clock}/>
@@ -3386,7 +3437,7 @@ const PlayerNode = React.memo(function PlayerNode({
             </svg>
           </Box>}
           {teamMode && <SummonParty summons={player.summons} clock={clock} defeatPose={defeatPose} victoryAt={victoryAt}/>}
-          <PlayerCharacterSprite
+          <CombatCharacter
             kneeling={Boolean(teamMode && (player.secondWindWordsRemaining || 0)>0)}
             classId={player.classId}
             color={highlight ? "#67e8f9" : player.color}
@@ -3395,6 +3446,7 @@ const PlayerNode = React.memo(function PlayerNode({
             inspectFrame={quiet ? (player.defeated && !player.timedOut ? 5 : 0) : undefined}
             pose={pose}
             clock={clock}
+            meleeTravel={meleeTravel}
           />
           </Box>
           {!proportional && density === "normal" && <Stack spacing={0.35}>
@@ -3452,15 +3504,17 @@ const PlayerNode = React.memo(function PlayerNode({
             )}
           </Stack>}
         </Stack>
-        {(proportional || density !== "minimal") && <Box sx={{ width: proportional ? "100%" : quiet && density === "compact" ? 32 : density === "compact" ? "65%" : "100%", minWidth:0, flexShrink: 0, textAlign: "center",pt:teamMode && player.summons?.length?3:0 }}>
+        {(proportional || density !== "minimal") && <Box sx={{ width: proportional ? "100%" : quiet && density === "compact" ? 32 : density === "compact" ? "65%" : "100%", minWidth:0, flexShrink: 0, textAlign: "center",pt:teamMode && player.summons?.length?3:0,
+          position: formation ? "relative" : undefined, zIndex: formation ? 6 : undefined }}>
           {(proportional || density === "normal") && <Typography
+            ref={nameRef}
             sx={{
               fontWeight: 950,
-              fontSize: formation ? 12 : compact ? 12 : 14,
-              lineHeight: formation ? 1.2 : undefined,
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
+              fontSize: compact ? 12 : 14,
+              lineHeight: formation ? nameLineHeight : undefined,
+              color: "#f8fafc",
+              overflowWrap: "anywhere",
+              textWrap: "balance",
               textShadow: "0 2px 3px #000, 0 0 6px #000",
             }}
             title={player.name}
@@ -3501,10 +3555,11 @@ function ProjectileLayer({ projectiles, positions, bossPoint, players, serverNow
   return <>{projectiles.map(projectile => {
     const { from, to, targetOffscreen } = projectileEndpoints(projectile, positions, bossPoint, rotcapOrigin);
     const intercepted=projectile.rotcapGuardSlot!==undefined;
+    const melee=isMeleeAttack(projectile,playerByCode.get(projectile.source)?.classId);
     return <ProjectileMotion key={projectile.id} projectile={projectile} from={from} to={to}
-      art={projectileArtFor(projectile, playerByCode)} serverOffset={offset.current}
+      art={melee ? null : projectileArtFor(projectile, playerByCode)} serverOffset={offset.current}
       targetOffscreen={targetOffscreen}
-      showFlight={!personal || !intercepted}
+      showFlight={!melee && (!personal || !intercepted)}
       showRotcapImpact={!personal && Boolean(rotcapOrigin)}
       hitPoint={intercepted ? bossPoint : !personal && serverNow && players.length > 1 && projectile.target === "boss" ? from : undefined}
       labelOffset={personal ? 0 : serverNow && players.length > 1 ? projectile.target === "boss" ? -5 : 4 : 0} />;

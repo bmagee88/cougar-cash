@@ -23,6 +23,27 @@
   83.333333%,100% { background-position-x:100%; transform:translateX(var(--frame-x-5,0%)); }
 }
 .actor-body-strongAttack { animation:actor-power-lunge var(--pose-ms) ease-out both; }
+.actor-body.actor-melee-travel {
+  animation:actor-melee-approach var(--melee-approach) linear both, actor-melee-return var(--melee-return) linear forwards;
+}
+@keyframes actor-melee-approach {
+  0% { transform:none; }
+  10% { transform:translateY(3px) scaleY(.92); animation-timing-function:ease-out; }
+  44% {
+    transform:translate(calc(var(--melee-x) * .55), calc(var(--melee-y) * .55 - var(--melee-lift))) rotate(var(--melee-lean));
+    animation-timing-function:ease-in;
+  }
+  76% { transform:translate(calc(var(--melee-x) * .98), var(--melee-y)) scaleY(.95); animation-timing-function:ease-out; }
+  100% { transform:translate(var(--melee-x), var(--melee-y)); }
+}
+@keyframes actor-melee-return {
+  0%, 22% { transform:translate(var(--melee-x), var(--melee-y)); animation-timing-function:ease-out; }
+  62% {
+    transform:translate(calc(var(--melee-x) * .48), calc(var(--melee-y) * .48 - var(--melee-lift) * .85)) rotate(calc(-1 * var(--melee-lean)));
+    animation-timing-function:ease-in;
+  }
+  100% { transform:none; }
+}
 .actor-body-healCast, .actor-body-selfHeal, .actor-body-reviveCast { animation:actor-cast-glow var(--pose-ms) ease-out both; }
 .actor-body-shieldCast, .actor-body-buffCast, .actor-body-block, .actor-body-shielded, .actor-body-buffed { animation:actor-shield-glow var(--pose-ms) ease-out both; }
 .actor-body-dodge { animation:actor-dodge-glow var(--pose-ms) ease-out both; }
