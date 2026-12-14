@@ -791,7 +791,7 @@
   .mm-app .mm-toolbar .mm-load { padding-inline: 4px; }
 }
 
-/* Keep the palette local to Mutimatch, including its native dialogs. */
+/* Keep the palette local to Multimatch, including its native dialogs. */
 .mm-app[data-dark=true] {
   color-scheme: dark;
   --mm-ink: #f4f2ff;

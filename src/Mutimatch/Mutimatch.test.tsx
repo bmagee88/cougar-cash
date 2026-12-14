@@ -2,7 +2,7 @@ import React from "react";
 import { webcrypto } from "crypto";
 import { TextDecoder, TextEncoder } from "util";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import Mutimatch from "./Mutimatch";
+import Multimatch from "./Mutimatch";
 import * as teacherKey from "./teacherKey";
 import { aiTemplate, encodeActivity, readActivity, readDraft } from "./mmFile";
 import { isMythic, refreshWeeks, loadRecords, scoreTicks, recordScore, weekOf, currentStreak, newProgress, shuffled, activityId, storageKey } from "./progress";
@@ -76,6 +76,23 @@ const word = "Microsoft Word";
 const excel = "Microsoft Excel";
 const chrome = "Google Chrome";
 
+function chooseKey() {
+  fireEvent.change(screen.getByLabelText("Teacher key file"), {
+    target: { files: [new File([new Uint8Array(32)], "Teacher.mmkey")] },
+  });
+}
+
+async function openCreator() {
+  click("Teacher edit");
+  const verify = jest.spyOn(teacherKey, "verifyTeacherKey").mockResolvedValue(true);
+  try {
+    chooseKey();
+    await screen.findByRole("dialog", { name: "Create activity" });
+  } finally {
+    verify.mockRestore();
+  }
+}
+
 function place(name: string, ...items: string[]) {
   for (const item of items) {
     click(item);
@@ -97,7 +114,7 @@ test("a reload reshuffles the sample and encrypted activity while keeping their 
   Object.defineProperty(performance, "getEntriesByType", { configurable: true, value: () => [{ type: "reload" }] });
   sessionStorage.clear();
   try {
-    const first = render(<Mutimatch />);
+    const first = render(<Multimatch />);
     click("Try sample MM");
     const sampleBank = bank(), sampleBuckets = names();
     expect(sampleBank).not.toEqual(fileTypes.bank);
@@ -105,12 +122,12 @@ test("a reload reshuffles the sample and encrypted activity while keeping their 
     place(excel, ".csv", ".txt", ".xlsx");
     click("Submit");
     first.unmount();
-    const second = render(<Mutimatch />);
+    const second = render(<Multimatch />);
     expect(bank()).not.toEqual(sampleBank);
     expect(names()).not.toEqual(sampleBuckets);
     expect(screen.getByRole("img", { name: /Last five scores.*1 of 3$/ })).toBeVisible();
     const file = new File([await encodeActivity(lesson)], "weather.mm");
-    fireEvent.change(screen.getByLabelText("Mutimatch file"), { target: { files: [file] } });
+    fireEvent.change(screen.getByLabelText("Multimatch file"), { target: { files: [file] } });
     await screen.findByRole("heading", { name: lesson.title });
     const lessonBank = bank(), lessonBuckets = names();
     expect(lessonBank).not.toEqual(lesson.bank);
@@ -120,14 +137,14 @@ test("a reload reshuffles the sample and encrypted activity while keeping their 
     click("Submit");
     await waitFor(() => expect(sessionStorage.getItem("mutimatch.active")?.length).toBeGreaterThan(10));
     second.unmount();
-    render(<Mutimatch />);
+    render(<Multimatch />);
     await screen.findByRole("heading", { name: lesson.title });
     expect(bank()).not.toEqual(lessonBank);
     expect(names()).not.toEqual(lessonBuckets);
     expect(bucket("Rain").getByText("heavy rain")).toBeVisible();
     expect(bucket("Snow").getByText("wet snow")).toBeVisible();
     expect(screen.getByRole("img", { name: /Last five scores.*2 of 3$/ })).toBeVisible();
-    click("Mutimatch home");
+    click("Multimatch home");
     expect(sessionStorage.getItem("mutimatch.active")).toBeNull();
   } finally {
     sessionStorage.clear();
@@ -137,7 +154,7 @@ test("a reload reshuffles the sample and encrypted activity while keeping their 
 });
 
 test("theme follows the player through an activity and persists across reloads", () => {
-  const view = render(<Mutimatch />);
+  const view = render(<Multimatch />);
   click("Switch to dark mode");
   click("Try sample MM");
   place(word, ".txt");
@@ -146,14 +163,14 @@ test("theme follows the player through an activity and persists across reloads",
   expect(bucket(word).getByText(".txt")).toBeVisible();
   click("Switch to dark mode");
   view.unmount();
-  render(<Mutimatch />);
+  render(<Multimatch />);
   expect(button("Switch to light mode")).toBeVisible();
   click("Switch to light mode");
   expect(screen.getByRole("banner").closest(".mm-app")).toHaveAttribute("data-dark", "false");
 });
 
 test("bucket highlights follow placements and clear on click away", () => {
-  render(<Mutimatch />);
+  render(<Multimatch />);
   click("Try sample MM");
   place(word, ".txt", ".docx");
   place(chrome, ".txt");
@@ -168,7 +185,7 @@ test("bucket highlights follow placements and clear on click away", () => {
 });
 
 test("reuses bank items across programs, prevents duplicates and removes one copy at a time", () => {
-  render(<Mutimatch />);
+  render(<Multimatch />);
   expect(screen.queryByText("Microsoft Word")).not.toBeInTheDocument();
   click("Try sample MM");
   checkStats();
@@ -188,7 +205,7 @@ test("reuses bank items across programs, prevents duplicates and removes one cop
 });
 
 test("marks individual matches, scores only complete buckets and carries points through retries", () => {
-  render(<Mutimatch />);
+  render(<Multimatch />);
   click("Try sample MM");
   place(excel, ".csv", ".txt", ".xlsx");
   place(word, ".pdf", ".txt", ".docx", ".rtf", ".xlsx");
@@ -220,7 +237,7 @@ test("marks individual matches, scores only complete buckets and carries points 
 });
 
 test("unlimited retries shuffle both lists and only mark answers on submit", () => {
-  render(<Mutimatch />);
+  render(<Multimatch />);
   click("Try sample MM");
   const bank = () => bucket("Word bank").getAllByRole("button").map(b => b.textContent);
   const names = () => screen.getAllByRole("heading").slice(2).map(h => h.textContent);
@@ -238,10 +255,32 @@ test("unlimited retries shuffle both lists and only mark answers on submit", () 
     "Last five scores, oldest first. 0 of 3, 0 of 3, 0 of 3, 0 of 3, 0 of 3");
 });
 
-test("creates an activity from phrases and validates its answer key", () => {
+test("home and sample require a teacher key before showing any creation tools", async () => {
+  render(<Multimatch />);
+  for (const sample of [false, true]) {
+    if (sample) click("Try sample MM");
+    expect(screen.queryByRole("button", { name: "Create activity" })).toBeNull();
+    click("Teacher edit");
+    chooseKey();
+    expect(await screen.findByRole("alert")).toHaveTextContent("did not match");
+    expect(screen.queryByLabelText("Activity title")).toBeNull();
+    expect(screen.queryByLabelText("AI activity file")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Save .mm" })).toBeNull();
+    click("Cancel");
+    await openCreator();
+    click("Close");
+    click("Teacher edit");
+    expect(screen.getByLabelText("Teacher key file")).toBeInTheDocument();
+    click("Cancel");
+  }
+  place(word, ".txt");
+  expect(bucket(word).getByText(".txt")).toBeVisible();
+});
+
+test("creates an activity from phrases and validates its answer key", async () => {
   Object.assign(process.env, { NODE_ENV: "production" });
-  render(<Mutimatch />);
-  click("Create activity");
+  render(<Multimatch />);
+  await openCreator();
   const fill = (name: string, value: string) => fireEvent.change(screen.getByRole("textbox", { name }), { target: { value } });
   fill("Item 1", "red apple");
   fill("Item 2", "pear");
@@ -266,8 +305,8 @@ test("creates an activity from phrases and validates its answer key", () => {
 test("copies a prompt requesting a downloadable .mma with a working three-bucket example", async () => {
   const writeText = jest.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error("Blocked"));
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
-  render(<Mutimatch />);
-  click("Create activity");
+  render(<Multimatch />);
+  await openCreator();
   click("Copy AI template");
   expect(await screen.findByText(/Copied!/)).toBeVisible();
   expect(writeText).toHaveBeenCalledWith(aiTemplate);
@@ -290,8 +329,8 @@ test("copies a prompt requesting a downloadable .mma with a working three-bucket
 });
 
 test("shows only correctly placed explanations after two seconds of review hover", async () => {
-  render(<Mutimatch />);
-  click("Create activity");
+  render(<Multimatch />);
+  await openCreator();
   const example = aiTemplate.slice(aiTemplate.indexOf("{"), aiTemplate.lastIndexOf("}") + 1);
   fireEvent.change(screen.getByLabelText("AI activity file"), { target: { files: [new File([example], "numbers.mma")] } });
   await screen.findByText(/Activity loaded/);
@@ -327,8 +366,8 @@ test("shows only correctly placed explanations after two seconds of review hover
 });
 
 test("loads an AI draft into the editor for review and plays the edited activity", async () => {
-  render(<Mutimatch />);
-  click("Create activity");
+  render(<Multimatch />);
+  await openCreator();
   const picker = screen.getByLabelText("AI activity file");
   expect(picker).toHaveAttribute("accept", ".mma");
   const file = new File([JSON.stringify(lesson)], "activity.MMA");
@@ -352,8 +391,8 @@ test("loads an AI draft into the editor for review and plays the edited activity
 });
 
 test("rejects invalid .mma drafts without replacing the teacher's work", async () => {
-  render(<Mutimatch />);
-  click("Create activity");
+  render(<Multimatch />);
+  await openCreator();
   const title = screen.getByRole("textbox", { name: "Activity title" });
   fireEvent.change(title, { target: { value: "Keep this draft" } });
   const picker = screen.getByLabelText("AI activity file");
@@ -368,10 +407,10 @@ test("rejects invalid .mma drafts without replacing the teacher's work", async (
 
 test("keeps progress on a failed import, opens a dropped file, then saves and reloads edits", async () => {
   Object.assign(process.env, { NODE_ENV: "development" });
-  render(<Mutimatch />);
+  render(<Multimatch />);
   click("Try sample MM");
   place(word, ".docx");
-  const picker = screen.getByLabelText("Mutimatch file");
+  const picker = screen.getByLabelText("Multimatch file");
   fireEvent.change(picker, { target: { files: [new File(["bad"], "bad.mm")] } });
   expect(await screen.findByRole("alert")).toHaveTextContent("damaged");
   expect(bucket(word).getByText(".docx")).toBeVisible();
@@ -379,8 +418,6 @@ test("keeps progress on a failed import, opens a dropped file, then saves and re
   fireEvent.drop(screen.getByRole("main"), { dataTransfer: { files: [file] } });
   expect(await screen.findByRole("heading", { name: lesson.title })).toBeVisible();
   checkStats();
-  const keyInput = () => screen.getByLabelText("Teacher key file");
-  const chooseKey = () => fireEvent.change(keyInput(), { target: { files: [new File([new Uint8Array(32)], "Teacher.mmkey")] } });
   click("Teacher edit");
   chooseKey();
   expect(await screen.findByRole("alert")).toHaveTextContent("did not match");
@@ -412,7 +449,7 @@ test("keeps progress on a failed import, opens a dropped file, then saves and re
     expect(download.mock.instances[0].download).toBe("Weather.mm");
     expect((await readActivity(new File([blob], "Weather.mm"))).uuid).toBe((await readActivity(file)).uuid);
     click("Close");
-    fireEvent.change(screen.getByLabelText("Mutimatch file"), { target: { files: [new File([blob], "Weather.mm")] } });
+    fireEvent.change(screen.getByLabelText("Multimatch file"), { target: { files: [new File([blob], "Weather.mm")] } });
     expect(await screen.findByRole("heading", { name: "Weather" })).toBeVisible();
     place("Rain", "heavy rain");
     place("Precipitation", "heavy rain", "wet snow");
@@ -425,8 +462,8 @@ test("keeps progress on a failed import, opens a dropped file, then saves and re
 });
 
 test("supports two to ten buckets in the editor and files", async () => {
-  render(<Mutimatch />);
-  click("Create activity");
+  render(<Multimatch />);
+  await openCreator();
   click("Delete bucket 2");
   expect(button("Delete bucket 2")).toBeDisabled();
   for (let i = 2; i < 10; i++) click("Add bucket");
@@ -446,17 +483,17 @@ test("a single perfect submission saves the next level before the player clicks 
   const tiny = { title: "Tiny", bank: ["both"], buckets: ["A","B"].map(name => ({ name, answers: ["both"] })) };
   const file = new File([await encodeActivity(tiny)], "tiny.mm");
   async function open() {
-    fireEvent.change(screen.getByLabelText("Mutimatch file"), { target: { files: [file] } });
+    fireEvent.change(screen.getByLabelText("Multimatch file"), { target: { files: [file] } });
     await screen.findByRole("heading", { name: "Tiny" });
   }
-  const view = render(<Mutimatch />);
+  const view = render(<Multimatch />);
   await open();
   place("A", "both");
   place("B", "both");
   click("Submit");
   expect(button("Next level 2")).toBeEnabled();
   view.unmount();
-  render(<Mutimatch />);
+  render(<Multimatch />);
   await open();
   expect(screen.getByText(/Level 2/)).toBeVisible();
   place("A", "both");
@@ -504,8 +541,8 @@ test("word bank hints and retry behavior follow the level", async () => {
   const id = activityId(await readActivity(file));
   for (const level of [2, 3, 4, 5, 6]) {
     localStorage.setItem(storageKey, JSON.stringify({ [id]: { ...newProgress(lesson), level } }));
-    const view = render(<Mutimatch />);
-    fireEvent.change(screen.getByLabelText("Mutimatch file"), { target: { files: [file] } });
+    const view = render(<Multimatch />);
+    fireEvent.change(screen.getByLabelText("Multimatch file"), { target: { files: [file] } });
     await screen.findByRole("heading", { name: lesson.title });
     place("Rain", "heavy rain");
     place("Snow", "heavy rain");
@@ -527,9 +564,9 @@ test("word bank hints and retry behavior follow the level", async () => {
 test("re-upload preserves placements, graded results and retry locks without recording extra attempts", async () => {
   const bytes = await encodeActivity(lesson);
   function upload(name: string) {
-    fireEvent.change(screen.getByLabelText("Mutimatch file"), { target: { files: [new File([bytes], name)] } });
+    fireEvent.change(screen.getByLabelText("Multimatch file"), { target: { files: [new File([bytes], name)] } });
   }
-  const view = render(<Mutimatch />);
+  const view = render(<Multimatch />);
   upload("first.mm");
   await screen.findByRole("heading", { name: lesson.title });
   place("Rain", "heavy rain");
@@ -538,13 +575,13 @@ test("re-upload preserves placements, graded results and retry locks without rec
   expect(bucket("Rain").getByText("heavy rain")).toBeVisible();
   click("Submit");
   view.unmount();
-  render(<Mutimatch />);
+  render(<Multimatch />);
   upload("renamed.mm");
   await screen.findByRole("button", { name: "Try again" });
   checkStats(1);
   click("Try again");
   place("Snow", "wet snow");
-  click("Mutimatch home");
+  click("Multimatch home");
   upload("again.mm");
   await screen.findByRole("heading", { name: lesson.title });
   expect(bucket("Rain").getByText("heavy rain")).toBeDisabled();
@@ -560,15 +597,15 @@ test("an older encrypted file gets a stable UUID and keeps its pre-UUID record",
   const oldKey = activityId({ ...activity, uuid: undefined });
   const saved = recordScore(newProgress(activity), 2);
   localStorage.setItem(storageKey, JSON.stringify({ [oldKey]: saved }));
-  render(<Mutimatch />);
-  fireEvent.change(screen.getByLabelText("Mutimatch file"), { target: { files: [file] } });
+  render(<Multimatch />);
+  fireEvent.change(screen.getByLabelText("Multimatch file"), { target: { files: [file] } });
   await screen.findByRole("heading", { name: "Old lesson" });
   expect(screen.getByText(/Level 2/)).toBeVisible();
   expect(Object.keys(loadRecords())).toEqual([activityId(activity)]);
 });
 
 test("records show saved progress and return to the same board", async () => {
-  render(<Mutimatch />);
+  render(<Multimatch />);
   click("Try sample MM");
   place(excel, ".csv", ".xlsx", ".txt");
   click("Submit");
@@ -582,9 +619,9 @@ test("records show saved progress and return to the same board", async () => {
   checkStats(1);
 });
 
-test("editing, inserting and removing rows and deleting a middle bucket preserve remaining matches", () => {
-  render(<Mutimatch />);
-  click("Create activity");
+test("editing, inserting and removing rows and deleting a middle bucket preserve remaining matches", async () => {
+  render(<Multimatch />);
+  await openCreator();
   const fill = (name: string, value: string) => fireEvent.change(screen.getByRole("textbox", { name }), { target: { value } });
   fill("Bucket 1", "Fruit");
   fill("Bucket 2", "Unused");
@@ -686,7 +723,7 @@ test("history starts with each activity's latest submission and dates the gaps b
   const first = recordScore(newProgress(fileTypes), 3, now - 2);
   const latest = recordScore(recordScore(first, 3, now), 3, now);
   localStorage.setItem(storageKey, JSON.stringify({ "mm-old": older, "mm-new": latest }));
-  render(<Mutimatch />);
+  render(<Multimatch />);
   fireEvent.click(screen.getByRole("link", { name: "Records" }));
   await screen.findByRole("heading", { name: "Records" });
   const slots = (title: string) => within(screen.getByText(title).closest("section")).getAllByRole("button", { name: /Week of/ });
@@ -708,12 +745,12 @@ test("a saved Mythic Rare score moves from the board to Records on Monday", asyn
   const sample = { ...newProgress(fileTypes), level: 6, history: [3, 3, 3, 3, 3], stars: 6, historyWeek: weekOf() };
   const key = activityId(fileTypes);
   localStorage.setItem(storageKey, JSON.stringify({ [key]: sample }));
-  const view = render(<Mutimatch />);
+  const view = render(<Multimatch />);
   click("Try sample MM");
   expect(screen.getByText("6/6")).toHaveAttribute("data-mythic", "true");
   view.unmount();
   localStorage.setItem(storageKey, JSON.stringify({ [key]: { ...sample, historyWeek: weekOf() - 1 } }));
-  render(<Mutimatch />);
+  render(<Multimatch />);
   click("Try sample MM");
   expect(screen.getByText("0/6")).toHaveAttribute("data-mythic", "false");
   expect(loadRecords()[key].history).toEqual([0]);

@@ -50,7 +50,7 @@ export function HowToPlay({ close, files }: { close: () => void; files: boolean 
       <p>Each Monday, Records saves one star for the week. Complete a level for yellow, complete Level {levels.length} for orange, or finish with five perfect scores in a row for Mythic Rare purple.</p>
       <p>Start each week at Level 1 with a score of zero. Complete the same activity perfectly each week to grow your 🔥 streak.</p>
       {files && <p>Use the standard desktop Open command. Word can convert a PDF when opening it. Inserting a picture or importing data into an existing document doesn’t count.</p>}
-      <p>Use <b>Load .mm</b> or drop the file onto the board to resume this week’s progress in this browser. Teachers can choose <b>Teacher edit</b> and select their private key file to edit an existing activity.</p>
+      <p>Use <b>Load .mm</b> or drop the file onto the board to resume this week’s progress in this browser. Teachers can choose <b>Teacher edit</b> and select their private key file to create or edit an activity.</p>
       <button className="mm-primary" onClick={close}>Got it</button>
     </Dialog>
   );
@@ -87,7 +87,7 @@ export function TeacherAccess({ close, unlock }: { close: () => void; unlock: ()
 
   return (
     <Dialog title="Teacher edit" close={close} dismissOutside>
-      <p>Select your private <b>.mmkey</b> file to edit this activity. The key stays on this device. Closing the editor locks it again.</p>
+      <p>Select your private <b>.mmkey</b> file to create or edit an activity. The key stays on this device. Closing the editor locks it again.</p>
       <input hidden type="file" accept=".mmkey" ref={picker} aria-label="Teacher key file"
         onChange={event => {
           const file = event.target.files?.[0];

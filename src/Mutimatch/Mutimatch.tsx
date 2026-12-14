@@ -8,7 +8,6 @@ import Tooltip from "@mui/material/Tooltip";
 import DarkModeRounded from "@mui/icons-material/DarkModeRounded";
 import LightModeRounded from "@mui/icons-material/LightModeRounded";
 import BarChartRounded from "@mui/icons-material/BarChartRounded";
-import AddRounded from "@mui/icons-material/AddRounded";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import CheckCircleRounded from "@mui/icons-material/CheckCircleRounded";
 import CancelRounded from "@mui/icons-material/CancelRounded";
@@ -215,7 +214,7 @@ function Records({ data, back, theme }: {
   return (
     <div className="mm-app mm-records" data-dark={theme.dark}>
       <header className="mm-header"><div className="mm-wrap mm-toolbar">
-        <div className="mm-brand"><BrandMark />Mutimatch</div>
+        <div className="mm-brand"><BrandMark />Multimatch</div>
         {theme.button}
         <button className="mm-create" onClick={back}>← Back</button>
       </div></header>
@@ -427,10 +426,10 @@ function Board({ activity, onChange, records, save, showRecords, theme }: {
     }}>
       <header className="mm-header">
         <div className="mm-wrap mm-toolbar">
-          <button className="mm-brand" disabled={!activity} aria-label="Mutimatch home" onClick={() => onChange(null)}><BrandMark />Mutimatch</button>
+          <button className="mm-brand" disabled={!activity} aria-label="Multimatch home" onClick={() => onChange(null)}><BrandMark />Multimatch</button>
           <a href="#records" className="mm-create mm-record-link"><BarChartRounded />Records</a>
           {activity && <ProgressChart progress={progress} />}
-          <input hidden type="file" accept=".mm" ref={picker} aria-label="Mutimatch file"
+          <input hidden type="file" accept=".mm" ref={picker} aria-label="Multimatch file"
             onChange={event => {
               openFile(event.target.files?.[0]);
               event.target.value = "";
@@ -438,9 +437,8 @@ function Board({ activity, onChange, records, save, showRecords, theme }: {
           {activity && <button className="mm-create mm-load" disabled={opening} onClick={() => picker.current?.click()}>
             <FolderOpenRounded />{opening ? "Opening…" : "Load .mm"}
           </button>}
-          <button className="mm-create" aria-label={files ? "Create activity" : "Teacher edit"}
-            onClick={() => setDialog(files ? "editor" : "teacher")}>
-            {files ? <><AddRounded />Create<span>activity</span></> : <><LockOutlined />Teacher<span>edit</span></>}
+          <button className="mm-create" aria-label="Teacher edit" onClick={() => setDialog("teacher")}>
+            <LockOutlined />Teacher<span>edit</span>
           </button>
           {theme.button}
           <button className="mm-help" aria-label="How to play" title="How to play" onClick={() => setDialog("help")}>
@@ -548,7 +546,7 @@ function Board({ activity, onChange, records, save, showRecords, theme }: {
 
 const tabKey = "mutimatch.active";
 
-export default function Mutimatch() {
+export default function Multimatch() {
   const theme = useThemePreference();
   const [records, setRecords] = useState(loadRecords);
   useEffect(() => {
@@ -618,7 +616,7 @@ export default function Mutimatch() {
   }, [activity, round]);
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Mutimatch";
+    document.title = "Multimatch";
     return () => { document.title = previousTitle; };
   }, []);
   function changeActivity(next: Activity | null) {
