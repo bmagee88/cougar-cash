@@ -203,9 +203,9 @@ test("marks individual matches, scores only complete buckets and carries points 
   click("Try again");
   checkStats();
   click("Highlight words in Microsoft Word");
-  expect(button(".xlsx")).toHaveAttribute("aria-description", "Previously incorrect in Microsoft Word");
+  expect(button(".xlsx")).toHaveAccessibleDescription("Previously incorrect in Microsoft Word");
   click("Highlight words in Microsoft Excel");
-  expect(button(".xlsx")).not.toHaveAttribute("aria-description");
+  expect(button(".xlsx")).not.toHaveAccessibleDescription();
   expect(bucket(word).queryByText(".xlsx")).not.toBeInTheDocument();
   expect(bucket(word).getByText(".docx")).toBeVisible();
   place(chrome, ".png");
@@ -512,12 +512,12 @@ test("word bank hints and retry behavior follow the level", async () => {
     click("Submit");
     fireEvent.click(screen.getByRole("region", { name: "Snow" }));
     expect(button("heavy rain")).toHaveAttribute("data-highlighted", String(level <= 4));
-    expect(button("heavy rain").hasAttribute("aria-description")).toBe(level <= 3);
+    expect(button("heavy rain").hasAttribute("aria-describedby")).toBe(level <= 3);
     expect(button(level === 2 ? "heavy rain in Snow, incorrect" : "heavy rain in Snow")).toBeDisabled();
     expect(bucket("Snow").queryAllByTitle("Incorrect")).toHaveLength(level === 2 ? 2 : level <= 4 ? 1 : 0);
     click("Try again");
     fireEvent.click(screen.getByRole("region", { name: "Snow" }));
-    expect(button("heavy rain").hasAttribute("aria-description")).toBe(level <= 3);
+    expect(button("heavy rain").hasAttribute("aria-describedby")).toBe(level <= 3);
     expect(!!bucket("Rain").queryByText("heavy rain")).toBe(level <= 3);
     expect(bucket("Snow").queryByText("heavy rain")).not.toBeInTheDocument();
     view.unmount();

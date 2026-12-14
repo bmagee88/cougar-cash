@@ -33,11 +33,14 @@ function BankItem({ item, files, selected, highlighted, mistake, disabled, onSel
   item: string; files: boolean; selected: boolean; disabled: boolean; onSelect: () => void;
 }) {
   const { setNodeRef, listeners, isDragging } = useDraggable({ id: item, disabled });
+  const mistakeId = React.useId();
   return (
     <button ref={setNodeRef} className="mm-item" disabled={disabled} aria-pressed={selected}
-      aria-description={mistake ? "Previously incorrect in " + mistake : undefined} data-highlighted={highlighted} data-dragging={isDragging} onClick={onSelect} {...listeners}>
+      aria-describedby={mistake ? mistakeId : undefined}
+      data-highlighted={highlighted} data-dragging={isDragging} onClick={onSelect} {...listeners}>
       <DragIndicatorRounded className="mm-grip" />
       {mistake && <CancelRounded className="mm-mistake" aria-hidden="true" />}
+      {mistake && <span hidden id={mistakeId}>Previously incorrect in {mistake}</span>}
       {files && <FileMark item={item} />}
       {item}
     </button>
