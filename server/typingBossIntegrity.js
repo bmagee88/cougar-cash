@@ -30,12 +30,17 @@ function previewWords(state) {
   const start=state.nextWord-state.wordsInAttack;
   return Array.from({length:attackWordLimit(state)+(state.summonPrefix?0:Math.max(2,goldWordExtension(state)))},(_,offset)=>({index:start+offset,...typingWord(state,start+offset)}));
 }
-const fingerprint=record=>crypto.createHash('sha256').update(JSON.stringify([...record.slice(0,7),{ticket:record[7]?.ticket,mistakes:record[7]?.mistakes}])).digest('hex');
+const fingerprint=record=>crypto.createHash('sha256').update(JSON.stringify([...record.slice(0,7),{ticket:record[7]?.ticket,mistakes:record[7]?.mistakes,mistyped:record[7]?.mistyped}])).digest('hex');
 function checkRecord(session,state,record,now=Date.now()) {
   const data=control(state,now),[index,text,count,sum,,,,proof]=record;
   if(typeof text!=='string' || !Number.isInteger(count) || !Number.isFinite(sum))throw new Error('Invalid word text or key timing.');
   if(!proof || typeof proof.ticket!=='string' || !/^[a-f0-9]{32}$/.test(proof.ticket) ||
     !Number.isInteger(proof.mistakes) || proof.mistakes<0 || proof.mistakes>10000)throw new Error('A valid issued word ticket and mistake count are required.');
+  if (state.agency && (!Array.isArray(proof.mistyped) || proof.mistyped.length > proof.mistakes ||
+    (proof.mistakes > 0 && !proof.mistyped.length) || new Set(proof.mistyped).size !== proof.mistyped.length ||
+    proof.mistyped.some(position=>!Number.isInteger(position) || position<0 || position>=text.length))) {
+    throw new Error('Invalid mistyped letter positions.');
+  }
   if(index<state.nextWord) {
     if(data.receipts.get(index)!==fingerprint(record))throw new Error('This word was already acknowledged with a different result. Refresh to reconnect.');
     return;

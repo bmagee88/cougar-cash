@@ -55,6 +55,7 @@ test('private player tokens authenticate snapshots, events, words, verification 
   const credentials={code:'heroAAAA',playerToken:'a'.repeat(64)};
   const events=new URL(getTypingBossEventSourceUrl('bossABC',credentials),'http://localhost');
   expect(events.searchParams.get('playerToken')).toBe(credentials.playerToken);
+  expect(events.searchParams.get('agencyPositions')).toBe('packed');
   await getTypingBossSession('bossABC',credentials);
   expect(fetch.mock.calls[0][0]).toContain('playerToken=');
   await submitTypingBossWords('bossABC',credentials,[]);

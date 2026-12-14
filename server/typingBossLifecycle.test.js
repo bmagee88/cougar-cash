@@ -95,7 +95,7 @@ function loadServer() {
     module:{exports:{}},process:{env:{TYPING_BOSS_PROMOTION_PASSWORD:process.env.TYPING_BOSS_PROMOTION_PASSWORD},once(){}},console:{log(){},error(){}},Buffer,URL,
     Date,setTimeout,clearTimeout,setInterval,clearInterval};
   vm.runInNewContext(fs.readFileSync(filename,"utf8")+
-    "\nmodule.exports={createTypingBossSession,typingBossSessions,broadcastTypingBossSession,typingBossResolveTarget,getTypingBossSnapshotForAuth,handleStartTypingBossSession,handleRematchTypingBossSession,handleCreateTypingBossParticipant,handlePromoteTypingBossPlayer,handleHostPlayerPromotion,handleChangeTypingBoss,requireTypingBossActive};",sandbox,{filename});
+    "\nmodule.exports={createTypingBossSession,typingBossSessions,broadcastTypingBossSession,typingBossResolveTarget,getTypingBossSnapshotForAuth,handleStartTypingBossSession,handleRematchTypingBossSession,handleCreateTypingBossParticipant,handlePromoteTypingBossPlayer,handleHostPlayerPromotion,handleHostPlayerRename,handleChangeTypingBoss,requireTypingBossActive,handleTypingBossRequest};",sandbox,{filename});
   return sandbox.module.exports;
 }
 
@@ -123,6 +123,111 @@ test('LAN/WAN music policy is validated, published to every role, locked at coun
     assert.equal(duplicate.status,409);assert.equal(session.networkMode,networkMode);
     lifecycle.resetForRematch(session);assert.equal(session.networkMode,networkMode);
   }
+});
+
+test('Agency keeps the draft area private and streams the locked area and movement to both roles',async t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
+  const server=loadServer(),session=server.createTypingBossSession({mode:'proportional',bossId:'emberWhelp',goldWords:true});
+  const api=async (route,body)=>{
+    const parts=['api','typing-boss','sessions',session.id,route];
+    const req=Object.assign(require('node:stream').Readable.from([JSON.stringify(body)]),{method:'POST'});
+    const res={setHeader(){},writeHead(status){this.status=status;},end(text){this.body=JSON.parse(text);}};
+    await server.handleTypingBossRequest(req,res,new URL(`http://localhost/${parts.join('/')}`),parts);
+    return res;
+  };
+  const player=(await api('participants',{name:'Hero',classId:'cleric',goldWords:true})).body;
+  const host={hostToken:session.hostToken}, guest={playerToken:player.playerToken};
+  const start=await api('start',{...host,agency:true,balanced:true,formStage:0});
+  assert.equal(start.status,200);
+  assert.equal(start.body.session.agency,true);
+  assert.equal(start.body.session.balanced,false);
+  const screens=[{role:'host'},{role:'player',actorCode:player.code}].map(auth=>{
+    const messages=[];
+    session.subscribers.add({auth,res:{write(event){messages.push(JSON.parse(event.split('data: ')[1]));}}});
+    return messages;
+  });
+  t.mock.timers.tick(5100);
+  assert.equal((await api('agency',{kind:'select',move:'weak'})).status,401);
+  const playerMessageCount=screens[1].length;
+  assert.equal((await api('agency',{...host,kind:'select',move:'weak'})).status,200);
+  assert.equal((await api('agency',{...host,kind:'move',direction:'right'})).status,200);
+  t.mock.timers.tick(200);
+  assert.equal(screens[0].at(-1).boss.agencyAim.locked,false);
+  assert.equal(screens[0].at(-1).boss.agencyAim.x,33.7);
+  assert.equal(screens[1].length,playerMessageCount);
+  const reconnect=server.getTypingBossSnapshotForAuth(session,{role:'player',actorCode:player.code});
+  assert.equal(reconnect.boss.agencyAim,null);
+  assert.equal((await api('agency',{...host,kind:'confirm'})).status,200);
+  assert.equal((await api('agency',{...guest,kind:'move',direction:'left'})).status,200);
+  t.mock.timers.tick(200);
+  for(const messages of screens) {
+    const patch=messages.at(-1);
+    assert.equal(patch.boss.agencyAim.locked,true);
+    assert.equal(patch.boss.agencyAim.x,33.7);
+    assert.equal(patch.players[0].agency.position.x,46);
+    assert.equal(patch.players[0].agency.stepsRemaining,2);
+  }
+});
+
+test('30 synchronized Agency moves send one packed batch per supporting screen with an older-client fallback',async t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
+  const server=loadServer(), agency=require('./typingBossAgency');
+  const session=server.createTypingBossSession({mode:'proportional',bossId:'emberWhelp',goldWords:true});
+  const response=()=>({setHeader(){},writeHead(status){this.status=status;},end(body){this.body=JSON.parse(body);}});
+  const request=body=>require('node:stream').Readable.from([JSON.stringify(body)]);
+  let first;
+  for(let step=0;step<30;step++) {
+    const joined=response();
+    await server.handleCreateTypingBossParticipant(request({name:`Hero ${step}`,classId:'cleric',goldWords:true}),joined,session);
+    assert.equal(joined.status,201);
+    first ||= joined.body;
+  }
+  const started=response();
+  const host={hostToken:session.hostToken};
+  await server.handleStartTypingBossSession(request({...host,agency:true,formStage:0}),started,session,new URL('http://localhost'));
+  assert.equal(started.status,200);
+  t.mock.timers.tick(5200);
+  const subscribe=async credentials=>{
+    const events=[], parts=['api','typing-boss','sessions',session.id,'events'];
+    const url=new URL(`http://localhost/${parts.join('/')}?${new URLSearchParams(credentials)}`);
+    await server.handleTypingBossRequest({method:'GET',on(){}},{setHeader(){},writeHead(status){assert.equal(status,200);},
+      write(event){events.push(event);}},url,parts);
+    return events;
+  };
+  const hostEvents=await subscribe({...host,agencyPositions:'packed'});
+  const playerEvents=await subscribe({playerToken:first.playerToken,agencyPositions:'packed'});
+  const legacyEvents=await subscribe({playerToken:first.playerToken});
+  const decode=event=>JSON.parse(event.split('data: ')[1]);
+  const initial=decode(playerEvents[0]);
+  assert.deepEqual(initial.players.map(player=>player.agency.slot),Array.from({length:30},(_,slot)=>slot));
+  t.mock.timers.tick(100);
+  for(const events of [hostEvents,playerEvents,legacyEvents]) events.length=0;
+
+  const move=player=>{
+    assert.equal(agency.command(session,{role:'player',actorCode:player.code},{kind:'move',direction:'down'}),true);
+    server.broadcastTypingBossSession(session);
+  };
+  for(const player of session.players.values()) move(player);
+  t.mock.timers.tick(99);
+  assert.equal(playerEvents.length,0);
+  t.mock.timers.tick(1);
+  assert.equal(playerEvents.length,1);
+  assert.equal(hostEvents.length,1);
+  assert.equal(legacyEvents.length,1);
+  const packed=decode(playerEvents[0]);
+  assert.equal(packed.players,undefined);
+  assert.equal(packed.positions.length,30);
+  assert.deepEqual(packed.positions[0],[0,5200,7000,2]);
+  assert.deepEqual(decode(hostEvents[0]).positions,packed.positions);
+  assert.equal(decode(legacyEvents[0]).players[0].agency.position.y,70);
+  assert.ok(Buffer.byteLength(playerEvents[0])*3<Buffer.byteLength(legacyEvents[0]));
+
+  const hero=session.players.get(first.code);
+  move(hero);
+  move(hero);
+  t.mock.timers.tick(100);
+  assert.equal(playerEvents.length,2);
+  assert.deepEqual(decode(playerEvents[1]).positions,[[0,5200,8400,0]]);
 });
 
 test('timed results compare combined team HP percentages, handle ties, and preserve earlier results', () => {
@@ -362,6 +467,47 @@ test('host alone can toggle any player promotion during gameplay',async t=>{
   }
   const invalid=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:s.hostToken,playerCode:code,promoted:'false'}),invalid,s,new URL('http://localhost'));assert.equal(invalid.status,400);
   s.status='defeat';const ended=res();await server.handleHostPlayerPromotion(req({password:process.env.TYPING_BOSS_PROMOTION_PASSWORD,hostToken:s.hostToken,playerCode:code,promoted:true}),ended,s,new URL('http://localhost'));assert.equal(ended.status,409);
+});
+
+test('the host renames a single player and publishes the nickname and attack targets to every connected screen', async t => {
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
+  const server = loadServer();
+  const session = server.createTypingBossSession({ mode: 'proportional' });
+  const req = body => require('node:stream').Readable.from([JSON.stringify(body)]);
+  const res = () => ({ setHeader(){}, writeHead(status){this.status=status;}, end(body){this.body=JSON.parse(body);} });
+  const url = new URL('http://localhost');
+  const first = res(), second = res();
+  await server.handleCreateTypingBossParticipant(req({ name: 'First' }), first, session);
+  await server.handleCreateTypingBossParticipant(req({ name: 'Second' }), second, session);
+  const { code, playerToken } = first.body;
+  const subscribe = auth => {
+    const messages = [];
+    session.subscribers.add({ auth, res: { write: data => messages.push(JSON.parse(data.split('data: ')[1])) } });
+    return messages;
+  };
+  const screens = [subscribe({ role:'host' }), subscribe({ role:'player', actorCode:code }), subscribe({ role:'player', actorCode:second.body.code })];
+  t.mock.timers.tick(500);
+  const denied = res();
+  await server.handleHostPlayerRename(req({ playerCode:code, playerToken, name:'Denied' }), denied, session, url);
+  assert.equal(denied.status, 403);
+  const invalid = res();
+  await server.handleHostPlayerRename(req({ playerCode:code, hostToken:session.hostToken, name:' ' }), invalid, session, url);
+  assert.equal(invalid.status, 400);
+  const renamed = res();
+  await server.handleHostPlayerRename(req({ playerCode:code, hostToken:session.hostToken, name:'  Mint   Owl  ' }), renamed, session, url);
+  assert.equal(renamed.status, 200);
+  assert.equal(renamed.body.session.players[0].name, 'Mint Owl');
+  assert.equal(renamed.body.session.players[1].name, 'Second');
+
+  Object.assign(session, { status:'active', balanced:true, bossAttackIndex:9 });
+  require('./proportionalBoss').updateProgress(session, { role:'host' }, 0, 1, server.broadcastTypingBossSession);
+  t.mock.timers.tick(500);
+  for (const messages of screens) {
+    const update = messages.at(-1);
+    assert.deepEqual(update.players, [{ code, name:'Mint Owl', nicknameUpdatedAt:1000500 }]);
+    assert.deepEqual(update.boss.attackTargetCodes, [...session.players.keys()]);
+    assert.equal(update.boss.bossAimSeed, undefined);
+  }
 });
 
 test('promotion requires private credentials and the host password, persists with signed joins, and boss switching preserves promotion shares',async t=>{

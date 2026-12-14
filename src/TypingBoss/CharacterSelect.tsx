@@ -18,15 +18,21 @@ const HEROES:{id:TypingBossClassId;name:string;role:string;color:string;tagline:
 ];
 
 export default function CharacterSelect({classId,onClassChange,name,onShuffle,code,onCodeChange,onJoin,busy,error,canJoin}:{
-  classId:TypingBossClassId;onClassChange:(id:TypingBossClassId)=>void;name:string;onShuffle:()=>void;code:string;
+  classId:TypingBossClassId;onClassChange:(id:TypingBossClassId)=>void;name:string;onShuffle?:()=>void;code:string;
   onCodeChange:(value:string)=>void;onJoin:()=>void;busy:boolean;error:string;canJoin:boolean;
 }) {
   const selected=HEROES.find(hero=>hero.id===classId)!;
   return <MenuFrame className="tb-character-select" backHref="/typing-boss" backLabel="Main menu">
     <header className="tb-select-heading">
-      <p className="tb-menu-eyebrow"><span/> YOUR PARTY AWAITS</p>
-      <h1>Choose your <em>hero.</em></h1>
-      <p className="tb-menu-intro">Six ways to make a difference. One dragon to defeat.</p>
+      <div>
+        <p className="tb-menu-eyebrow"><span/> YOUR PARTY AWAITS</p>
+        <h1>Choose your <em>hero.</em></h1>
+        <p className="tb-menu-intro">Six ways to make a difference. One dragon to defeat.</p>
+      </div>
+      <div className="tb-select-name-row">
+        <div className="tb-select-player-name"><span>Your player name</span><strong>{name}</strong></div>
+        {onShuffle && <Tooltip title="Shuffle name"><span><IconButton aria-label="Shuffle name" disabled={busy} onClick={onShuffle}><ShuffleIcon/></IconButton></span></Tooltip>}
+      </div>
     </header>
     <div className="tb-select-layout">
       <section className="tb-select-roster" aria-labelledby="tb-roster-title">
@@ -52,15 +58,10 @@ export default function CharacterSelect({classId,onClassChange,name,onShuffle,co
         </div>
         <form className="tb-select-join-form" onSubmit={event=>{event.preventDefault();if(canJoin && !busy)onJoin();}}>
           <span className="tb-menu-card-label"><span>02</span> JOIN YOUR PARTY</span>
-          <div className="tb-select-name-row">
-            <TextField fullWidth label="Player name" value={name} InputProps={{readOnly:true}} disabled={busy}/>
-            <Tooltip title="Shuffle name"><IconButton aria-label="Shuffle name" disabled={busy} onClick={onShuffle}><ShuffleIcon/></IconButton></Tooltip>
-          </div>
           <TextField fullWidth label="Session code" value={code} disabled={busy} onChange={event=>onCodeChange(event.target.value)}
             helperText="The three characters on your host's screen" inputProps={{maxLength:7,autoCapitalize:'characters',autoComplete:'off',spellCheck:false}}/>
           {error && <Alert severity="error">{error}</Alert>}
           <Button type="submit" variant="contained" className="tb-menu-primary" endIcon={<ArrowForwardIcon/>} disabled={busy || !canJoin}>{busy?'Joining your party...':'Join the battle'}</Button>
-          <p className="tb-select-private-note">Your hero name is ready. No account needed.</p>
         </form>
       </aside>
     </div>

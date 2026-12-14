@@ -19,6 +19,7 @@ import {playerVictoryPose} from './victoryAnimation';
 import {promotionLevel,promotionDamageMultiplier,promotionVisualClass} from './promotion';
 import SummonParty from './SummonSprites';
 import {bossPortraitWidth} from './bossPortraitLayout';
+import {AgencyMeters} from './AgencyBattleUI';
 
 export type TypingPortraitProps = {
   battleDefeatPose?:CombatAnimation;
@@ -47,9 +48,9 @@ function FittedNumber({children}:{children:string}) {
 function PortraitPower({state}:{state?:Partial<TypingBossTypingState>}) {
   if(!state)return null;
   if(state.balanced && state.ability==='cleric')return null;
-  const power=state.balanced ? (state.balancedOrangePower || 0)*promotionDamageMultiplier(state) : ((state.orange || 0)+(state.growth || 0))*100;
-  const label=`+${state.balanced ? combatNumber(power) : Number(power.toFixed(2))}${state.balanced?'':'%'}`;
-  return <span className="portrait-power" aria-label={`Power bonus: +${state.balanced ? combatNumber(power) : Number(power.toFixed(2))}${state.balanced?'':'%'}`}>
+  const power=state.agency ? (state.agencyOrange || 0)*promotionDamageMultiplier(state)/Math.max(1,state.combatDivisor || 1) : state.balanced ? (state.balancedOrangePower || 0)*promotionDamageMultiplier(state) : ((state.orange || 0)+(state.growth || 0))*100;
+  const label=`+${state.balanced || state.agency ? combatNumber(power) : `${Number(power.toFixed(2))}%`}`;
+  return <span className="portrait-power" aria-label={`Power bonus: ${label}`}>
     <FittedNumber>{label}</FittedNumber>
   </span>;
 }
@@ -89,10 +90,11 @@ export function DragonPortrait({ boss, events, serverNow, anchorRef, state, lett
   const defense = profileState ? portraitDefense(profileState,boss.maxHp) : null;
   return <div ref={anchorRef} data-boss-id={boss.id} style={{'--boss-portrait-bg':`url("${boss.id==='ladyOfRot'?ROT_SCENERY.distance:`${process.env.PUBLIC_URL || ''}/assets/typing-boss/kraken-concept-v1/background.png`}")`} as React.CSSProperties} className={`typing-portrait typing-dragon-portrait${special ? " typing-portrait-charged" : ""}`} data-testid={state ? "host-dragon-portrait" : "dragon-portrait"} aria-label={`${boss.name} ${state ? "host typing" : "personal opponent"} profile`}>
     <div className="portrait-scenery" aria-hidden="true" style={boss.id==='kraken'?{backgroundImage:`url("${process.env.PUBLIC_URL || ''}/assets/typing-boss/kraken-concept-v1/background.png")`,backgroundSize:'cover',backgroundPosition:'center'}:undefined} />
+    <AgencyMeters actor={state?.agency ? {power:state.agencyPower || 0,special:state.agencySpecial || 0} : boss.agency} profile/>
     {crit > 0 && <div className="portrait-crit-aura" aria-hidden="true"><i/><i/><i/></div>}
     {special && <div className="portrait-special" aria-hidden="true"><i/><i/><i/></div>}
     {defense && <div className="portrait-dodge" style={{opacity:Math.sqrt(defense.dodge)}} aria-hidden="true"/>}
-    <div className="portrait-dragon"><DragonCombatSprite bossId={boss.id} bossState={boss} krakenCast={boss.krakenCast} width={bossPortraitWidth(boss.id)} glow={boss.glow} pose={pose} clock={clock} /></div>
+    <div className={`portrait-dragon${boss.agency?.move && pose.state==='idle'?' agency-boss-ready':''}`}><DragonCombatSprite bossId={boss.id} bossState={boss} krakenCast={boss.krakenCast} width={bossPortraitWidth(boss.id)} glow={boss.glow} pose={pose} clock={clock} /></div>
     <HostHitFeedback events={events} clock={clock}/>
     {defense && <div className="portrait-shield" style={{opacity:Math.sqrt(defense.shield)}} aria-hidden="true"/>}
     <div className="portrait-attack" title="Dragon attack charge" aria-label={`Dragon attack power: ${combatNumber(letters)}`}>
@@ -128,13 +130,14 @@ export default function TypingPortrait({ player, events, serverNow, anchorRef, s
   return <div ref={anchorRef} className={`typing-portrait${asleep?' typing-portrait-sleeping':''}${knockedOut?' typing-portrait-ko':''}${battleDefeatPose?.state==='death'?' dragon-finishing-party':''}${level>0?" typing-portrait-promoted":""}${level===2?' typing-portrait-double-promoted':''}${prone?" typing-portrait-prone":""}${special ? " typing-portrait-charged" : ""}`}
     data-testid="typing-portrait" aria-label={`${player.name} typing profile`}>
     <div className="portrait-scenery" aria-hidden="true" />
+    {state.agency && !player.timedOut && <AgencyMeters actor={{power:state.agencyPower || 0,special:state.agencySpecial || 0}} profile/>}
     {crit > 0 && <div className="portrait-crit-aura" data-testid="portrait-crit-aura" aria-hidden="true"><i /><i /><i /></div>}
     <div className="portrait-special" data-testid="portrait-special" data-charged={special}
       style={{ opacity: special ? 1 : 0 }} aria-hidden="true"><i /><i /><i /></div>
     <div className="portrait-dodge" data-testid="portrait-dodge" style={{ opacity: knockedOut?0:Math.sqrt(defense.dodge) }}
       title="Active Dodge" aria-hidden="true" />
     {teamMode && <SummonParty portrait summons={player.summons} clock={clock} defeatPose={battleDefeatPose} victoryAt={victoryAt}/>}
-    <div className={`portrait-character ${promotionVisualClass(player)}`}><CombatCharacter classId={player.classId} color={player.color} size={78} pose={pose} clock={clock} kneeling={Boolean(teamMode && (player.secondWindWordsRemaining || 0)>0)} /></div>
+    <div className={`portrait-character ${promotionVisualClass(player)}`}><CombatCharacter classId={player.classId} color={player.color} size={78} pose={pose} clock={clock} typing={Boolean(state.agencyMove && !player.timedOut)} kneeling={Boolean(teamMode && (player.secondWindWordsRemaining || 0)>0)} /></div>
     {!knockedOut && (player.secondWindWordsRemaining || 0)>0 && <div className="portrait-recovery"><span>Second Wind</span><RecoveryBar player={player} clock={clock} profile/></div>}
     <div className="portrait-shield" data-testid="portrait-shield" style={{ opacity: knockedOut?0:Math.sqrt(defense.shield) }}
       title="Active Block" aria-hidden="true" />

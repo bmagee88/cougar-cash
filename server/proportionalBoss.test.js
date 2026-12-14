@@ -2,6 +2,8 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const rules = require("../src/TypingBoss/proportionalRules");
 const engine = require("./proportionalBoss");
+const agency = require('./typingBossAgency');
+const {AGENCY_BOUNDS,AGENCY_CHARGE,AGENCY_MOVES,AGENCY_STEPS}=require('../src/TypingBoss/agencyRules');
 
 function sessionWithPlayers(count = 15) {
   const players = new Map(Array.from({ length: count }, (_, i) => [String(i), {
@@ -29,6 +31,206 @@ function seekColor(color) {
   for (let seed = 0; seed < 10000; seed++) if (rules.wordAt(seed, 0).color === color) return seed;
   throw new Error("Missing color");
 }
+
+test('host typing telegraphs the exact targets of the next volley and clears the warning on release', () => {
+  const session = sessionWithPlayers(6);
+  const cb = callbacks();
+  session.players.get('5').timedOut = true;
+  assert.deepEqual(engine.bossAttackTargetCodes(session), []);
+  engine.updateProgress(session, { role: 'player', actorCode: '0' }, 0, 1, cb.broadcast);
+  assert.deepEqual(engine.bossAttackTargetCodes(session), []);
+  engine.updateProgress(session, { role: 'host' }, 0, 1, cb.broadcast);
+  const targets = engine.bossAttackTargetCodes(session);
+  assert.ok(targets.length > 0);
+  assert.ok(!targets.includes('5'));
+  assert.deepEqual(engine.bossAttackTargetCodes(session), targets);
+  engine.submitWords(session, { role: 'host' }, recordsFor(session.typingHost), cb);
+  assert.deepEqual(session.projectiles.map(shot => shot.target), targets);
+  assert.deepEqual(engine.bossAttackTargetCodes(session), []);
+});
+
+function agencyRoom(count=3) {
+  const session=sessionWithPlayers(count);
+  session.agency=true;
+  agency.initializeAgency(session);
+  return session;
+}
+
+function agencyRecords(state) {
+  return Array.from({length:rules.attackWordLimit(state)},(_,offset)=>{
+    const word=rules.typingWord(state,state.nextWord+offset);
+    const text=word.text+(offset+1===rules.attackWordLimit(state)?'':' ');
+    const count=text.length-(offset===0?1:0);
+    return [state.nextWord+offset,text,count,count*100,count*10000];
+  });
+}
+
+test('a kneeling Agency hero moves at half speed between attacks',()=>{
+  const session=agencyRoom(1), player=session.players.get('0'), auth={role:'player',actorCode:'0'};
+  session.teamMode=true;
+  const start=player.agencyPosition;
+  agency.command(session,auth,{kind:'move',direction:'left'},1000);
+  assert.equal(player.agencyPosition.x,start.x-6);
+  player.agencyPosition=start;
+  player.hp=0;
+  assert.throws(()=>agency.command(session,auth,{kind:'move',direction:'left'}),/cannot act/);
+  player.secondWindWordsRemaining=3;
+  assert.equal(agency.command(session,auth,{kind:'move',direction:'left'},1100),true);
+  assert.equal(player.agencyPosition.x,start.x-3);
+  assert.equal(agency.command(session,auth,{kind:'move',direction:'down'},1200),true);
+  assert.equal(player.agencyPosition.y,start.y+3.5);
+  assert.equal(player.secondWindWordsRemaining,3);
+  agency.command(session,auth,{kind:'select',move:'weak'});
+  assert.throws(()=>agency.command(session,auth,{kind:'move',direction:'left'}),/Finish typing/);
+});
+
+test('Agency heroes get three movement steps and refill only when the boss locks the oval',()=>{
+  const session=agencyRoom(2), player=session.players.get('0'), other=session.players.get('1'), auth={role:'player',actorCode:'0'}, host={role:'host'};
+  const move=direction=>agency.command(session,auth,{kind:'move',direction});
+  assert.equal(player.agencySteps,AGENCY_STEPS);
+  player.agencyPosition={x:AGENCY_BOUNDS.left,y:73};
+  assert.equal(move('left'),false);
+  assert.equal(player.agencySteps,AGENCY_STEPS);
+  player.agencyPosition={x:32,y:73};
+  for(let step=0;step<AGENCY_STEPS;step++) assert.equal(move('right'),true);
+  assert.equal(move('right'),false);
+  assert.equal(player.agencySteps,0);
+  agency.command(session,host,{kind:'select',move:'weak'});
+  assert.equal(player.agencySteps,0);
+  agency.command(session,host,{kind:'cancel'});
+  assert.equal(player.agencySteps,0);
+  agency.command(session,host,{kind:'select',move:'weak'});
+  assert.equal(agency.command(session,{role:'player',actorCode:'1'},{kind:'move',direction:'left'}),true);
+  agency.command(session,host,{kind:'confirm'});
+  assert.deepEqual([player.agencySteps,other.agencySteps],[3,3]);
+  assert.equal(move('left'),true);
+  engine.submitWords(session,host,agencyRecords(session.typingHost),callbacks());
+  assert.equal(player.agencySteps,2);
+});
+
+for(const [move, distance] of [['weak',2],['special',3]]) {
+  test(`a standing hero needs ${distance} steps to escape the center of the ${move} oval`,()=>{
+    for(const direction of ['right','down']) {
+      const session=agencyRoom(1), player=session.players.get('0'), auth={role:'player',actorCode:'0'}, host={role:'host'};
+      session.typingHost.agencySpecial=AGENCY_CHARGE;
+      agency.command(session,host,{kind:'select',move});
+      agency.command(session,host,{kind:'confirm'});
+      player.agencyPosition={x:session.agencyAim.x,y:session.agencyAim.y};
+      for (let step=0; step<distance; step++) {
+        assert.deepEqual(engine.bossAttackTargetCodes(session),['0']);
+        assert.equal(agency.command(session,auth,{kind:'move',direction}),true);
+      }
+      assert.deepEqual(engine.bossAttackTargetCodes(session),[]);
+    }
+  });
+}
+
+test('Agency only spends a stored bar on selection and carries the remaining charges into the next attack',()=>{
+  const s=agencyRoom(1),player=s.players.get('0'),auth={role:'player',actorCode:'0'},cb=callbacks();
+  assert.throws(()=>agency.command(s,auth,{kind:'select',move:'strong'}),/Charge this move/);
+  assert.throws(()=>agency.command(s,auth,{kind:'select',move:'special'}),/Charge this move/);
+  assert.throws(()=>engine.submitWords(s,auth,agencyRecords(player.typing),cb),/Choose an attack/);
+  player.typing.agencyPower=AGENCY_CHARGE*2;
+  agency.command(s,auth,{kind:'select',move:'strong'});
+  assert.equal(player.typing.agencyPower,AGENCY_CHARGE);
+  assert.equal(rules.attackWordLimit(player.typing),AGENCY_MOVES.strong.words);
+  assert.throws(()=>agency.command(s,auth,{kind:'move',direction:'down'}),/Finish typing/);
+  const records=agencyRecords(player.typing);
+  const extraRed=records.filter(([index])=>rules.typingWord(player.typing,index).color==='red').length;
+  engine.submitWords(s,auth,records,cb);
+  assert.equal(player.typing.agencyMove,null);
+  assert.equal(player.typing.agencyPower,AGENCY_CHARGE+extraRed);
+  assert.equal(s.projectiles[0].moveLabel,'Power Strike');
+  agency.command(s,auth,{kind:'select',move:'weak'});
+  assert.equal(rules.attackWordLimit(player.typing),AGENCY_MOVES.weak.words);
+});
+
+test('Agency red and gold bank charges, corrected orange positions lose only their orange bonus, and release uses accuracy and rhythm',()=>{
+  const state=agencyRoom(1).typingHost;
+  state.agencyMove='weak';
+  state.issuedWords=['red','gold','orange'].map((color,index)=>({index,color,text:'bob'}));
+  for (let index=0;index<3;index++) rules.finishWord(state,'bob ',index===0?3:4,400,40000,undefined,undefined,index===2?1:0,index===2?[0]:[]);
+  assert.equal(state.agencyPower,1);
+  assert.equal(state.agencySpecial,1);
+  assert.equal(state.gold,undefined);
+  assert.equal(state.red,0);
+  assert.equal(state.agencyOrange,2);
+  const accurate={...state,attackErrors:0};
+  const uneven={...accurate,intervalSquares:10000000};
+  assert.ok(rules.releaseAttack(accurate).power>rules.releaseAttack({...state}).power);
+  assert.ok(rules.releaseAttack({...state,attackErrors:0}).power>rules.releaseAttack(uneven).power);
+  assert.equal(rules.releaseAttack(state).orangeBonus,2);
+});
+
+test('Agency boss splits damage between heroes inside at release and applies carried damage after a miss',()=>{
+  const s=agencyRoom(),cb=callbacks(),auth={role:'host'};
+  const move=(code,direction,steps)=>{
+    for(let i=0;i<steps;i++)agency.command(s,{role:'player',actorCode:code},{kind:'move',direction},1000+i*100);
+  };
+  s.players.get('0').agencyPosition={x:32,y:73};
+  s.players.get('1').agencyPosition={x:46,y:73};
+  s.players.get('2').agencyPosition={x:54,y:90};
+  agency.command(s,auth,{kind:'select',move:'weak'});
+  assert.deepEqual(engine.bossAttackTargetCodes(s),[]);
+  agency.command(s,auth,{kind:'confirm'});
+  assert.deepEqual(engine.bossAttackTargetCodes(s),['0']);
+  move('0','up',2);
+  assert.equal(s.players.get('0').agencyPosition.y,AGENCY_BOUNDS.top);
+  engine.submitWords(s,auth,agencyRecords(s.typingHost),cb);
+  assert.equal(s.projectiles.length,0);
+  assert.ok(s.agencyCarry>0);
+  assert.equal(s.agencyAim,null);
+
+  agency.command(s,auth,{kind:'select',move:'weak'});
+  agency.command(s,auth,{kind:'confirm'});
+  s.players.get('0').agencyPosition={x:33,y:73};
+  s.players.get('1').agencyPosition={x:37,y:73};
+  assert.deepEqual(engine.bossAttackTargetCodes(s),['0','1']);
+  const carry=s.agencyCarry, records=agencyRecords(s.typingHost);
+  const next={...s.typingHost};
+  records.forEach(([,text,count,sum,squares])=>rules.finishWord(next,text,count,sum,squares));
+  const expected=(rules.releaseAttack(next).power+carry)/2;
+  engine.submitWords(s,auth,records,cb);
+  assert.deepEqual(s.projectiles.map(shot=>shot.target),['0','1']);
+  assert.deepEqual(s.projectiles.map(shot=>shot.amount),[expected,expected]);
+  assert.equal(s.agencyCarry,0);
+});
+
+test('Agency Clerics and Paladins cast on their chosen teammate',()=>{
+  for(const [classId,kind] of [['cleric','heal'],['paladin','buff']]) {
+    const s=agencyRoom(),actor=s.players.get('0'),first=s.players.get('1'),selected=s.players.get('2'),cb=callbacks();
+    actor.classId=actor.typing.ability=classId;
+    actor.typing.agencySpecial=AGENCY_CHARGE;
+    first.hp=10;selected.hp=50;
+    const auth={role:'player',actorCode:'0'};
+    assert.throws(()=>agency.command(s,auth,{kind:'select',move:'special',targetCode:'unknown'}),/available teammate/);
+    agency.command(s,auth,{kind:'select',move:'special',targetCode:'2'});
+    engine.submitWords(s,auth,agencyRecords(actor.typing),cb);
+    assert.equal(actor.typing.agencySpecial<AGENCY_CHARGE,true);
+    assert.equal(s.projectiles[0].target,'2');
+    assert.equal(s.projectiles[0].kind,kind);
+    assert.equal(first.hp,10);
+    assert.ok(kind==='heal'?selected.hp>50:selected.typing.paladinShield>0);
+  }
+});
+
+test('simultaneous Agency shield casts cannot stack and the second Paladin keeps their charge',()=>{
+  const s=agencyRoom(), cb=callbacks(), target=s.players.get('2');
+  for(const code of ['0','1']) {
+    const actor=s.players.get(code);
+    actor.classId=actor.typing.ability='paladin';
+    actor.typing.agencySpecial=AGENCY_CHARGE;
+    agency.command(s,{role:'player',actorCode:code},{kind:'select',move:'special',targetCode:'2'});
+  }
+  for(const code of ['0','1']) engine.submitWords(s,{role:'player',actorCode:code},agencyRecords(s.players.get(code).typing),cb);
+  assert.equal(s.projectiles.length,1);
+  assert.equal(target.typing.paladinShield,s.projectiles[0].amount);
+  const second={role:'player',actorCode:'1'};
+  assert.ok(s.players.get('1').typing.agencySpecial>=AGENCY_CHARGE);
+  assert.throws(()=>agency.command(s,second,{kind:'select',move:'special',targetCode:'2'}),/available teammate/);
+  target.typing.paladinShield=0;
+  assert.equal(agency.command(s,second,{kind:'select',move:'special',targetCode:'2'}),true);
+});
 
 test("gold words leave existing colors intact and require an exact word", () => {
   const state = rules.createTypingState(123, "barbarian");
@@ -156,12 +358,13 @@ test("gold support targets living wounded players, knocked-out players, and unsh
   assert.equal(lowest.typing.paladinShield, 30);
   assert.equal(session.projectiles.at(-1).moveId, "goldShield");
   engine.launchAttack(session, actor, attack, cb);
-  assert.equal(down.typing.paladinShield, 40, "stack if everyone already has shields");
+  assert.equal(down.typing.paladinShield, 10, "existing shields keep their original strength");
+  assert.equal(session.projectiles.at(-1).kind, "damage", "the attack hits the boss if all allies already have shields");
   assert.equal(actor.typing.paladinShield, 0);
   const hit = { ...callbacks(), random: () => .99 };
   engine.launchAttack(session, session.typingHost, { ...attack, power: 100 }, hit);
   hit.timers.shift()();
-  assert.equal(down.hp, 30);
+  assert.equal(down.hp, 15);
   assert.equal(down.typing.paladinShield, 0, "the shield expires after absorbing one hit");
 });
 

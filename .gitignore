@@ -16,6 +16,7 @@
 .netlify-local/
 
 # misc
+/.mutimatch-private/
 .DS_Store
 .netlify/
 .netlify-local/
