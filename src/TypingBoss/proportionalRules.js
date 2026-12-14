@@ -2,6 +2,7 @@
 const { wordsByLength, entriesByLength, filterWordsByLength } = require("../typingProject/resources/homeRowWordBank");
 const { initializeBalanced, balancedWordColor, balancedTrigger, recordBalancedWord, releaseBalancedAttack } = require("./balancedRules");
 const {sleeping,deferDefense,releaseSleepAttack}=require('./sleepRules');
+const {AGENCY_MOVES}=require('./agencyRules');
 const WORDS = Object.keys(wordsByLength)
   .filter(key => !isNaN(Number(key)))
   .flatMap(key => wordsByLength[key]);
@@ -60,7 +61,7 @@ function typingWord(state, index = state.nextWord) {
     if(issued.summonSlot!==undefined)return {...issued,color:null,trigger:false};
     return state.balanced && !state.balancedRandomColors ? {...issued,color:index===state.nextWord ? balancedWordColor(state) : null,trigger:index===state.nextWord && Boolean(balancedTrigger(state))} : issued;
   }
-  const word = wordAt(state.seed, index, state.gradeMask, state.sentimentMask, Boolean(state.ability), state.ability==='monk' ? .1 : .05);
+  const word = wordAt(state.seed, index, state.gradeMask, state.sentimentMask, Boolean(state.ability || state.agency), state.ability==='monk' ? .1 : .05);
   if(summonSlot!==undefined)return {...word,color:null,trigger:false,summonSlot};
   if(state.balanced && state.balancedRandomColors) {
     const roll=randomAt(state.seed,index,42)*100;
@@ -74,10 +75,10 @@ function typingWord(state, index = state.nextWord) {
   return state.balanced ? { ...word, color: index === state.nextWord ? balancedWordColor(state) : null, trigger:index===state.nextWord && Boolean(balancedTrigger(state)) } : word;
 }
 
-const attackWordLimit = state => (state.attackWords ?? 10)+(state.summonPrefix?.length || 0);
+const attackWordLimit = state => (state.agency ? AGENCY_MOVES[state.agencyMove || 'weak'].words : (state.attackWords ?? 10))+(state.summonPrefix?.length || 0);
 const ordinaryWordsInAttack = state => Math.max(0,state.wordsInAttack-(state.summonPrefix?.length || 0));
 const isLastAttackWord = state => state.wordsInAttack + 1 === attackWordLimit(state);
-const goldWordExtension = state => state.ability === "dragon" ? 5 : state.ability === "barbarian" ? 2 : 0;
+const goldWordExtension = state => state.agency ? 0 : state.ability === "dragon" ? 5 : state.ability === "barbarian" ? 2 : 0;
 const extendsAttack = state => goldWordExtension(state)>0;
 function requiresWordSpace(state, text) {
   if(state.balanced && !state.balancedRandomColors)return false;
@@ -141,7 +142,7 @@ function effectiveDodgeChance(state) {
   return 1 - (1 - Math.min(100,dodgeChance(state)) / 100) ** (1 + (state.dodgeExtraRolls || 0));
 }
 
-function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mistakes=0) {
+function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mistakes=0, mistyped=[]) {
   mistakes=Math.max(mistakes,state.curseMistakes?.[state.nextWord] || 0);
   if(state.curseMistakes)state.curseMistakes=Object.fromEntries(Object.entries(state.curseMistakes).filter(([index])=>Number(index)>state.nextWord));
   const word = typingWord(state);
@@ -189,6 +190,13 @@ function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mi
   state.intervalCount += count-(prefixTransition?1:0);
   state.intervalSum += sum-(prefixTransition?transitionMs:0);
   state.intervalSquares += squares-(prefixTransition?transitionMs**2:0);
+  if (state.agency) {
+    if (correct && word.color === 'red') state.agencyPower += 1;
+    if (correct && word.color === 'gold') state.agencySpecial += 1;
+    if (word.color === 'orange') state.agencyOrange += agencyOrangeLetters(word.text, text, mistyped);
+    if (correct && word.color === 'blue') state.shield = Math.min(1, state.shield + 0.1 / Math.max(1, state.combatDivisor || 1));
+    return {correct,color:word.color};
+  }
   if (correct) {
     if (!state.balanced) {
       state.growth += state.green * 0.04;
@@ -212,10 +220,14 @@ function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mi
   return {correct,color:word.color};
 }
 
-function finishWord(state, text, count, sum, squares, transitionMs, gaps, mistakes=0) {
+function agencyOrangeLetters(expected, text, mistyped) {
+  return [...expected].reduce((total, letter, index) => total + (letter === text[index] && !mistyped.includes(index) ? 1 : 0), 0);
+}
+
+function finishWord(state, text, count, sum, squares, transitionMs, gaps, mistakes=0, mistyped) {
   const word=typingWord(state),expected=word.text+' ';
   if(word.summonSlot===undefined)state.attackAcceptedCharacters=(state.attackAcceptedCharacters || 0)+[...text].filter((letter,index)=>letter===expected[index]).length;
-  const run=()=>finishWordCore(state,text,count,sum,squares,transitionMs,gaps,mistakes);
+  const run=()=>finishWordCore(state,text,count,sum,squares,transitionMs,gaps,mistakes,mistyped);
   return sleeping(state)?deferDefense(state,run):run();
 }
 
@@ -246,6 +258,25 @@ function releaseStandardAttack(state, random = Math.random) {
 }
 
 function releaseAttackCore(state,random=Math.random) {
+  if (state.agency) {
+    const move = state.agencyMove || 'weak';
+    const divisor = Math.max(1, state.combatDivisor || 1);
+    const consistency = consistencyMultiplier(state.intervalCount, state.intervalSum, state.intervalSquares);
+    const base = state.characters / divisor;
+    const accuracy = state.characters / Math.max(1, state.characters + (state.attackErrors || 0));
+    const orangeBonus = state.agencyOrange / divisor;
+    const multiplier = consistency * accuracy * AGENCY_MOVES[move].scale;
+    const attack = { base, power: base * multiplier + orangeBonus, multiplier, consistency, accuracy,
+      orangeBonus, critical:false, moveId:move, moveLabel:AGENCY_MOVES[move].release, agencyMove:move, agencyTargetCode:state.agencyTargetCode };
+    Object.assign(state, { wordsInAttack:0, characters:0, attackErrors:0, intervalCount:0, intervalSum:0,
+      intervalSquares:0, agencyOrange:0, agencyMove:null, agencyTargetCode:null, consistency });
+    if (state.summonPrefix) {
+      state.summonWaiting = true;
+      if (state.issuedWords) state.issuedWords = state.issuedWords.filter(word=>word.index<state.nextWord);
+      if (state.previewWords) state.previewWords = state.previewWords.filter(word=>word.index<state.nextWord);
+    }
+    return attack;
+  }
   const index=state.krakenAttackIndex || 0;
   const attack=releaseStandardAttack(state,random);
   if(state.summonPrefix) {
@@ -265,4 +296,4 @@ function releaseAttack(state,random=Math.random) {
   return releaseSleepAttack(state,()=>releaseAttackCore(state,random));
 }
 
-module.exports = { goldWordExtension, BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, WORDS, GRADE_OPTIONS, wordsForGrades, wordAt, typingWord, attackWordLimit, isLastAttackWord, requiresWordSpace, consistencyMultiplier, createTypingState, finishWord, releaseAttack, attackProgress, typingAttackProgress, dodgeChance, effectiveDodgeChance, proportionalPlayerPoint, initializeBalanced };
+module.exports = { randomAt, goldWordExtension, BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, WORDS, GRADE_OPTIONS, wordsForGrades, wordAt, typingWord, attackWordLimit, isLastAttackWord, requiresWordSpace, consistencyMultiplier, createTypingState, finishWord, releaseAttack, attackProgress, typingAttackProgress, dodgeChance, effectiveDodgeChance, proportionalPlayerPoint, initializeBalanced, agencyOrangeLetters };

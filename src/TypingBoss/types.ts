@@ -65,6 +65,12 @@ export interface TypingBossLeaderboardEntry {
   strongestAttack: TypingBossAttackStats | null;
 }
 export interface TypingBossTypingState {
+  agency?: boolean;
+  agencyMove?: AgencyMove | null;
+  agencyTargetCode?: string | null;
+  agencyPower?: number;
+  agencySpecial?: number;
+  agencyOrange?: number;
   sleepTurns?:number;
   sleepAt?:number;
   sleepBankCharacters?:number;
@@ -148,7 +154,13 @@ export interface RotcapSummon {
   slot:number;alive:boolean;hp:number;maxHp:number;changedAt:number;attackAt?:number;attackId?:string;
   hurt?:{id:string;at:number;tier:DragonHurtTier};
 }
-export type TypingBossWordResult = [number, string, number, number, number, (number | null)?, (number[] | null)?, {ticket:string;mistakes:number}?];
+export type TypingBossWordResult = [number, string, number, number, number, (number | null)?, (number[] | null)?, {ticket:string;mistakes:number;mistyped?:number[]}?];
+export type AgencyMove = 'weak' | 'strong' | 'special';
+export type AgencyDirection = 'up' | 'left' | 'down' | 'right';
+export type AgencyPoint = { x: number; y: number };
+export type AgencyAim = AgencyPoint & { rx: number; ry: number; locked: boolean; move: AgencyMove };
+export type AgencyActor = { slot?: number; position?: AgencyPoint; stepsRemaining?: number; move: AgencyMove | null; power: number; special: number };
+export type AgencyCommand = {kind:'move';direction:AgencyDirection} | {kind:'select';move:AgencyMove;targetCode?:string} | {kind:'confirm'|'cancel'};
 export type TypingBossMoveId = "weak" | "strong" | "special" | "potion";
 export type TypingBossProjectileKind =
   | "damage"
@@ -159,6 +171,9 @@ export type TypingBossProjectileKind =
 export type TypingBossProjectileResult = "pending" | "hit" | "miss" | "evade";
 
 export interface TypingBossPlayer {
+  paladinShielded?: boolean;
+  agency?: AgencyActor;
+  nicknameUpdatedAt?: number;
   sleeping?:boolean;
   sleepAt?:number|null;
   consumedAt?:number|null;
@@ -209,6 +224,10 @@ export interface TypingBossPlayer {
 
 export interface WyrmAction {id:string;kind:'wyrmBite'|'slam'|'overrun'|'burrow'|'consume'|'spitOut';at:number;until:number;targetCode?:string}
 export interface TypingBossBoss {
+  agency?: AgencyActor;
+  agencyAim?: AgencyAim | null;
+  agencyCarry?: number;
+  attackTargetCodes?: string[];
   rotcaps?: RotcapSummon[];
   formStage?:number;
   wyrmSpitAt?:number|null;
@@ -274,6 +293,8 @@ export interface TypingBossLogEntry {
 }
 
 export interface TypingBossSessionSnapshot {
+  inactivityRetreats?: boolean;
+  agency?: boolean;
   networkMode?: BattleNetworkMode;
   battleView?: 'personal' | 'full';
   teamActivity?: {damage:number;healing:number;revives:number};

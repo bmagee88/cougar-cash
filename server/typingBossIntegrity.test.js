@@ -61,6 +61,22 @@ test('correcting a mistake retains letter power, records accuracy and does not a
   assert.equal(h.state.totalCharacters,rec[1].length+3);
 });
 
+test('Agency word tickets bind the corrected positions used for orange power',t=>{
+  const h=room(t),agency=require('./typingBossAgency');
+  h.session.agency=true;
+  agency.initializeAgency(h.session);
+  agency.command(h.session,{role:'player',actorCode:h.player.code},{kind:'select',move:'weak'});
+  while(rules.typingWord(h.state).color!=='orange')h.state.seed++;
+  const rec=h.record();h.advance();
+  rec[7].mistakes=1;rec[7].mistyped=[0];
+  const bad=structuredClone(rec);bad[7].mistyped=[rec[1].length];
+  assert.throws(()=>h.submit([bad]),/mistyped letter positions/);
+  h.submit([rec]);
+  assert.equal(h.state.agencyOrange,rec[1].trimEnd().length-1);
+  const edited=structuredClone(rec);edited[7].mistyped=[1];
+  assert.throws(()=>h.submit([edited]),/different result/);
+});
+
 test('protected necromancer attacks issue a new summon roster at the boundary and retries deal damage once',t=>{
   const h=room(t),summons=require('./typingBossSummons');
   h.player.classId=h.state.ability='necromancer';h.session.teamMode=true;h.session.teamHealth={hp:100,maxHp:100};

@@ -3,6 +3,14 @@ import { Link as RouterLink } from "react-router-dom";
 
 const tiles = [
   {
+    path: "/mutimatch",
+    title: "Mutimatch",
+    subtitle: "Match file types to every program that opens them, or create your own word bank.",
+    emoji: "🗂️",
+    gradient: "linear-gradient(135deg, #6950df, #a28aff, #f9d998)",
+    category: "game",
+  },
+  {
     path: "/word-web",
     title: "Word Web",
     subtitle: "Follow your curiosity through a student dictionary of connected words.",

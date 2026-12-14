@@ -1,7 +1,7 @@
 import React from 'react';
 import {fireEvent,render,screen,waitFor} from '@testing-library/react';
 import HostPromotionMenu from './HostPromotionMenu';
-import {setTypingBossPlayerPromotion} from './api';
+import {renameTypingBossPlayer,setTypingBossPlayerPromotion} from './api';
 import {TypingBossSessionSnapshot} from './types';
 declare const test:any,expect:any,jest:any;
 jest.mock('./api');
@@ -22,4 +22,19 @@ test('host modal lists all players and offers all three promotion tiers',async()
   await waitFor(()=>expect((screen.getByRole('combobox',{name:'Promotion for Blair'}) as HTMLSelectElement).disabled).toBe(false));
   fireEvent.change(screen.getByRole('combobox',{name:'Promotion for Blair'}),{target:{value:'2'}});
   await waitFor(()=>expect(setTypingBossPlayerPromotion).toHaveBeenCalledWith('bossABC','host-secret','b',2,'test-only-promotion'));
+});
+
+test('the host saves the edited name for the chosen player from the promotion dialog',async()=>{
+  const session={id:'bossABC',status:'active',players:[{code:'a',name:'Alex'},{code:'b',name:'Blair'}]} as TypingBossSessionSnapshot;
+  const updated={...session,players:[session.players[0],{...session.players[1],name:'Mint Owl'}]};
+  (renameTypingBossPlayer as any).mockResolvedValue({session:updated});
+  const onUpdate=jest.fn();
+  const view=render(<HostPromotionMenu session={session} hostToken="host-secret" onUpdate={onUpdate}/>);
+  fireEvent.click(screen.getByRole('button',{name:'Player promotions'}));
+  fireEvent.change(screen.getByRole('textbox',{name:'Player name for Blair'}),{target:{value:' Mint Owl '}});
+  fireEvent.click(screen.getAllByRole('button',{name:'Save name'})[1]);
+  await waitFor(()=>expect(onUpdate).toHaveBeenCalledWith(updated));
+  expect(renameTypingBossPlayer).toHaveBeenCalledWith('bossABC','host-secret','b','Mint Owl');
+  view.rerender(<HostPromotionMenu session={updated} hostToken="host-secret" onUpdate={onUpdate}/>);
+  expect((screen.getByRole('textbox',{name:'Player name for Mint Owl'}) as HTMLInputElement).value).toBe('Mint Owl');
 });

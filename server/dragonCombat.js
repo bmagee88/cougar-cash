@@ -7,6 +7,10 @@ function combatState(session) {
 }
 
 function clearDragonCombat(session) {
+  delete session.bossAimSeed;
+  delete session.queuedWyrmBurrowed;
+  session.agencyAim = null;
+  session.agencyCarry = 0;
   if(session.boss?.id==='giantSandWyrm') {
     session.boss.wyrmAction=null;session.boss.wyrmBurrowed=false;session.boss.wyrmSpitAt=null;
     for(const player of session.players?.values() || []) {player.consumeId=null;player.consumedAt=null;player.consumedUntil=null;}

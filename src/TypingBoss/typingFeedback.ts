@@ -1,6 +1,7 @@
 import {combatNumber} from './combatNumbers';
 import { effectiveDodgeChance, typingWord } from "./proportionalRules";
 import { TypingBossTypingState } from "./types";
+import {AGENCY_CHARGE} from './agencyRules';
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -32,7 +33,17 @@ export function wordReward(before: TypingBossTypingState, after: TypingBossTypin
   if((before.sleepTurns || 0)>0)return {...base,label:typingWord(before).summonSlot!==undefined?'Zombie strikes':'Letters stored · keep typing',color:'#2dd4bf',bonus:false};
   const issued = typingWord(before);
   if(issued.summonSlot!==undefined)return {...base,label:correct?(before.ability==='rot'?'Rotcap claws!':'Zombie attacks!'):'Summon word missed',color:'#71952c',bonus:false};
+  if(before.agency && color==='orange') {
+    const gain=((after.agencyOrange || 0)-(before.agencyOrange || 0))/Math.max(1,before.combatDivisor || 1);
+    return {...base,label:gain>0?`Power +${combatNumber(gain)}`:'Entered · no bonus',color:'#fdba74',bonus:gain>0};
+  }
   if (!correct) return { ...base, label: "Entered · no bonus", color: "#94a3b8", bonus: false };
+  if(before.agency && (color==='red' || color==='gold')) {
+    const charge=color==='red'?after.agencyPower:after.agencySpecial;
+    const name=color==='red'?'Power':'Special';
+    return {...base,label:`${name} ${(charge || 0)%AGENCY_CHARGE===0?'ready':'charge +1'}`,color:color==='red'?'#fda4af':'#fde047',bonus:true};
+  }
+  if (before.agency && color==='green') return {...base,label:'Perfect word',color:'#86efac',bonus:false};
   if(before.ability==='rot' && color==='blue') {
     const trigger=!before.balanced || before.balancedRandomColors || issued.trigger;
     return {...base,label:trigger?'Rotcap summoned!':'Perfect word',color:'#7dd3fc',bonus:Boolean(trigger)};

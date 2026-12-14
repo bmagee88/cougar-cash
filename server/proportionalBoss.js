@@ -4,6 +4,8 @@ const {finishTimedBattle}=require('./typingBossLifecycle');
 const krakenCombat=require('./krakenCombat');
 const wyrmCombat=require('./wyrmCombat');
 const rotCombat=require('./rotCombat');
+const agency=require('./typingBossAgency');
+const {AGENCY_CHARGE,AGENCY_POSITION_SCALE,agencySupportKind}=require('../src/TypingBoss/agencyRules');
 const {ROT_ACTIONS}=require('../src/TypingBoss/rotRules');
 const {ROTCAP_CLAW_IMPACT_MS,ROTCAP_SPAWN_MS}=require('../src/TypingBoss/rotcapRules');
 const {WYRM_ACTIONS}=require('../src/TypingBoss/wyrmRules');
@@ -17,7 +19,7 @@ const integrity = require('./typingBossIntegrity');
 const {summonZombie,loseSummon,prepareSummonWords,weightedTargetIndex}=require('./typingBossSummons');
 const { requestDragonAttack, recordDragonHurt, clearDragonCombat } = require("./dragonCombat");
 const { DRAGON_FLAME, dragonAttackDuration } = require("../src/TypingBoss/dragonHurtRules");
-const { createTypingState, typingWord, attackWordLimit, requiresWordSpace, finishWord, releaseAttack, typingAttackProgress, wordsForGrades, effectiveDodgeChance, dodgeChance, proportionalPlayerPoint, initializeBalanced } = require("../src/TypingBoss/proportionalRules");
+const { randomAt, createTypingState, typingWord, attackWordLimit, requiresWordSpace, finishWord, releaseAttack, typingAttackProgress, wordsForGrades, effectiveDodgeChance, dodgeChance, proportionalPlayerPoint, initializeBalanced } = require("../src/TypingBoss/proportionalRules");
 
 const round = value => Math.round(value * 100) / 100;
 const newState = ability => ({...createTypingState(crypto.randomBytes(4).readUInt32LE(), ability),wordProtocol:1});
@@ -45,14 +47,39 @@ function chooseBossAttack(session, random, attack={}) {
   return { kind, targets };
 }
 
-function resolveGoldSupport(session, actor, power, now, callbacks) {
+function planBossAttack(session, attack, fallbackRandom = Math.random) {
+  const seed = session.bossAimSeed;
+  let roll = 0;
+  const random = seed === undefined ? fallbackRandom : () => randomAt(seed, roll++, 0);
+  // Run the existing planners against projected counters so a preview can never advance combat.
+  const planning = {
+    boss: { id: session.boss.id, wyrmBurrowed: nextWyrmBurrowed(session) },
+    players: session.players, balanced: session.balanced, bossAttackIndex: session.bossAttackIndex,
+  };
+  const plan = chooseBossAttack(planning, random, attack);
+  return { plan, nextIndex: planning.bossAttackIndex, wyrmBurrowed: planning.boss.wyrmBurrowed };
+}
+
+function nextWyrmBurrowed(session) {
+  return session.dragonCombat?.queue.length ? session.queuedWyrmBurrowed : session.boss.wyrmBurrowed;
+}
+
+function bossAttackTargetCodes(session, now = Date.now()) {
+  if (session.status !== 'active' || session.countdownEndsAt > now) return [];
+  if (session.agency) return agency.targets(session).map(player=>player.code);
+  if (session.bossAimSeed === undefined) return [];
+  const { gold, krakenAttackIndex } = session.typingHost;
+  return planBossAttack(session, { gold, krakenAttackIndex }).plan.targets.map(player => player.code);
+}
+
+function resolveGoldSupport(session, actor, power, now, callbacks, selected) {
   const roster = activePlayers(session);
   const byHp = (a, b) => a.hp - b.hp;
   let target, kind, moveLabel, amount;
   switch (actor.typing.ability) {
     case "cleric":
-      target = roster.filter(player => player.hp > 0 && player.hp < player.maxHp).sort(byHp)[0];
-      if (!target) return false;
+      target = selected || roster.filter(player => player.hp > 0 && player.hp < player.maxHp).sort(byHp)[0];
+      if (!target || target.hp >= target.maxHp) return false;
       kind = "heal"; moveLabel = "Golden Heal";
       amount = Math.min(target.maxHp - target.hp, power);
       changePlayerHealth(session,target,amount);
@@ -60,7 +87,7 @@ function resolveGoldSupport(session, actor, power, now, callbacks) {
       break;
     case "necromancer":
       if(session.teamMode)return false;
-      target = roster.find(player => player.hp <= 0);
+      target = selected || roster.find(player => player.hp <= 0);
       if (!target) return false;
       kind = "resurrect"; moveLabel = "Golden Revival";
       amount = Math.min(target.maxHp, power);
@@ -70,11 +97,11 @@ function resolveGoldSupport(session, actor, power, now, callbacks) {
       actor.totalResurrections = (actor.totalResurrections || 0) + 1;
       break;
     case "paladin": {
-      const allies = roster.filter(player => player !== actor && player.hp > 0).sort(byHp);
-      target = allies.find(player => !player.typing.shield && !player.typing.paladinShield) || allies[0];
-      if (!target) return false;
+      const allies = roster.filter(player => player !== actor && player.hp > 0 && !(player.typing.paladinShield > 0)).sort(byHp);
+      target = selected || allies.find(player => !player.typing.shield) || allies[0];
+      if (!target || target.typing.paladinShield > 0) return false;
       kind = "buff"; moveLabel = "Golden Shield"; amount = power;
-      target.typing.paladinShield = (target.typing.paladinShield || 0) + power;
+      target.typing.paladinShield = power;
       actor.totalBuffs = (actor.totalBuffs || 0) + 1;
       break;
     }
@@ -91,12 +118,28 @@ function resolveGoldSupport(session, actor, power, now, callbacks) {
 function launchAttack(session, actor, attack, callbacks) {
   if(session.countdownEndsAt>Date.now())return false;
   if (actor === session.typingHost && attack.summonSlot===undefined) {
-    return requestDragonAttack(session, () => launchAttackNow(session, actor, { ...attack }, callbacks), callbacks);
+    if (finishTimedBattle(session)) { callbacks.broadcast(session); return false; }
+    if (session.status !== 'active' || session.boss.hp <= 0) return false;
+    if (attack.agencyMove) {
+      const plan = agency.releaseBossAttack(session, attack);
+      if (!plan) return false;
+      return requestDragonAttack(session, () => launchAttackNow(session, actor, attack, callbacks, plan), callbacks);
+    }
+    const { id } = session.boss;
+    const wyrm = id === 'giantSandWyrm';
+    const special = (id === 'ladyOfRot' && attack.gold) || (wyrm && (attack.gold || nextWyrmBurrowed(session)));
+    const canAttack = !attack.balanced || attack.power > 0 || special;
+    const planned = canAttack ? planBossAttack(session, attack, callbacks.random) : null;
+    delete session.bossAimSeed;
+    if (!planned) return false;
+    session.bossAttackIndex = planned.nextIndex;
+    if (wyrm) session.queuedWyrmBurrowed = planned.wyrmBurrowed;
+    return requestDragonAttack(session, () => launchAttackNow(session, actor, { ...attack }, callbacks, planned.plan), callbacks);
   }
   return launchAttackNow(session, actor, attack, callbacks);
 }
 
-function launchAttackNow(session, actor, attack, { schedule, broadcast, random = Math.random }) {
+function launchAttackNow(session, actor, attack, { schedule, broadcast, random = Math.random }, plannedAttack) {
   if (finishTimedBattle(session)) { broadcast(session); return false; }
   if (session.status !== 'active') return false;
   const now = Date.now();
@@ -109,6 +152,19 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   const summons=rotcap?session.boss.rotcaps:actor.summons;
   const attacker=summoned && summons?.find(summon=>summon.alive && summon.slot===attack.summonSlot);
   if(summoned && !attacker)return false;
+  if (!host && attack.agencyMove === 'special') {
+    const kind = agencySupportKind(actor.classId, session.teamMode);
+    if (kind) {
+      const target = session.players.get(attack.agencyTargetCode);
+      const used = agency.canSupport(session,target,kind) && attack.power > 0 &&
+        resolveGoldSupport(session, actor, attack.power, now, {schedule,broadcast}, target);
+      if (!used) actor.typing.agencySpecial += AGENCY_CHARGE;
+      broadcast(session);
+      return 0;
+    }
+    if (actor.classId === 'necromancer') summonZombie(actor,now);
+    if (actor.classId === 'rogue') actor.typing.dodgeExtraRolls = (actor.typing.dodgeExtraRolls || 0) + 1;
+  }
   if(!host && !summoned && session.teamMode && actor.classId==='necromancer' && attack.gold) {
     summonZombie(actor,now);
     attack={...attack,gold:0,moveId:'special',moveLabel:'Raise Zombie'};
@@ -167,12 +223,17 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
   const damageScale=rotcap?1:ramp*windScale*(host?require('./bossForms').multiplier(session.boss):1);
   attack={...attack,power:attack.power*damageScale,multiplier:attack.multiplier*damageScale,damageMultiplier:ramp,secondWindMultiplier:windScale};
   for(const key of ['earnedPower','orangePower','criticalPower'])if(typeof attack[key]==='number')attack[key]*=damageScale;
-  if (attack.balanced && attack.power <= 0 && !(host && ((session.boss.id==='ladyOfRot' && attack.gold) || (session.boss.id==='giantSandWyrm' && (attack.gold || session.boss.wyrmBurrowed))))) return;
+  if (!plannedAttack && attack.balanced && attack.power <= 0) return;
   if(host && !rotcap)session.boss.turnsTaken=(session.boss.turnsTaken || 0)+1;
   const attackNumber = (host ? session.boss.turnsTaken : actor.turnsTaken) || 0;
-  const bossAttack = rotcap ? rotCombat.planClaw(session,random) : host ? chooseBossAttack(session, random, attack) : null;
-  const targets = bossAttack ? bossAttack.targets : [session.boss];
+  const bossAttack = rotcap ? rotCombat.planClaw(session,random) : plannedAttack;
   const wyrm=host && session.boss.id==='giantSandWyrm';
+  const targets = bossAttack ? bossAttack.targets.filter(target => !target.timedOut &&
+    (target.hp > 0 || (bossAttack.kind === 'sleepSpore' && target.secondWindWordsRemaining > 0)) &&
+    !(wyrm && target.consumedUntil > now)) : [session.boss];
+  if (bossAttack?.kind === 'burrow' || bossAttack?.kind === 'consume') {
+    session.boss.wyrmBurrowed = bossAttack.kind === 'burrow';
+  }
   if(wyrm)wyrmCombat.beginAction(session,bossAttack.kind,targets,{schedule,broadcast},now);
   if (!targets.length && !wyrm) return;
   if(wyrm && !targets.length){
@@ -195,7 +256,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
     source: host ? "boss" : actor.code, sourceName: host ? session.boss.name : actor.name,
     target: host ? target.code : "boss", kind: host ? "boss" : "damage",
     bossId: session.boss.id, moveId: attack.moveId,
-    moveLabel: rotcap ? 'Rotcap Claw' : bossAttack ? (ROT_ACTIONS[bossAttack.kind]?.label || WYRM_ACTIONS[bossAttack.kind]?.label || BOSS_ATTACK_LABELS[bossAttack.kind]) : summoned?'Zombie strike':attack.moveLabel || (actor.promoted?"Promoted strike":attack.multiplier >= 2 ? "Power attack" : "Quick attack"),
+    moveLabel: rotcap ? 'Rotcap Claw' : attack.agencyMove ? attack.moveLabel : bossAttack ? (ROT_ACTIONS[bossAttack.kind]?.label || WYRM_ACTIONS[bossAttack.kind]?.label || BOSS_ATTACK_LABELS[bossAttack.kind]) : summoned?'Zombie strike':attack.moveLabel || (actor.promoted?"Promoted strike":attack.multiplier >= 2 ? "Power attack" : "Quick attack"),
     ...(bossAttack ? { bossAttack: bossAttack.kind } : {}),
     ...(attack.balanced ? { balanced: true } : {}),
     multiplier: round(attack.multiplier), startedAt: now + windup, impactAt: now + windup + travel,
@@ -350,6 +411,7 @@ function submitWords(session, auth, records, callbacks) {
     if (!Number.isInteger(index) || index < 0) throw new Error("Invalid word index.");
     if(protectedTyping)integrity.checkRecord(session,state,record);
     if (index < state.nextWord) continue;
+    if (preview.agency && !preview.agencyMove) throw new Error('Choose an attack before typing.');
     if(preview.summonWaiting)throw new Error('Wait for the next summon word roster before starting another attack.');
     const word = typingWord(preview);
     const finalWord = !requiresWordSpace(preview, typeof text === "string" ? text : "");
@@ -381,7 +443,7 @@ function submitWords(session, auth, records, callbacks) {
           (count === length && preview.wordsInAttack !== 0 && transitionMs !== gaps[0]) ||
           (count !== length && transitionMs !== undefined)) throw new Error("Balanced key timing does not match the word.");
     }
-    finishWord(preview, text, count, sum, squares, transitionMs, gaps, record[7]?.mistakes || 0);
+    finishWord(preview, text, count, sum, squares, transitionMs, gaps, record[7]?.mistakes || 0, record[7]?.mistyped);
     if (preview.wordsInAttack === attackWordLimit(preview)) releaseAttack(preview, () => 1);
     addedCharacters += text.length;
     fresh.push(record);
@@ -391,10 +453,10 @@ function submitWords(session, auth, records, callbacks) {
     throw new Error("Typing arrived too quickly. Try again shortly.");
   }
   let combatChanged = false;
-  const abilityKeys = ['gold','dodgeBank','dodgeExtraRolls','balancedGuard','balancedOrangePower','balancedCritBonus','balancedHealingDeposit','shield','red','orange','green'];
+  const abilityKeys = ['gold','dodgeBank','dodgeExtraRolls','balancedGuard','balancedOrangePower','balancedCritBonus','balancedHealingDeposit','shield','red','orange','green','agencyPower','agencySpecial'];
   for (const [, text, count, sum, squares, transitionMs, gaps,proof] of fresh) {
     const before = abilityKeys.map(key => state[key] ?? 0);
-    const result = finishWord(state, text, count, sum, squares, transitionMs === null ? undefined : transitionMs, gaps,proof?.mistakes || 0);
+    const result = finishWord(state, text, count, sum, squares, transitionMs === null ? undefined : transitionMs, gaps,proof?.mistakes || 0,proof?.mistyped);
     if(result.summonSlot!==undefined && result.correct) {
       launchAttack(session,actor,{summonSlot:result.summonSlot,base:result.base,power:result.base,multiplier:1,critical:false,moveId:'weak'},callbacks);
       combatChanged=true;
@@ -426,6 +488,7 @@ function submitWords(session, auth, records, callbacks) {
       if (auth.role === "host") session.boss.attackCharacters = 0;
     }
   }
+  if (auth.role === 'host' && !state.agency && state.wordsInAttack > 0) session.bossAimSeed ??= crypto.randomBytes(4).readUInt32LE();
   if (fresh.length) callbacks.broadcast(session, { progressOnly: !combatChanged });
   return { nextWord: state.nextWord,...(state.summonPrefix?{summonPrefix:state.summonPrefix,summonWaiting:false}:{}),...(protectedTyping ? {issuedWords:integrity.commit(session,state,fresh,budget),previewWords:integrity.previewWords(state)} : {}) };
 }
@@ -436,6 +499,7 @@ function updateProgress(session, auth, wordIndex, characters, broadcast) {
   const actor = auth.role === "host" ? session.typingHost : session.players.get(auth.actorCode);
   const state = auth.role === "host" ? actor : actor?.typing;
   if (!state || (auth.role === "player" && (actor.timedOut || (actor.hp <= 0 && !(actor.secondWindWordsRemaining>0)) || actor.proneUntil>Date.now()))) return;
+  if (state.agency && !state.agencyMove) return;
   if(state.wordProtocol===1 && wordIndex>=state.nextWord+2)return;
   if (!Number.isInteger(wordIndex) || wordIndex < state.nextWord || wordIndex >= state.nextWord - state.wordsInAttack + attackWordLimit(state) ||
       !Number.isInteger(characters) || characters < 0 || characters > typingWord(state, wordIndex).text.length) return;
@@ -449,6 +513,7 @@ function updateProgress(session, auth, wordIndex, characters, broadcast) {
   const target = auth.role === "host" ? session.boss : actor;
   target.attackProgress = Math.round(typingAttackProgress(state, characters, wordIndex));
   if (auth.role === "host") {
+    if (!state.agency && (characters > 0 || wordIndex > state.nextWord)) session.bossAimSeed ??= crypto.randomBytes(4).readUInt32LE();
     // Cosmetic charge includes unsubmitted words, with exactly the same cursor
     // bounds as the existing progress bar. It cannot award combat power.
     let charge = state.characters + characters;
@@ -459,9 +524,9 @@ function updateProgress(session, auth, wordIndex, characters, broadcast) {
 }
 
 // Nested diffs preserve unchanged player objects on the client and avoid replaying logs/FX.
-function diffSnapshot(previous, current) {
+function diffSnapshot(previous, current, packedPositions = false) {
   const delta = {};
-  for (const key of ["status", "battleView", "teamActivity", "countdownEndsAt", "timeLimitSeconds", "battleEndsAt", "endReason", "timedResult", "closedAt", "expiresAt", "startingPlayers", "hpMultiplier", "balanced", "balancedRandomColors", "clericHealingPool", "clericHealingAllowance", "necroHealingPool", "teamMode", "teamHealth", "leaderboard"]) {
+  for (const key of ["status", "battleView", "teamActivity", "countdownEndsAt", "timeLimitSeconds", "battleEndsAt", "endReason", "timedResult", "closedAt", "expiresAt", "startingPlayers", "hpMultiplier", "agency", "balanced", "balancedRandomColors", "clericHealingPool", "clericHealingAllowance", "necroHealingPool", "teamMode", "teamHealth", "leaderboard"]) {
     if (JSON.stringify(previous[key]) !== JSON.stringify(current[key])) delta[key] = current[key];
   }
   if (current.typing) {
@@ -478,16 +543,32 @@ function diffSnapshot(previous, current) {
   if (Object.keys(boss).length) delta.boss = boss;
   const oldPlayers = new Map(previous.players.map(player => [player.code, player]));
   const players = [];
+  const positions = [];
   for (const player of current.players) {
     const old = oldPlayers.get(player.code);
     if (!old) { players.push(player); continue; }
     const patch = { code: player.code };
+    const agency = player.agency, prior = old.agency;
+    const compact = packedPositions && agency?.position && prior?.position && Number.isInteger(agency.slot) &&
+      agency.slot === prior.slot && Number.isInteger(agency.stepsRemaining);
+    if (compact) {
+      const moved = agency.position.x !== prior.position.x || agency.position.y !== prior.position.y;
+      if (moved) positions.push([agency.slot, Math.round(agency.position.x * AGENCY_POSITION_SCALE),
+        Math.round(agency.position.y * AGENCY_POSITION_SCALE), agency.stepsRemaining]);
+      const changes = {};
+      for (const key of ['move', 'power', 'special', 'stepsRemaining']) {
+        if (agency[key] !== prior[key] && !(moved && key === 'stepsRemaining')) changes[key] = agency[key];
+      }
+      if (Object.keys(changes).length) patch.agency = changes;
+    }
     for (const key of Object.keys(player)) {
+      if (key === 'agency' && compact) continue;
       if (JSON.stringify(player[key]) !== JSON.stringify(old[key])) patch[key] = player[key];
     }
     if (Object.keys(patch).length > 1) players.push(patch);
   }
   if (players.length) delta.players = players;
+  if (positions.length) delta.positions = positions;
   const playerCodes=new Set(current.players.map(player=>player.code));
   const removedPlayers=previous.players.filter(player=>!playerCodes.has(player.code)).map(player=>player.code);
   if(removedPlayers.length)delta.removePlayers=removedPlayers;
@@ -526,6 +607,7 @@ function addCountdownPlayer(session, player) {
   }
   if(session.balanced)host.balancedGuardMax=session.boss.maxHp;
   setCombatDivisors(session);
+  if(session.agency)agency.addPlayer(session,player);
 }
 
 function setCombatDivisors(session) {
@@ -593,7 +675,7 @@ function leaderboard(session) {
     ...stats(session.typingHost,bossDamage),strongestAttack:session.boss.strongestAttack ? {...session.boss.strongestAttack} : null}];
 }
 
-module.exports = { newState, submitWords, diffSnapshot, launchAttack, addCountdownPlayer, applyHpMultiplier, applyBalanced, leaderboard, updateProgress };
+module.exports = { newState, submitWords, diffSnapshot, launchAttack, addCountdownPlayer, applyHpMultiplier, applyBalanced, leaderboard, updateProgress, bossAttackTargetCodes };
 
 
 function applyGradeLevels(session, grades) {

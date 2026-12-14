@@ -189,6 +189,54 @@ test.each([10, 11, 20, 21, 30])("host and student battlefield share the formatio
   expect(screen.getByRole("region").innerHTML).toBe(sceneBefore);
 });
 
+test('the selected support target displays yellow alongside a red boss warning', () => {
+  const session=room(3);
+  session.boss.attackTargetCodes=['hero1'];
+  const {rerender}=render(<BattleScene session={session} ownCode="hero0" supportTarget="hero1"/>);
+  expect(screen.getByRole('img',{name:'Hero 1 is selected for support'}).classList.contains('agency-support-arrow')).toBe(true);
+  expect(screen.getByRole('img',{name:'Hero 1 is targeted by the boss'})).toBeTruthy();
+  rerender(<BattleScene session={session} ownCode="hero0" supportTarget="hero2"/>);
+  expect(screen.queryByRole('img',{name:'Hero 1 is selected for support'})).toBeNull();
+  expect(screen.getByRole('img',{name:'Hero 2 is selected for support'})).toBeTruthy();
+});
+
+test('the Paladin shield badge clears as soon as the shield is spent', () => {
+  const session = room(2);
+  const players = [{...session.players[0],paladinShielded:true},session.players[1]];
+  const {rerender} = render(<BattleScene session={{...session,players}}/>);
+  expect(screen.getByRole('img',{name:'Hero 0 has a Paladin shield'})).toBeTruthy();
+  rerender(<BattleScene session={{...session,players:[{...players[0],paladinShielded:false},players[1]]}} ownCode="hero1"/>);
+  expect(screen.queryByRole('img',{name:'Hero 0 has a Paladin shield'})).toBeNull();
+});
+
+test('red target triangles appear over the same players on the host and player scenes', () => {
+  const session = room(3);
+  session.boss.attackTargetCodes = ['hero0','hero1'];
+  const {rerender} = render(<BattleScene session={session}/>);
+  const targets = () => screen.queryAllByRole('img',{name:/is targeted by the boss/});
+  expect(targets().map(marker=>marker.getAttribute('aria-label')))
+    .toEqual(['Hero 0 is targeted by the boss','Hero 1 is targeted by the boss']);
+  expect(targets().every(marker=>marker.classList.contains('boss-target-arrow'))).toBe(true);
+  rerender(<BattleScene session={session} ownCode="hero0"/>);
+  expect(targets()).toHaveLength(2);
+  expect(screen.queryByRole('img',{name:'Your character'})).toBeNull();
+  rerender(<BattleScene session={{...session,boss:{...session.boss,attackTargetCodes:[]}}} ownCode="hero0"/>);
+  expect(targets()).toHaveLength(0);
+  expect(screen.getByRole('img',{name:'Your character'})).toBeTruthy();
+});
+
+test.each([['host', undefined], ['retreating player', 'hero0'], ['teammate', 'hero1']])('the %s view drops the retreating hero’s red marker even with an older target list', (_view, ownCode) => {
+  const session = room(3);
+  session.boss.attackTargetCodes = ['hero0', 'hero1'];
+  const {rerender} = render(<BattleScene session={session} ownCode={ownCode}/>);
+  expect(screen.getByRole('img', {name:'Hero 0 is targeted by the boss'})).toBeTruthy();
+
+  const players = session.players.map(player => player.code === 'hero0' ? {...player, timedOut:true} : player);
+  rerender(<BattleScene session={{...session, players}} ownCode={ownCode}/>);
+  expect(screen.queryByRole('img', {name:'Hero 0 is targeted by the boss'})).toBeNull();
+  expect(screen.getByRole('img', {name:'Hero 1 is targeted by the boss'})).toBeTruthy();
+});
+
 test("all projectiles animate in the battlefield and personal projectiles also appear beside profiles", () => {
   const session = room(2), now = Date.now();
   session.players[0].classId = "cleric";
