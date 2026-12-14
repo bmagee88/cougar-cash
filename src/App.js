@@ -47,7 +47,7 @@ const SoccerTypingGame = lazy(() => import("./SoccerTypingGame/SoccerTypingGame"
 const FishingTypingGame = lazy(() => import("./FishingTypingGame/FishingGame"));
 const ArticlesDirectory = lazy(() => import("./articles/ArticlesDirectory"));
 const WordWeb = lazy(() => import("./WordWeb/WordWeb"));
-const Mutimatch = lazy(() => import("./Mutimatch/Mutimatch"));
+const Multimatch = lazy(() => import("./Mutimatch/Mutimatch"));
 const SimpleMachinesArticle = lazy(() =>
   import("./articles/simple-machines/SimpleMachinesArticle")
 );
@@ -128,7 +128,8 @@ function App() {
             <Route path="/captive-chess" element={<CaptiveChess />} />
             <Route path="/cricket-climb" element={<CricketClimb />} />
             <Route path="/word-web" element={<WordWeb />} />
-            <Route path="/mutimatch" element={<Mutimatch />} />
+            <Route path="/multimatch" element={<Multimatch />} />
+            <Route path="/mutimatch" element={<Multimatch />} />
             <Route
               path="/games/vocab/shadow-boxing"
               element={<ShadowBoxingGame />}

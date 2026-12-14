@@ -4,11 +4,11 @@ import { Activity, activityContent, activityError } from "./activity";
 const header = new Uint8Array([0x89, 0x4d, 0x4d, 1]);
 const ivLength = 12;
 const maxBytes = 1024 * 1024;
-const tooLarge = "Mutimatch files must be 1 MB or smaller.";
-const invalid = "This file is damaged or isn’t a Mutimatch .mm file.";
+const tooLarge = "Multimatch files must be 1 MB or smaller.";
+const invalid = "This file is damaged or isn’t a Multimatch .mm file.";
 
 // .mma is an editable JSON draft. The editor creates the encrypted .mm after review.
-export const aiTemplate = `Create one Mutimatch classroom activity using my instructions below. If I haven't supplied a topic yet, ask me what to teach and wait for my reply.
+export const aiTemplate = `Create one Multimatch classroom activity using my instructions below. If I haven't supplied a topic yet, ask me what to teach and wait for my reply.
 
 All text students see must be at a Lexile level of 300L. This includes the title, bucket names, questions, word bank items and tooltips. Use short, simple words and sentences. Keep this reading level even if I give a different grade level.
 
@@ -77,7 +77,7 @@ function parseActivityJson(data: ArrayBuffer, encrypted = false): Activity {
   } catch {
     throw new Error("The .mma file must contain valid UTF-8 JSON. Ask the AI to regenerate it using the template.");
   }
-  if (!parsed || typeof parsed !== "object") throw new Error("The file must contain a Mutimatch activity.");
+  if (!parsed || typeof parsed !== "object") throw new Error("The file must contain a Multimatch activity.");
   const activity: Activity = "rows" in parsed ? fromPreview(parsed) : parsed;
   const problem = activityError(activity);
   if (problem) throw new Error(problem);
@@ -113,7 +113,7 @@ export async function readDraft(file: File): Promise<Activity> {
 // credentials. This hides text on casual inspection, not from app users.
 function formatKey() {
   if (!globalThis.crypto?.subtle) {
-    throw new Error("Open Mutimatch over HTTPS or on localhost to use .mm files.");
+    throw new Error("Open Multimatch over HTTPS or on localhost to use .mm files.");
   }
   const key = new Uint8Array([
     211, 67, 5, 132, 126, 91, 156, 239, 158, 110, 139, 1, 191, 159, 108, 121,
@@ -138,7 +138,7 @@ export async function encodeActivity(activity: Activity): Promise<Uint8Array> {
 }
 
 export async function readActivity(file: File): Promise<Activity> {
-  if (!/\.mm$/i.test(file.name)) throw new Error("Choose a Mutimatch file ending in .mm.");
+  if (!/\.mm$/i.test(file.name)) throw new Error("Choose a Multimatch file ending in .mm.");
   if (file.size > maxBytes) throw new Error(tooLarge);
   const bytes = new Uint8Array(await file.arrayBuffer());
   return decodeActivity(bytes);
@@ -148,7 +148,7 @@ async function decodeActivity(bytes: Uint8Array): Promise<Activity> {
   if (bytes.length <= header.length + ivLength + 16 || header.slice(0, 3).some((b, i) => b !== bytes[i])) {
     throw new Error(invalid);
   }
-  if (bytes[3] !== header[3]) throw new Error("This version of Mutimatch can’t open that file version.");
+  if (bytes[3] !== header[3]) throw new Error("This version of Multimatch can’t open that file version.");
   const key = await formatKey();
   const offset = header.length + ivLength;
   const iv = bytes.subarray(header.length, offset);
@@ -180,7 +180,7 @@ export async function downloadActivity(activity: Activity) {
   const bytes = await encodeActivity(activity);
   const stem = activity.title.replace(/\.mm$/i, "").replace(/[<>:"/\\|?*]/g, "-").slice(0, 90).trim();
   const link = document.createElement("a");
-  link.download = `${stem || "Mutimatch"}.mm`;
+  link.download = `${stem || "Multimatch"}.mm`;
   link.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
   document.body.appendChild(link);
   try {

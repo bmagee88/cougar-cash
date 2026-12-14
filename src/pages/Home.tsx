@@ -3,8 +3,8 @@ import { Link as RouterLink } from "react-router-dom";
 
 const tiles = [
   {
-    path: "/mutimatch",
-    title: "Mutimatch",
+    path: "/multimatch",
+    title: "Multimatch",
     subtitle: "Match file types to every program that opens them, or create your own word bank.",
     emoji: "🗂️",
     gradient: "linear-gradient(135deg, #6950df, #a28aff, #f9d998)",
