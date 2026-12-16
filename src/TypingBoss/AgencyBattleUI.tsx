@@ -8,11 +8,11 @@ const MOVES: AgencyMove[] = ['weak','strong','special'];
 const AIM_KEYS: Record<string, AgencyDirection> = {e:'up',s:'left',d:'down',f:'right'};
 const MOVE_KEYS: Record<string, AgencyDirection> = {ArrowUp:'up',ArrowLeft:'left',ArrowDown:'down',ArrowRight:'right'};
 
-export function AgencyMeters({actor,profile=false}:{actor?:Pick<AgencyActor,'power'|'special'>;profile?:boolean}) {
+export function AgencyMeters({actor,profile=false}:{actor?:Pick<AgencyActor,'power'|'special'|'agencyCharge'>;profile?:boolean}) {
   if (!actor) return null;
   return <div className={`agency-meters${profile?' agency-meters-profile':''}`}>
     {(['power','special'] as const).map(type=>{
-      const charge=actor[type] || 0, cost=AGENCY_CHARGE[type];
+      const charge=actor[type] || 0, cost=(actor.agencyCharge ?? AGENCY_CHARGE)[type];
       const full=Math.floor(charge/cost), remainder=charge%cost, fill=Math.min(100,charge/cost*100);
       const progress=full ? `${full} ready${remainder ? `, ${remainder} of ${cost} toward next` : ''}` : `${charge} of ${cost} letters`;
       const name=type==='power'?'Power':'Special';
@@ -41,7 +41,7 @@ export function AgencyArea({session,host}:{session:TypingBossSessionSnapshot;hos
 }
 
 export function AgencyMenu({session,credentials,actor,player,enabled,settling,onTargetPreview}:{session:TypingBossSessionSnapshot;credentials:TypingBossCredentials;
-  actor:Pick<AgencyActor,'power'|'special'>;player?:TypingBossPlayer;enabled:boolean;settling:boolean;onTargetPreview?:(code?:string)=>void}) {
+  actor:Pick<AgencyActor,'power'|'special'|'agencyCharge'>;player?:TypingBossPlayer;enabled:boolean;settling:boolean;onTargetPreview?:(code?:string)=>void}) {
   const host=Boolean(credentials.hostToken), aim=host && session.boss.agencyAim && !session.boss.agencyAim.locked;
   const [moveIndex,setMoveIndex]=useState(0), [choosingTarget,setChoosingTarget]=useState(false), [targetCode,setTargetCode]=useState<string>();
   const [error,setError]=useState(''), [waiting,setWaiting]=useState(false);
@@ -59,7 +59,8 @@ export function AgencyMenu({session,credentials,actor,player,enabled,settling,on
     (support==='resurrect' ? member.hp<=0 : member.hp>0));
   const picked=targets.find(member=>member.code===targetCode);
   const stepsRemaining=player?.agency?.stepsRemaining ?? AGENCY_STEPS;
-  const available=[true,actor.power>=AGENCY_CHARGE.power,actor.special>=AGENCY_CHARGE.special];
+  const costs=session.agencyCharge ?? AGENCY_CHARGE;
+  const available=[true,actor.power>=costs.power,actor.special>=costs.special];
   const ready=enabled && !settling;
   const previewCode=ready && choosingTarget ? picked?.code : undefined;
 

@@ -17,7 +17,7 @@ test('Agency menu previews targets with Up and Down and only submits on Enter',a
   const send=sendAgencyCommand as any;
   const preview=jest.fn();
   send.mockClear().mockResolvedValue({ok:true});
-  const view=render(<AgencyMenu session={room} credentials={credentials} actor={{power:69,special:99}} player={room.players[0]} enabled settling={false} onTargetPreview={preview}/>);
+  const view=render(<AgencyMenu session={room} credentials={credentials} actor={{power:24,special:39}} player={room.players[0]} enabled settling={false} onTargetPreview={preview}/>);
   expect((screen.getByRole('button',{name:/^Attack/}) as HTMLButtonElement).disabled).toBe(false);
   expect((screen.getByRole('button',{name:/Power attack/}) as HTMLButtonElement).disabled).toBe(true);
   expect((screen.getByRole('button',{name:/SPECIAL/}) as HTMLButtonElement).disabled).toBe(true);
@@ -25,7 +25,7 @@ test('Agency menu previews targets with Up and Down and only submits on Enter',a
   fireEvent.keyUp(window,{key:'ArrowLeft'});
   await waitFor(()=>expect(send).toHaveBeenCalledWith(room.id,credentials,{kind:'move',direction:'left'}));
 
-  view.rerender(<AgencyMenu session={room} credentials={credentials} actor={{power:69,special:100}} player={room.players[0]} enabled settling={false} onTargetPreview={preview}/>);
+  view.rerender(<AgencyMenu session={room} credentials={credentials} actor={{power:24,special:40}} player={room.players[0]} enabled settling={false} onTargetPreview={preview}/>);
   fireEvent.keyDown(window,{key:'d'});
   fireEvent.keyDown(window,{key:'Enter'});
   expect(screen.getByText('Choose who to heal')).toBeTruthy();
@@ -42,7 +42,7 @@ test('Agency menu previews targets with Up and Down and only submits on Enter',a
 test('Paladin targeting only offers heroes without an active Paladin shield',()=>{
   const player=room.players[1];
   const shielded={...room,players:[{...room.players[0],paladinShielded:true},player]};
-  render(<AgencyMenu session={shielded} credentials={credentials} actor={{power:0,special:100}} player={player} enabled settling={false}/>);
+  render(<AgencyMenu session={shielded} credentials={credentials} actor={{power:0,special:40}} player={player} enabled settling={false}/>);
   fireEvent.click(screen.getByRole('button',{name:/SPECIAL/}));
   expect(screen.getByText('Choose who to shield')).toBeTruthy();
   expect(screen.queryByRole('button',{name:/Ash/})).toBeNull();
@@ -87,14 +87,23 @@ test('the boss can aim by ESDF and all screens show the same oval once locked',a
   expect(screen.getAllByTestId('agency-aim-area').map(oval=>oval.getAttribute('cy'))).toEqual(['73','73']);
 });
 
-test('the boss can choose Power at 70 red letters while Special still needs 100 yellow letters',()=>{
-  render(<AgencyMenu session={room} credentials={{hostToken:'host-secret'}} actor={{power:70,special:99}} enabled settling={false}/>);
+test('the boss can choose Power at 25 red letters while Special still needs 40 yellow letters',()=>{
+  render(<AgencyMenu session={room} credentials={{hostToken:'host-secret'}} actor={{power:25,special:39}} enabled settling={false}/>);
+  expect((screen.getByRole('button',{name:/Power attack/}) as HTMLButtonElement).disabled).toBe(false);
+  expect((screen.getByRole('button',{name:/SPECIAL/}) as HTMLButtonElement).disabled).toBe(true);
+});
+
+test('three red letters fill 3 of 25 by default and custom costs control move availability',()=>{
+  render(<AgencyMeters actor={{power:3,special:0}}/>);
+  expect(screen.getByRole('progressbar',{name:'Power meter'}).getAttribute('aria-valuetext')).toBe('3 of 25 letters');
+  expect(screen.getByRole('progressbar',{name:'Special meter'}).getAttribute('aria-valuetext')).toBe('0 of 40 letters');
+  render(<AgencyMenu session={{...room,agencyCharge:{power:3,special:8}}} credentials={credentials} actor={{power:3,special:7}} enabled settling={false}/>);
   expect((screen.getByRole('button',{name:/Power attack/}) as HTMLButtonElement).disabled).toBe(false);
   expect((screen.getByRole('button',{name:/SPECIAL/}) as HTMLButtonElement).disabled).toBe(true);
 });
 
 test('charge bars use independent letter totals and show progress toward stacked charges',()=>{
-  render(<AgencyMeters actor={{power:175,special:50}} profile/>);
+  render(<AgencyMeters actor={{power:175,special:50,agencyCharge:{power:70,special:100}}} profile/>);
   const power=screen.getByRole('progressbar',{name:'Power meter'});
   expect(power.getAttribute('aria-valuetext')).toBe('2 ready, 35 of 70 toward next');
   expect(power.querySelector('b')?.style.width).toBe('50%');

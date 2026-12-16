@@ -55,7 +55,7 @@ test('Agency flashes the word box and immediately counts only first-try orange l
 test('Agency shows each earned letter immediately and announces readiness even when a word crosses the threshold',()=>{
   submit.mockImplementation(()=>new Promise(()=>{}));
   const state=createTypingState(123,'cleric');
-  Object.assign(state,{agency:true,agencyMove:'weak',agencyPower:69,agencySpecial:95,agencyOrange:0,wordProtocol:1});
+  Object.assign(state,{agency:true,agencyMove:'weak',agencyCharge:{power:70,special:100},agencyPower:69,agencySpecial:95,agencyOrange:0,wordProtocol:1});
   state.issuedWords=[
     {index:0,text:'red',color:'red',ticket:'a'.repeat(32)},
     {index:1,text:'sun',color:'gold',ticket:'b'.repeat(32)},

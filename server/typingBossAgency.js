@@ -8,12 +8,12 @@ const BOSS_MOVES = {
   ladyOfRot: { weak:'claw', strong:'sporeBomb', special:'sporeWave' },
 };
 
-function initializeActor(state) {
-  Object.assign(state, { agency:true, agencyMove:null, agencyTargetCode:null, agencyPower:0, agencySpecial:0, agencyOrange:0 });
+function initializeActor(state, agencyCharge) {
+  Object.assign(state, { agency:true, agencyCharge, agencyMove:null, agencyTargetCode:null, agencyPower:0, agencySpecial:0, agencyOrange:0 });
 }
 
 function addPlayer(session, player, index = session.players.size - 1) {
-  initializeActor(player.typing);
+  initializeActor(player.typing, session.agencyCharge);
   player.typing.ability ||= player.classId;
   player.agencyPosition = agencySpawn(index);
   player.agencySteps = AGENCY_STEPS;
@@ -22,7 +22,8 @@ function addPlayer(session, player, index = session.players.size - 1) {
 }
 
 function initializeAgency(session) {
-  initializeActor(session.typingHost);
+  session.agencyCharge ??= AGENCY_CHARGE;
+  initializeActor(session.typingHost, session.agencyCharge);
   session.agencyAim = null;
   session.agencyCarry = 0;
   session.agencyMovedAt = undefined;
@@ -31,7 +32,7 @@ function initializeAgency(session) {
 
 function actorView(state, position, stepsRemaining, slot) {
   if (!state?.agency) return undefined;
-  return { slot, position, stepsRemaining, move:state.agencyMove, power:state.agencyPower, special:state.agencySpecial };
+  return { agencyCharge:state.agencyCharge, slot, position, stepsRemaining, move:state.agencyMove, power:state.agencyPower, special:state.agencySpecial };
 }
 
 function canSupport(session, target, kind) {
@@ -41,8 +42,8 @@ function canSupport(session, target, kind) {
 }
 
 function startMove(state, move, targetCode = null) {
-  if (move === 'strong') state.agencyPower -= AGENCY_CHARGE.power;
-  if (move === 'special') state.agencySpecial -= AGENCY_CHARGE.special;
+  if (move === 'strong') state.agencyPower -= state.agencyCharge.power;
+  if (move === 'special') state.agencySpecial -= state.agencyCharge.special;
   state.agencyMove = move;
   state.agencyTargetCode = targetCode;
 }
@@ -89,7 +90,7 @@ function command(session, auth, input, now=Date.now()) {
 
   if (input.kind !== 'select' || !Object.hasOwn(AGENCY_MOVES,input.move)) throw new Error('Choose an attack.');
   const move = input.move;
-  if ((move === 'strong' && state.agencyPower < AGENCY_CHARGE.power) || (move === 'special' && state.agencySpecial < AGENCY_CHARGE.special)) {
+  if ((move === 'strong' && state.agencyPower < state.agencyCharge.power) || (move === 'special' && state.agencySpecial < state.agencyCharge.special)) {
     throw new Error('Charge this move before selecting it.');
   }
   if (host) {

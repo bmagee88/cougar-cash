@@ -21,6 +21,7 @@ const { queueBattleBroadcast } = require('./typingBossBroadcast');
 const { issuePlayerToken, playerForToken, checkCreationPassword } = require('./typingBossAuth');
 const { publicTypingState } = require('./typingBossIntegrity');
 const typingBossAgency = require('./typingBossAgency');
+const { AGENCY_CHARGE, validAgencyCharge } = require('../src/TypingBoss/agencyRules');
 const { studentView } = require('./typingBossAudience');
 
 const PORT = Number(
@@ -1461,6 +1462,7 @@ function getTypingBossSnapshot(session, options = {}) {
     if (session.inactivityRetreats === false) snapshot.inactivityRetreats = false;
     snapshot.agency = Boolean(session.agency);
     if (session.agency) {
+      snapshot.agencyCharge = session.agencyCharge;
       snapshot.boss.agency = typingBossAgency.actorView(session.typingHost);
       snapshot.boss.agencyAim = session.agencyAim;
       snapshot.boss.agencyCarry = Math.round(session.agencyCarry * 100) / 100;
@@ -2219,13 +2221,20 @@ async function handleStartTypingBossSession(req, res, session, url) {
     return;
   }
   if (session.mode === "proportional") {
+    const agency = body.agency ?? Boolean(session.agency);
+    const charge = body.agencyCharge === undefined ? session.agencyCharge || AGENCY_CHARGE : body.agencyCharge;
+    if (agency && !validAgencyCharge(charge)) {
+      sendError(res,400,'Power and Special require positive whole numbers of letters.');
+      return;
+    }
     if(body.teamMode !== undefined && typeof body.teamMode !== 'boolean') {sendError(res,400,'Team mode must be true or false.');return;}
     session.teamMode=body.teamMode !== false;
     if (body.balanced !== undefined && typeof body.balanced !== "boolean") { sendError(res,400,"Balanced must be true or false."); return; }
     if (body.balancedRandomColors !== undefined && typeof body.balancedRandomColors !== "boolean") { sendError(res,400,"Random colors must be true or false."); return; }
     proportionalBoss.applyWordFilters(session, body.gradeLevels, body.sentiments);
     proportionalBoss.applyHpMultiplier(session, body.hpMultiplier === undefined ? 1 : body.hpMultiplier);
-    session.agency = body.agency ?? Boolean(session.agency);
+    session.agency = agency;
+    session.agencyCharge = agency ? {power:charge.power, special:charge.special} : undefined;
     proportionalBoss.applyBalanced(session, !session.agency && body.balanced, body.balancedRandomColors);
     if (session.agency) typingBossAgency.initializeAgency(session);
     session.startingPlayers = session.players.size;

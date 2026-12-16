@@ -39,7 +39,7 @@ export function wordReward(before: TypingBossTypingState, after: TypingBossTypin
   }
   if(before.agency && (color==='red' || color==='gold')) {
     const field=color==='red'?'agencyPower':'agencySpecial';
-    const cost=color==='red'?AGENCY_CHARGE.power:AGENCY_CHARGE.special;
+    const cost=(before.agencyCharge ?? AGENCY_CHARGE)[color==='red'?'power':'special'];
     const start=before[field] || 0, end=after[field] || 0;
     if (end>start) {
       const name=color==='red'?'Power':'Special';

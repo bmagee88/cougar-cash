@@ -3,7 +3,10 @@ const AGENCY_MOVES = {
   strong: { label: 'Power attack', release: 'Power Strike', words: 10, scale: 1.3, rx: 11, ry: 13 },
   special: { label: 'SPECIAL', release: 'Special', words: 8, scale: 1.5, rx: 14, ry: 16 },
 };
-const AGENCY_CHARGE = { power: 70, special: 100 };
+const AGENCY_CHARGE = { power: 25, special: 40 };
+function validAgencyCharge(value) {
+  return [value?.power, value?.special].every(count => Number.isSafeInteger(count) && count > 0);
+}
 const AGENCY_STEPS = 3;
 const AGENCY_POSITION_SCALE = 100;
 const AGENCY_STEP_MS = 90;
@@ -36,4 +39,4 @@ function agencySupportKind(ability, teamMode) {
   return null;
 }
 
-module.exports = { AGENCY_MOVES, AGENCY_CHARGE, AGENCY_STEPS, AGENCY_POSITION_SCALE, AGENCY_STEP_MS, AGENCY_HERO_STEP, AGENCY_DIRECTIONS, AGENCY_BOUNDS, agencySpawn, moveAgencyPoint, insideAgencyAim, agencySupportKind };
+module.exports = { validAgencyCharge, AGENCY_MOVES, AGENCY_CHARGE, AGENCY_STEPS, AGENCY_POSITION_SCALE, AGENCY_STEP_MS, AGENCY_HERO_STEP, AGENCY_DIRECTIONS, AGENCY_BOUNDS, agencySpawn, moveAgencyPoint, insideAgencyAim, agencySupportKind };
