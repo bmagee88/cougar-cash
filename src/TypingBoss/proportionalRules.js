@@ -191,9 +191,7 @@ function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mi
   state.intervalSum += sum-(prefixTransition?transitionMs:0);
   state.intervalSquares += squares-(prefixTransition?transitionMs**2:0);
   if (state.agency) {
-    if (correct && word.color === 'red') state.agencyPower += 1;
-    if (correct && word.color === 'gold') state.agencySpecial += 1;
-    if (word.color === 'orange') state.agencyOrange += agencyOrangeLetters(word.text, text, mistyped);
+    addAgencyLetters(state, word, text, mistyped);
     if (correct && word.color === 'blue') state.shield = Math.min(1, state.shield + 0.1 / Math.max(1, state.combatDivisor || 1));
     return {correct,color:word.color};
   }
@@ -220,8 +218,13 @@ function finishWordCore(state, text, count, sum, squares, transitionMs, gaps, mi
   return {correct,color:word.color};
 }
 
-function agencyOrangeLetters(expected, text, mistyped) {
-  return [...expected].reduce((total, letter, index) => total + (letter === text[index] && !mistyped.includes(index) ? 1 : 0), 0);
+// The portrait calls this on a copy while typing. Only the colored letters
+// count, so committing the trailing space never adds another point.
+function addAgencyLetters(state, word, text, mistyped) {
+  const field = word.color === 'red' ? 'agencyPower' : word.color === 'gold' ? 'agencySpecial' : word.color === 'orange' ? 'agencyOrange' : null;
+  if (!field) return;
+  const earned = [...word.text].reduce((total, letter, index) => total + (letter === text[index] && !mistyped.includes(index) ? 1 : 0), 0);
+  state[field] = (state[field] || 0) + earned;
 }
 
 function finishWord(state, text, count, sum, squares, transitionMs, gaps, mistakes=0, mistyped) {
@@ -296,4 +299,4 @@ function releaseAttack(state,random=Math.random) {
   return releaseSleepAttack(state,()=>releaseAttackCore(state,random));
 }
 
-module.exports = { randomAt, goldWordExtension, BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, WORDS, GRADE_OPTIONS, wordsForGrades, wordAt, typingWord, attackWordLimit, isLastAttackWord, requiresWordSpace, consistencyMultiplier, createTypingState, finishWord, releaseAttack, attackProgress, typingAttackProgress, dodgeChance, effectiveDodgeChance, proportionalPlayerPoint, initializeBalanced, agencyOrangeLetters };
+module.exports = { randomAt, goldWordExtension, BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, WORDS, GRADE_OPTIONS, wordsForGrades, wordAt, typingWord, attackWordLimit, isLastAttackWord, requiresWordSpace, consistencyMultiplier, createTypingState, finishWord, releaseAttack, attackProgress, typingAttackProgress, dodgeChance, effectiveDodgeChance, proportionalPlayerPoint, initializeBalanced, addAgencyLetters };

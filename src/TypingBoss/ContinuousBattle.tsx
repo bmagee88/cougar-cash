@@ -2,7 +2,7 @@ import {combatNumber} from './combatNumbers';
 import React, { useEffect, useRef, useState } from "react";
 import { Alert, Box, Button, Chip, LinearProgress, Paper, Stack, Typography } from "@mui/material";
 import { submitTypingBossWords } from "./api";
-import { BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, agencyOrangeLetters, goldWordExtension, attackWordLimit, consistencyMultiplier, effectiveDodgeChance, finishWord, requiresWordSpace, releaseAttack, typingAttackProgress, typingWord } from "./proportionalRules";
+import { BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, addAgencyLetters, goldWordExtension, attackWordLimit, consistencyMultiplier, effectiveDodgeChance, finishWord, requiresWordSpace, releaseAttack, typingAttackProgress, typingWord } from "./proportionalRules";
 import {ROTCAP_SLOTS} from './rotcapRules';
 import { usePublishAttackProgress } from "./AttackProgress";
 import { TypingBossCredentials, TypingBossSessionSnapshot, TypingBossTypingState, TypingBossWordResult } from "./types";
@@ -17,7 +17,7 @@ import TeamActivityCue from './TeamActivityCue';
 import {promotionLevel,promotionDamageMultiplier} from './promotion';
 import useImpactShake from './useImpactShake';
 import {AgencyMenu} from './AgencyBattleUI';
-import {AGENCY_MOVES,agencySupportKind} from './agencyRules';
+import {AGENCY_CHARGE,AGENCY_MOVES,agencySupportKind} from './agencyRules';
 
 const colors = { blue: "#7dd3fc", orange: "#fdba74", red: "#ff6b6b", green: "#86efac", gold: "#fde047" };
 const goldAbilityText = {
@@ -275,8 +275,8 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
   const live = current.balanced && word.summonSlot===undefined ? previewBalancedWord(current,typed.current,word.text+" ",timing.current.gaps,word.color) : current;
   const multiplier = scheduled ? 1+(live.balancedCadenceBonus || 0) : current.balanced ? current.characters ? Math.max(0,current.balancedPower || 0) * Math.max(1,current.combatDivisor || 1) / current.characters : current.balancedQuality || 1.25 : consistencyMultiplier(current.intervalCount + timing.current.count,
     current.intervalSum + timing.current.sum, current.intervalSquares + timing.current.squares);
-  const profileState=current.agency ? {...current,agencyOrange:(current.agencyOrange || 0)+
-    (word.color==='orange' ? agencyOrangeLetters(word.text,typed.current,mistyped.current) : 0)} : current;
+  const profileState=current.agency ? {...current} : current;
+  if (current.agency) addAgencyLetters(profileState,word,typed.current,mistyped.current);
   const cycleStart = current.nextWord - current.wordsInAttack;
   // Reveal the extension on the gold word's last correct letter. The separator
   // still commits the word normally; finishWord then owns the same extra slots.
@@ -323,7 +323,13 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
         {profile?.player.agency?.stepsRemaining!==undefined && ` · Steps left ${profile.player.agency.stepsRemaining}`}
       </Typography>}
       <div className="typing-word-rewards" aria-hidden="true">{rewards.map(reward => <WordRewardBurst key={reward.id} reward={reward} onDone={clearReward} />)}</div>
-      <span id={wordDescriptionId} hidden>{word.text}{sleeping?' — sleep word; letters are stored':<>{word.summonSlot!==undefined && ` — ${rot?'Rotcap claw':'zombie summon'} word`}{word.color === "gold" && (current.agency?' — charges Special':" — golden ability word")}{rot && !current.agency && word.color==='blue' && (!scheduled || word.trigger) ? ' — summon a Rotcap' : word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}{!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}</>}</span>
+      <span id={wordDescriptionId} hidden>{word.text}{sleeping?' — sleep word; letters are stored':<>
+        {word.summonSlot!==undefined && ` — ${rot?'Rotcap claw':'zombie summon'} word`}
+        {current.agency && word.color==='red' && ' — charges Power'}
+        {word.color === "gold" && (current.agency?' — charges Special':" — golden ability word")}
+        {rot && !current.agency && word.color==='blue' && (!scheduled || word.trigger) ? ' — summon a Rotcap' : word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}
+        {!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}
+      </>}</span>
       <Box className="typing-word-window" sx={{ overflow: "hidden", my: 1, fontSize: { xs: 28, md: 36 }, fontFamily: "monospace", lineHeight: 1.5 }}>
         <Box key={cycleStart} data-testid="ten-word-row" aria-hidden="true" sx={{ whiteSpace: "pre", letterSpacing: 0, width: "max-content", transform: `translate3d(-${cursor}ch, 0, 0)`, transition: "transform 60ms linear", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
           {rowWords.map((item, offset) => {
@@ -349,7 +355,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
     {rot && !current.agency && <Chip size="small" label={`Rotcaps ${rotcapCount} / ${ROTCAP_SLOTS} · Blue summons or reinforces`} sx={{mt:1,color:'#a3e635'}}/>}
     <Box component="details" sx={{ mt: 1, color: "text.secondary", fontSize: 13 }}>
       <Box component="summary" sx={{ cursor: "pointer", width: "fit-content" }}>Help</Box>
-      {current.agency ? <Typography variant="body2">Perfect red and gold words charge Power and Special. Each first-try orange letter adds immediate power. Accuracy and rhythm determine attack strength. Finish your words before moving. The boss hits the heroes inside the locked oval when the final word is finished.</Typography> : <>
+      {current.agency ? <Typography variant="body2">Type {AGENCY_CHARGE.power} red letters for a Power attack or {AGENCY_CHARGE.special} yellow letters for a Special. Each letter you get right on the first try counts. Spaces don’t count. Extra letters carry over. Orange letters add immediate power. Accuracy and rhythm determine attack strength. Finish your words before moving. The boss hits the heroes inside the locked oval when the final word is finished.</Typography> : <>
       <Typography variant="body2">Correct letters earn attack power. Mistakes earn nothing and never subtract earned ATK or drain saved color banks. A bonus trigger still requires a fully correct word. Cadence and rhythm can add power, never reduce base damage.</Typography>
       {current.balanced && current.balancedRandomColors && <Typography variant="body2">Random colors: {Object.entries(current.ability==='monk'?MONK_BALANCED_COLOR_CHANCES:BALANCED_COLOR_CHANCES).map(([color,chance])=>`${color==='red'?'crit':color==='gold'?'special':color} ${Number(chance.toFixed(2))}%`).join(', ')}. Quality adds up to 25% to white-letter power and orange, blue, and red bank earnings when the gap is within twice your recent median plus 100 ms, with at least 300 ms allowed. Charge and crit banks still accumulate; perfect colored words activate bonuses. Colors are fixed for each generated word.</Typography>}
       {current.balanced && !scheduled && <Typography variant="body2" sx={{mt:1}}>White words build ATK. Orange words build Charge (yellow Prayer for Clerics); blue {rot?'builds HP for Rotcaps':'builds Block'}; red builds crit; green earns Dodge from smooth word transitions. Each character builds only its color category. Perfect colored words confirm their bonus immediately. Special words activate class abilities. Mistakes never drain saved power.</Typography>}

@@ -52,6 +52,38 @@ test('Agency flashes the word box and immediately counts only first-try orange l
   await waitFor(()=>expect(submit.mock.calls[0][2][0][7]).toEqual({ticket:'a'.repeat(32),mistakes:1,mistyped:[0]}));
 });
 
+test('Agency shows each earned letter immediately and announces readiness even when a word crosses the threshold',()=>{
+  submit.mockImplementation(()=>new Promise(()=>{}));
+  const state=createTypingState(123,'cleric');
+  Object.assign(state,{agency:true,agencyMove:'weak',agencyPower:69,agencySpecial:95,agencyOrange:0,wordProtocol:1});
+  state.issuedWords=[
+    {index:0,text:'red',color:'red',ticket:'a'.repeat(32)},
+    {index:1,text:'sun',color:'gold',ticket:'b'.repeat(32)},
+    {index:2,text:'day',color:'gold',ticket:'c'.repeat(32)},
+  ];
+  render(<ContinuousTyping sessionId="bossABC" credentials={{code:profilePlayer.code,playerToken:'c'.repeat(64)}} state={state} active profile={{player:profilePlayer,events:[]}}/>);
+  const input=screen.getByRole('textbox');
+  const power=screen.getByRole('progressbar',{name:'Power meter'});
+  const special=screen.getByRole('progressbar',{name:'Special meter'});
+  expect(displayedWord(input)).toBe('red — charges Power');
+  typeWord(input,'r',false);
+  expect(power.getAttribute('aria-valuetext')).toBe('1 ready');
+  expect(special.getAttribute('aria-valuenow')).toBe('95');
+  expect(submit).not.toHaveBeenCalled();
+  typeWord(input,'ed');
+  expect(power.getAttribute('aria-valuetext')).toBe('1 ready, 2 of 70 toward next');
+  expect(screen.getByText('Power ready')).toBeTruthy();
+  expect(displayedWord(input)).toBe('sun — charges Special');
+  typeWord(input,'!su',false);
+  expect(special.getAttribute('aria-valuenow')).toBe('96');
+  typeWord(input,'n');
+  expect(special.getAttribute('aria-valuenow')).toBe('97');
+  expect(screen.getByText('Special charge +2')).toBeTruthy();
+  typeWord(input,'day');
+  expect(screen.getByText('Special ready')).toBeTruthy();
+  expect(special.getAttribute('aria-valuetext')).toBe('1 ready');
+});
+
 test('retreated player typing stays disabled and submits no words',()=>{
   const state=createTypingState(123);state.wordProtocol=1;
   state.issuedWords=[{index:0,text:'cat',color:null,ticket:'a'.repeat(32)}];
