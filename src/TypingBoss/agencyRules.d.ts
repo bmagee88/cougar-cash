@@ -1,7 +1,7 @@
 import { AgencyAim, AgencyDirection, AgencyMove, AgencyPoint } from './types';
 
 export const AGENCY_MOVES: Record<AgencyMove, {label:string;release:string;words:number;scale:number;rx:number;ry:number}>;
-export const AGENCY_CHARGE: number;
+export const AGENCY_CHARGE: Readonly<{power:number;special:number}>;
 export const AGENCY_STEPS: number;
 export const AGENCY_POSITION_SCALE: number;
 export const AGENCY_STEP_MS: number;

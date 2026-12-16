@@ -12,14 +12,16 @@ export function AgencyMeters({actor,profile=false}:{actor?:Pick<AgencyActor,'pow
   if (!actor) return null;
   return <div className={`agency-meters${profile?' agency-meters-profile':''}`}>
     {(['power','special'] as const).map(type=>{
-      const charge=actor[type] || 0, full=Math.floor(charge/AGENCY_CHARGE), fill=Math.min(100,charge/AGENCY_CHARGE*100);
+      const charge=actor[type] || 0, cost=AGENCY_CHARGE[type];
+      const full=Math.floor(charge/cost), remainder=charge%cost, fill=Math.min(100,charge/cost*100);
+      const progress=full ? `${full} ready${remainder ? `, ${remainder} of ${cost} toward next` : ''}` : `${charge} of ${cost} letters`;
       const name=type==='power'?'Power':'Special';
       return <div key={type} className={`agency-meter agency-${type}`} data-ready={full>0}>
         {full>1 && <span className="agency-charge-count" aria-hidden="true">{full}</span>}
         <div className="agency-meter-track" role="progressbar" aria-label={`${name} meter`} aria-valuemin={0} aria-valuemax={100}
-          aria-valuenow={fill} aria-valuetext={`${full} ready`} title={`${name} · ${full} ready`}>
+          aria-valuenow={fill} aria-valuetext={progress} title={`${name} · ${progress}`}>
           <i style={{width:`${fill}%`}}/>
-          {full>0 && charge%AGENCY_CHARGE>0 && <b style={{width:`${charge%AGENCY_CHARGE/AGENCY_CHARGE*100}%`}}/>}
+          {full>0 && remainder>0 && <b style={{width:`${remainder/cost*100}%`}}/>}
         </div>
       </div>;
     })}
@@ -57,7 +59,7 @@ export function AgencyMenu({session,credentials,actor,player,enabled,settling,on
     (support==='resurrect' ? member.hp<=0 : member.hp>0));
   const picked=targets.find(member=>member.code===targetCode);
   const stepsRemaining=player?.agency?.stepsRemaining ?? AGENCY_STEPS;
-  const available=[true,actor.power>=AGENCY_CHARGE,actor.special>=AGENCY_CHARGE];
+  const available=[true,actor.power>=AGENCY_CHARGE.power,actor.special>=AGENCY_CHARGE.special];
   const ready=enabled && !settling;
   const previewCode=ready && choosingTarget ? picked?.code : undefined;
 

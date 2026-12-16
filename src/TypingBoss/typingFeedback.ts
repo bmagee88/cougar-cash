@@ -37,12 +37,17 @@ export function wordReward(before: TypingBossTypingState, after: TypingBossTypin
     const gain=((after.agencyOrange || 0)-(before.agencyOrange || 0))/Math.max(1,before.combatDivisor || 1);
     return {...base,label:gain>0?`Power +${combatNumber(gain)}`:'Entered · no bonus',color:'#fdba74',bonus:gain>0};
   }
-  if (!correct) return { ...base, label: "Entered · no bonus", color: "#94a3b8", bonus: false };
   if(before.agency && (color==='red' || color==='gold')) {
-    const charge=color==='red'?after.agencyPower:after.agencySpecial;
-    const name=color==='red'?'Power':'Special';
-    return {...base,label:`${name} ${(charge || 0)%AGENCY_CHARGE===0?'ready':'charge +1'}`,color:color==='red'?'#fda4af':'#fde047',bonus:true};
+    const field=color==='red'?'agencyPower':'agencySpecial';
+    const cost=color==='red'?AGENCY_CHARGE.power:AGENCY_CHARGE.special;
+    const start=before[field] || 0, end=after[field] || 0;
+    if (end>start) {
+      const name=color==='red'?'Power':'Special';
+      const ready=Math.floor(end/cost)>Math.floor(start/cost);
+      return {...base,label:`${name} ${ready?'ready':`charge +${end-start}`}`,color:color==='red'?'#fda4af':'#fde047',bonus:true};
+    }
   }
+  if (!correct) return { ...base, label: "Entered · no bonus", color: "#94a3b8", bonus: false };
   if (before.agency && color==='green') return {...base,label:'Perfect word',color:'#86efac',bonus:false};
   if(before.ability==='rot' && color==='blue') {
     const trigger=!before.balanced || before.balancedRandomColors || issued.trigger;

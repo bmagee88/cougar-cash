@@ -112,7 +112,7 @@ for(const [move, distance] of [['weak',2],['special',3]]) {
   test(`a standing hero needs ${distance} steps to escape the center of the ${move} oval`,()=>{
     for(const direction of ['right','down']) {
       const session=agencyRoom(1), player=session.players.get('0'), auth={role:'player',actorCode:'0'}, host={role:'host'};
-      session.typingHost.agencySpecial=AGENCY_CHARGE;
+      session.typingHost.agencySpecial=AGENCY_CHARGE.special;
       agency.command(session,host,{kind:'select',move});
       agency.command(session,host,{kind:'confirm'});
       player.agencyPosition={x:session.agencyAim.x,y:session.agencyAim.y};
@@ -125,33 +125,55 @@ for(const [move, distance] of [['weak',2],['special',3]]) {
   });
 }
 
+test('Agency unlocks at 70 red or 100 yellow letters and spends one charge per move',()=>{
+  for (const [move,field,cost] of [['strong','agencyPower',70],['special','agencySpecial',100]]) {
+    const s=agencyRoom(1), player=s.players.get('0'), auth={role:'player',actorCode:'0'};
+    player.typing[field]=cost-1;
+    assert.throws(()=>agency.command(s,auth,{kind:'select',move}),/Charge this move/);
+    player.typing[field]++;
+    agency.command(s,auth,{kind:'select',move});
+    assert.equal(player.typing[field],0);
+
+    const host={role:'host'};
+    s.typingHost[field]=cost+4;
+    agency.command(s,host,{kind:'select',move});
+    assert.equal(s.typingHost[field],cost+4);
+    agency.command(s,host,{kind:'confirm'});
+    assert.equal(s.typingHost[field],4);
+  }
+});
+
 test('Agency only spends a stored bar on selection and carries the remaining charges into the next attack',()=>{
   const s=agencyRoom(1),player=s.players.get('0'),auth={role:'player',actorCode:'0'},cb=callbacks();
   assert.throws(()=>agency.command(s,auth,{kind:'select',move:'strong'}),/Charge this move/);
   assert.throws(()=>agency.command(s,auth,{kind:'select',move:'special'}),/Charge this move/);
   assert.throws(()=>engine.submitWords(s,auth,agencyRecords(player.typing),cb),/Choose an attack/);
-  player.typing.agencyPower=AGENCY_CHARGE*2;
+  player.typing.agencyPower=AGENCY_CHARGE.power*2;
   agency.command(s,auth,{kind:'select',move:'strong'});
-  assert.equal(player.typing.agencyPower,AGENCY_CHARGE);
+  assert.equal(player.typing.agencyPower,AGENCY_CHARGE.power);
   assert.equal(rules.attackWordLimit(player.typing),AGENCY_MOVES.strong.words);
   assert.throws(()=>agency.command(s,auth,{kind:'move',direction:'down'}),/Finish typing/);
   const records=agencyRecords(player.typing);
-  const extraRed=records.filter(([index])=>rules.typingWord(player.typing,index).color==='red').length;
+  const extraRed=records.reduce((total,[index,text])=>total+(rules.typingWord(player.typing,index).color==='red'?text.trimEnd().length:0),0);
   engine.submitWords(s,auth,records,cb);
   assert.equal(player.typing.agencyMove,null);
-  assert.equal(player.typing.agencyPower,AGENCY_CHARGE+extraRed);
+  assert.equal(player.typing.agencyPower,AGENCY_CHARGE.power+extraRed);
   assert.equal(s.projectiles[0].moveLabel,'Power Strike');
   agency.command(s,auth,{kind:'select',move:'weak'});
   assert.equal(rules.attackWordLimit(player.typing),AGENCY_MOVES.weak.words);
 });
 
-test('Agency red and gold bank charges, corrected orange positions lose only their orange bonus, and release uses accuracy and rhythm',()=>{
+test('Agency banks each first-try colored letter, excludes spaces and uses accuracy and rhythm on release',()=>{
   const state=agencyRoom(1).typingHost;
   state.agencyMove='weak';
-  state.issuedWords=['red','gold','orange'].map((color,index)=>({index,color,text:'bob'}));
-  for (let index=0;index<3;index++) rules.finishWord(state,'bob ',index===0?3:4,400,40000,undefined,undefined,index===2?1:0,index===2?[0]:[]);
-  assert.equal(state.agencyPower,1);
-  assert.equal(state.agencySpecial,1);
+  state.issuedWords=['red','gold','orange','gold','red',null].map((color,index)=>({index,color,text:'bob'}));
+  for (let index=0;index<6;index++) {
+    const count=index===0 || index===5 ? 3 : 4;
+    const mistyped=index>=2 && index<=4 ? [0] : [];
+    rules.finishWord(state,index===5?'bob':'bob ',count,count*100,count*10000,undefined,undefined,mistyped.length,mistyped);
+  }
+  assert.equal(state.agencyPower,5);
+  assert.equal(state.agencySpecial,5);
   assert.equal(state.gold,undefined);
   assert.equal(state.red,0);
   assert.equal(state.agencyOrange,2);
@@ -200,13 +222,13 @@ test('Agency Clerics and Paladins cast on their chosen teammate',()=>{
   for(const [classId,kind] of [['cleric','heal'],['paladin','buff']]) {
     const s=agencyRoom(),actor=s.players.get('0'),first=s.players.get('1'),selected=s.players.get('2'),cb=callbacks();
     actor.classId=actor.typing.ability=classId;
-    actor.typing.agencySpecial=AGENCY_CHARGE;
+    actor.typing.agencySpecial=AGENCY_CHARGE.special;
     first.hp=10;selected.hp=50;
     const auth={role:'player',actorCode:'0'};
     assert.throws(()=>agency.command(s,auth,{kind:'select',move:'special',targetCode:'unknown'}),/available teammate/);
     agency.command(s,auth,{kind:'select',move:'special',targetCode:'2'});
     engine.submitWords(s,auth,agencyRecords(actor.typing),cb);
-    assert.equal(actor.typing.agencySpecial<AGENCY_CHARGE,true);
+    assert.equal(actor.typing.agencySpecial<AGENCY_CHARGE.special,true);
     assert.equal(s.projectiles[0].target,'2');
     assert.equal(s.projectiles[0].kind,kind);
     assert.equal(first.hp,10);
@@ -219,14 +241,14 @@ test('simultaneous Agency shield casts cannot stack and the second Paladin keeps
   for(const code of ['0','1']) {
     const actor=s.players.get(code);
     actor.classId=actor.typing.ability='paladin';
-    actor.typing.agencySpecial=AGENCY_CHARGE;
+    actor.typing.agencySpecial=AGENCY_CHARGE.special;
     agency.command(s,{role:'player',actorCode:code},{kind:'select',move:'special',targetCode:'2'});
   }
   for(const code of ['0','1']) engine.submitWords(s,{role:'player',actorCode:code},agencyRecords(s.players.get(code).typing),cb);
   assert.equal(s.projectiles.length,1);
   assert.equal(target.typing.paladinShield,s.projectiles[0].amount);
   const second={role:'player',actorCode:'1'};
-  assert.ok(s.players.get('1').typing.agencySpecial>=AGENCY_CHARGE);
+  assert.ok(s.players.get('1').typing.agencySpecial>=AGENCY_CHARGE.special);
   assert.throws(()=>agency.command(s,second,{kind:'select',move:'special',targetCode:'2'}),/available teammate/);
   target.typing.paladinShield=0;
   assert.equal(agency.command(s,second,{kind:'select',move:'special',targetCode:'2'}),true);

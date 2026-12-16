@@ -9,18 +9,18 @@ import {TypingBossSessionSnapshot} from './types';
 export default function BattleStatus({session}: {session: TypingBossSessionSnapshot}) {
   const clock=useCombatClock(session.serverNow), [,tick]=useState(0);
   useEffect(()=>{
-    if(session.status!=='active' || session.mode!=='proportional')return;
+    if(session.status!=='active')return;
     const timer=setInterval(()=>tick(value=>value+1),250);
     return ()=>clearInterval(timer);
-  },[session.status,session.mode]);
+  },[session.status]);
   const end=session.closedAt ? Date.parse(session.closedAt) : Date.now()+clock.current;
   const multiplier=damageMultiplier(session.countdownEndsAt,end);
   const team=session.teamHealth;
   return <Stack spacing={1} className="battle-status">
     <Stack direction="row" spacing={1} justifyContent="center" flexWrap="wrap">
       <BattleTimer session={session}/>
-      {session.mode==='proportional' && session.status!=='setup' && <Chip label={`Global damage ×${multiplier.toFixed(2)}`}
-        title="Both sides gain ×0.01 damage every two battle seconds. Healing and shields are unchanged." sx={{fontWeight:900}}/>}
+      {session.status!=='setup' && <Chip label={`Global damage ×${multiplier.toFixed(2)}`}
+        title="Both sides gain ×0.01 damage each second after the countdown. Healing and shields are unchanged." sx={{fontWeight:900}}/>}
     </Stack>
     {session.teamMode && team && <Box sx={{p:1.5,border:'1px solid #22c55e',borderRadius:2,bgcolor:'#102b24'}}>
       <Typography fontWeight={900}>Team HP · {combatNumber(team.hp)} / {combatNumber(team.maxHp)}</Typography>

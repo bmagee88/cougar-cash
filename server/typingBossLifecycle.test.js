@@ -125,16 +125,43 @@ test('LAN/WAN music policy is validated, published to every role, locked at coun
   }
 });
 
-test('Agency keeps the draft area private and streams the locked area and movement to both roles',async t=>{
-  t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
-  const server=loadServer(),session=server.createTypingBossSession({mode:'proportional',bossId:'emberWhelp',goldWords:true});
-  const api=async (route,body)=>{
+function battleApi(server,session) {
+  return async (route,body)=>{
     const parts=['api','typing-boss','sessions',session.id,route];
     const req=Object.assign(require('node:stream').Readable.from([JSON.stringify(body)]),{method:'POST'});
     const res={setHeader(){},writeHead(status){this.status=status;},end(text){this.body=JSON.parse(text);}};
     await server.handleTypingBossRequest(req,res,new URL(`http://localhost/${parts.join('/')}`),parts);
     return res;
   };
+}
+
+test('Classic quiz doubles boss and player damage after 100 battle seconds without boosting potions',async t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
+  const server=loadServer(),session=server.createTypingBossSession({mode:'old',bossId:'emberWhelp'});
+  const api=battleApi(server,session);
+  const {playerToken}=(await api('participants',{name:'Hero',classId:'cleric'})).body;
+  session.boss.attackIntervalMs=100000;
+  assert.equal((await api('start',{hostToken:session.hostToken})).status,200);
+  t.mock.timers.tick(5000+100000);
+  const shot=session.projectiles[0];
+  const [min,max]={'ember-snap':[12,18],'smoke-burst':[14,20],'small-flame':[16,22]}[shot.moveId];
+  assert.ok(Number.isInteger(shot.amount/2) && shot.amount/2>=min && shot.amount/2<=max);
+
+  for(const moveId of ['weak','potion']) {
+    const {challenge}=(await api('challenge',{playerToken,moveId})).body;
+    const answerText=session.challenges.get(challenge.id).correctAnswer;
+    const letters=challenge.question.length+answerText.length;
+    const result=await api('actions',{playerToken,challengeId:challenge.id,answerText,acceptedCharacters:letters,durationMs:letters*100});
+    assert.equal(result.status,201);
+    const base=letters*challenge.movePower*1.16*1.05;
+    assert.equal(session.projectiles.at(-1).amount,Math.round(base*(moveId==='weak'?2:1)));
+  }
+});
+
+test('Agency keeps the draft area private and streams the locked area and movement to both roles',async t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
+  const server=loadServer(),session=server.createTypingBossSession({mode:'proportional',bossId:'emberWhelp',goldWords:true});
+  const api=battleApi(server,session);
   const player=(await api('participants',{name:'Hero',classId:'cleric',goldWords:true})).body;
   const host={hostToken:session.hostToken}, guest={playerToken:player.playerToken};
   const start=await api('start',{...host,agency:true,balanced:true,formStage:0});

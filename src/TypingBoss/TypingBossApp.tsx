@@ -25,11 +25,12 @@ import BattleCountdown,{useBattleCountdown} from "./BattleCountdown";
 import BattleStatus from './BattleStatus';
 import {BATTLE_WIDTH,BATTLE_HEIGHT,battleScale} from './battleLayout';
 import InactivityWarning from './InactivityWarning';
-import {teamStartingHp} from './battleRules';
+import {damageMultiplier,teamStartingHp} from './battleRules';
 import TimeLimitSettings, {timeLimitSeconds} from './TimeLimitSettings';
 import BattleMusic from './BattleMusic';
 import BossAttackNameBar from './BossAttackNameBar';
 import {AgencyArea,AgencyMeters} from './AgencyBattleUI';
+import {AGENCY_CHARGE} from './agencyRules';
 import {partyVictoryAt,playerVictoryPose} from './victoryAnimation';
 import useVictoryCelebration from './useVictoryCelebration';
 import useBossVictoryColor from './useBossVictoryColor';
@@ -617,7 +618,8 @@ function liveAttackStats(
   player: TypingBossPlayer,
   stats: TypingProgressStats,
   answerInput: string,
-  now: number
+  now: number,
+  battleStart?: number
 ) {
   const totalKeystrokes = Math.max(stats.accepted + stats.mistakes, 1);
   const accuracy = clamp(stats.accepted / totalKeystrokes, 0, 1);
@@ -631,12 +633,14 @@ function liveAttackStats(
   const baseCharacters = challenge.question.length + answerLength;
   const buffMultiplier =
     challenge.kind === "damage" ? player.nextAttackMultiplier || 1 : 1;
+  const ramp = challenge.kind === "damage" ? damageMultiplier(battleStart, now) : 1;
   const totalMultiplier =
     challenge.movePower *
     speedMultiplier *
     accuracyMultiplier *
     streakMultiplier *
-    buffMultiplier;
+    buffMultiplier *
+    ramp;
   const estimatedAmount = Math.max(1, Math.round(baseCharacters * totalMultiplier));
 
   return {
@@ -1167,7 +1171,7 @@ function HostSessionPage() {
                 {session.name}
               </Typography>
               <StatusChip status={session.status} />
-              {session.mode === "proportional" && session.status !== "setup" && <Chip label={session.balanced ? "Balanced" : "Randomized"} size="small" />}
+              {session.mode === "proportional" && session.status !== "setup" && <Chip label={session.agency ? "Agency" : session.balanced ? "Balanced" : "Randomized"} size="small" />}
               <Chip
                 size="small"
                 label={connected ? "LIVE" : "OFFLINE"}
@@ -1240,13 +1244,14 @@ function HostSessionPage() {
             <Typography variant="body2" sx={{mb:2}}>{networkMode==='lan'?'LAN: battle music plays on the host computer.':'WAN: battle music plays on every connected device.'} Music starts with the countdown.</Typography>
             <TimeLimitSettings preset={timePreset} customMinutes={customMinutes} onPresetChange={setTimePreset}
               onCustomChange={setCustomMinutes} disabled={busy} />
+            <Typography variant="body2">Damage for both sides starts at ×1.00 and increases by ×0.01 each second after the countdown.</Typography>
           </Paper>}
           {session.mode === "proportional" && session.status === "setup" && <Paper variant="outlined" sx={{ p: 2.5 }}>
             <FormControlLabel label="Team mode" control={<Switch checked={teamMode} onChange={(_event,checked)=>setTeamMode(checked)} disabled={busy} inputProps={{'aria-label':'Team mode'}}/>}/>
             <Typography variant="body2">{teamMode ? 'One shared team HP bar, equal to the boss’s starting HP. Both HP totals scale with the number of players: three players means ×3 HP for each side. Each hero deals normal damage divided by the number of players. Each hero also has individual HP. Fallen heroes kneel and keep typing; three recovery words restore them to their feet. The round ends when either side runs out of HP.' : 'Second Wind replaces knockouts: keep typing at 75% damage, complete three words to recover to 40% HP, then gain five seconds of protection.'}</Typography>
             <FormControlLabel label="Agency" control={<Switch checked={agency} onChange={(_event,checked)=>setAgency(checked)} disabled={busy} inputProps={{'aria-label':'Agency'}}/>}/>
-            {agency ? <Typography variant="body2">Players choose their move and support targets. The boss aims each attack area, and heroes can move between typing runs.</Typography> : <>
-              <Typography variant="body2">Both sides’ damage starts at ×1.00 and increases by ×0.01 every two battle seconds. Dragon moves: 50% Tail Whip, 40% Bite/Fireball combined, 10% all-player attack.</Typography>
+            {agency ? <Typography variant="body2">Players choose their move and support targets. The boss aims each attack area, and heroes can move between typing runs. A Power attack takes {AGENCY_CHARGE.power} red letters and a Special takes {AGENCY_CHARGE.special} yellow letters.</Typography> : <>
+              <Typography variant="body2">Dragon moves are 50% Tail Whip, 40% Bite/Fireball combined and 10% all-player attack.</Typography>
               <FormControlLabel label="Balanced" control={<Switch checked={balanced} onChange={(_event, checked) => setBalanced(checked)} disabled={busy} inputProps={{ "aria-label": "Balanced" }} />} />
               {balanced && <FormControlLabel label="Random colors" control={<Switch checked={balancedRandomColors} onChange={(_event,checked)=>setBalancedRandomColors(checked)} disabled={busy} inputProps={{"aria-label":"Random colors"}}/>}/>}
               {balanced && <Typography variant="body2">{balancedRandomColors ? "Color chances per word: white 40%, orange 20%, blue 18%, green 15%, crit 4%, special 3%. Monks get 6% specials; their other chances scale down to keep the total at 100%. Banking stays active." : "Glowing triggers: extra attack every 127 correct letters, crit 131, Block 137, special 139, Dodge 149. First triggers are staggered; a trigger appears by every third attack. Monk specials repeat twice as often. Ordinary colored words bank power until their trigger."}</Typography>}
@@ -1653,6 +1658,8 @@ function PlayerBattlePanel({
   }, [me.classId, me.code, session.players]);
 
   const countdown=useBattleCountdown(session.countdownEndsAt,session.serverNow);
+  const clock=useCombatClock(session.serverNow);
+  const battleStart=session.countdownEndsAt == null ? undefined : session.countdownEndsAt-clock.current;
   const canAct = session.status === "active" && countdown===0 && !me.defeated && !busy;
 
   const startChallenge = useCallback(
@@ -1757,7 +1764,8 @@ function PlayerBattlePanel({
         meRef.current,
         finalTypingStats,
         answerText,
-        Date.now()
+        Date.now(),
+        battleStart
       );
       const steps: BonusStep[] = [
         {
@@ -1828,7 +1836,7 @@ function PlayerBattlePanel({
         setBusy(false);
       }
     },
-    [code, sessionId]
+    [battleStart, code, sessionId]
   );
 
   const processTypingKey = useCallback(
@@ -2076,6 +2084,7 @@ function PlayerBattlePanel({
               {mode === "typing" && challenge ? (
                 <TypingChallengeView
                   challenge={challenge}
+                  battleStart={battleStart}
                   player={me}
                   typingStats={typingStats}
                   typedQuestion={typedQuestion}
@@ -2264,6 +2273,7 @@ function TargetSelector({
 
 function TypingChallengeView({
   challenge,
+  battleStart,
   player,
   typingStats,
   typedQuestion,
@@ -2273,6 +2283,7 @@ function TypingChallengeView({
   busy,
 }: {
   challenge: TypingBossChallenge;
+  battleStart?: number;
   player: TypingBossPlayer;
   typingStats: TypingProgressStats;
   typedQuestion: string;
@@ -2293,7 +2304,8 @@ function TypingChallengeView({
     player,
     typingStats,
     answerInput,
-    now
+    now,
+    battleStart
   );
 
   return (

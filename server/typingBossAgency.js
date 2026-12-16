@@ -41,8 +41,8 @@ function canSupport(session, target, kind) {
 }
 
 function startMove(state, move, targetCode = null) {
-  if (move === 'strong') state.agencyPower -= AGENCY_CHARGE;
-  if (move === 'special') state.agencySpecial -= AGENCY_CHARGE;
+  if (move === 'strong') state.agencyPower -= AGENCY_CHARGE.power;
+  if (move === 'special') state.agencySpecial -= AGENCY_CHARGE.special;
   state.agencyMove = move;
   state.agencyTargetCode = targetCode;
 }
@@ -89,7 +89,7 @@ function command(session, auth, input, now=Date.now()) {
 
   if (input.kind !== 'select' || !Object.hasOwn(AGENCY_MOVES,input.move)) throw new Error('Choose an attack.');
   const move = input.move;
-  if ((move === 'strong' && state.agencyPower < AGENCY_CHARGE) || (move === 'special' && state.agencySpecial < AGENCY_CHARGE)) {
+  if ((move === 'strong' && state.agencyPower < AGENCY_CHARGE.power) || (move === 'special' && state.agencySpecial < AGENCY_CHARGE.special)) {
     throw new Error('Charge this move before selecting it.');
   }
   if (host) {

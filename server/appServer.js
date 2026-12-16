@@ -12,6 +12,7 @@ const {
 const { closePawPassPool, handlePawPassRequest } = require("./pawPass");
 const { handleDictionaryLookup } = require("./wordWeb");
 const proportionalBoss = require("./proportionalBoss");
+const { damageMultiplier } = require("../src/TypingBoss/battleRules");
 const { requestDragonAttack, recordDragonHurt } = require("./dragonCombat");
 const { DRAGON_FLAME, dragonAttackDuration } = require("../src/TypingBoss/dragonHurtRules");
 const typingBossLifecycle = require("./typingBossLifecycle");
@@ -1940,6 +1941,7 @@ function performTypingBossAttack(session) {
   session.boss.currentMoveLabel = move.label;
   session.boss.lastAttackAt = now;
   session.boss.nextAttackAt = now + session.boss.attackIntervalMs;
+  const ramp = damageMultiplier(session.countdownEndsAt, now);
 
   alivePlayers.forEach((player) => {
     const accuracy = typingBossAccuracy(player);
@@ -1954,7 +1956,7 @@ function performTypingBossAttack(session) {
       !willHit && player.classId === "rogue" && player.evadeReady && roll < baseHitChance
         ? "special"
         : "regular";
-    const amount = randomInt(move.damageMin, move.damageMax);
+    const amount = Math.round(randomInt(move.damageMin, move.damageMax) * ramp);
 
     const projectile = createTypingBossProjectile(session, {
       source: "boss",
@@ -2486,6 +2488,7 @@ async function handleSubmitTypingBossAction(req, res, session, url) {
   const streakMultiplier = isCorrect ? 1 + nextStreak * 0.05 : 1;
   const buffMultiplier =
     move.kind === "damage" ? player.nextAttackMultiplier || 1 : 1;
+  const ramp = move.kind === "damage" ? damageMultiplier(session.countdownEndsAt) : 1;
   const typedCharBase = Math.max(
     challenge.questionText.length + answerText.length,
     challenge.questionText.length + challenge.correctAnswer.length
@@ -2498,7 +2501,8 @@ async function handleSubmitTypingBossAction(req, res, session, url) {
         speedMultiplier *
         accuracyMultiplier *
         streakMultiplier *
-        buffMultiplier
+        buffMultiplier *
+        ramp
     )
   );
   const targetCode = challenge.targetCode;

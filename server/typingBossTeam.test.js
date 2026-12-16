@@ -27,8 +27,8 @@ function wordRecord(state,correct=true) {
   return [state.nextWord,correct?text:'!'.repeat(word.text.length)+(text.endsWith(' ')?' ':''),count,count*200,count*40000];
 }
 
-test('damage ramp starts after countdown and advances by .01 every two seconds',()=>{
-  for(const [elapsed,expected] of [[-5000,1],[0,1],[1000,1],[1999,1],[2000,1.01],[3999,1.01],[4000,1.02],[60000,1.3],[300000,2.5]])
+test('damage ramp starts after countdown and advances by .01 every second',()=>{
+  for(const [elapsed,expected] of [[-5000,1],[0,1],[999,1],[1000,1.01],[1999,1.01],[2000,1.02],[3999,1.03],[4000,1.04],[60000,1.6],[300000,4]])
     assert.equal(damageMultiplier(10000,10000+elapsed),expected);
   assert.equal(damageMultiplier(undefined,999999),1);
 });
@@ -89,9 +89,9 @@ test('both sides use the same ramp at attack launch and healing does not gain th
   for(const host of [false,true]) {
     const {s,cb,jobs,player}=room(1);s.countdownEndsAt=940000;
     engine.launchAttack(s,host?s.typingHost:player,hit(10),cb);
-    assert.equal(s.projectiles[0].amount,13);
+    assert.equal(s.projectiles[0].amount,16);
     jobs.shift()();
-    assert.equal(host?s.teamHealth.hp:s.boss.hp,87);
+    assert.equal(host?s.teamHealth.hp:s.boss.hp,84);
   }
   const {s,cb,player}=room(1);s.countdownEndsAt=940000;
   changePlayerHealth(s,player,-50);player.typing.ability='cleric';

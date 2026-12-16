@@ -158,7 +158,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
       const target = session.players.get(attack.agencyTargetCode);
       const used = agency.canSupport(session,target,kind) && attack.power > 0 &&
         resolveGoldSupport(session, actor, attack.power, now, {schedule,broadcast}, target);
-      if (!used) actor.typing.agencySpecial += AGENCY_CHARGE;
+      if (!used) actor.typing.agencySpecial += AGENCY_CHARGE.special;
       broadcast(session);
       return 0;
     }
