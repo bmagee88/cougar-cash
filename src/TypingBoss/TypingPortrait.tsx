@@ -90,7 +90,7 @@ export function DragonPortrait({ boss, events, serverNow, anchorRef, state, lett
   const defense = profileState ? portraitDefense(profileState,boss.maxHp) : null;
   return <div ref={anchorRef} data-boss-id={boss.id} style={{'--boss-portrait-bg':`url("${boss.id==='ladyOfRot'?ROT_SCENERY.distance:`${process.env.PUBLIC_URL || ''}/assets/typing-boss/kraken-concept-v1/background.png`}")`} as React.CSSProperties} className={`typing-portrait typing-dragon-portrait${special ? " typing-portrait-charged" : ""}`} data-testid={state ? "host-dragon-portrait" : "dragon-portrait"} aria-label={`${boss.name} ${state ? "host typing" : "personal opponent"} profile`}>
     <div className="portrait-scenery" aria-hidden="true" style={boss.id==='kraken'?{backgroundImage:`url("${process.env.PUBLIC_URL || ''}/assets/typing-boss/kraken-concept-v1/background.png")`,backgroundSize:'cover',backgroundPosition:'center'}:undefined} />
-    <AgencyMeters actor={state?.agency ? {power:state.agencyPower || 0,special:state.agencySpecial || 0} : boss.agency} profile/>
+    <AgencyMeters actor={state?.agency ? {agencyCharge:state.agencyCharge,power:state.agencyPower || 0,special:state.agencySpecial || 0} : boss.agency} profile/>
     {crit > 0 && <div className="portrait-crit-aura" aria-hidden="true"><i/><i/><i/></div>}
     {special && <div className="portrait-special" aria-hidden="true"><i/><i/><i/></div>}
     {defense && <div className="portrait-dodge" style={{opacity:Math.sqrt(defense.dodge)}} aria-hidden="true"/>}
@@ -130,7 +130,7 @@ export default function TypingPortrait({ player, events, serverNow, anchorRef, s
   return <div ref={anchorRef} className={`typing-portrait${asleep?' typing-portrait-sleeping':''}${knockedOut?' typing-portrait-ko':''}${battleDefeatPose?.state==='death'?' dragon-finishing-party':''}${level>0?" typing-portrait-promoted":""}${level===2?' typing-portrait-double-promoted':''}${prone?" typing-portrait-prone":""}${special ? " typing-portrait-charged" : ""}`}
     data-testid="typing-portrait" aria-label={`${player.name} typing profile`}>
     <div className="portrait-scenery" aria-hidden="true" />
-    {state.agency && !player.timedOut && <AgencyMeters actor={{power:state.agencyPower || 0,special:state.agencySpecial || 0}} profile/>}
+    {state.agency && !player.timedOut && <AgencyMeters actor={{agencyCharge:state.agencyCharge,power:state.agencyPower || 0,special:state.agencySpecial || 0}} profile/>}
     {crit > 0 && <div className="portrait-crit-aura" data-testid="portrait-crit-aura" aria-hidden="true"><i /><i /><i /></div>}
     <div className="portrait-special" data-testid="portrait-special" data-charged={special}
       style={{ opacity: special ? 1 : 0 }} aria-hidden="true"><i /><i /><i /></div>

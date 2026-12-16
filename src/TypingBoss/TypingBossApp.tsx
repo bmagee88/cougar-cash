@@ -30,7 +30,7 @@ import TimeLimitSettings, {timeLimitSeconds} from './TimeLimitSettings';
 import BattleMusic from './BattleMusic';
 import BossAttackNameBar from './BossAttackNameBar';
 import {AgencyArea,AgencyMeters} from './AgencyBattleUI';
-import {AGENCY_CHARGE} from './agencyRules';
+import {AGENCY_CHARGE, validAgencyCharge} from './agencyRules';
 import {partyVictoryAt,playerVictoryPose} from './victoryAnimation';
 import useVictoryCelebration from './useVictoryCelebration';
 import useBossVictoryColor from './useBossVictoryColor';
@@ -1063,6 +1063,12 @@ function HostSessionPage() {
   const selectedTimeLimit = timeLimitSeconds(timePreset, customMinutes);
   const [balanced, setBalanced] = useState(false);
   const [agency, setAgency] = useState(false);
+  const [agencyLetters,setAgencyLetters] = useState({power:String(AGENCY_CHARGE.power),special:String(AGENCY_CHARGE.special)});
+  const agencyCharge = {power:Number(agencyLetters.power),special:Number(agencyLetters.special)};
+  const savedPower=session?.agencyCharge?.power, savedSpecial=session?.agencyCharge?.special;
+  useEffect(()=>{
+    if (savedPower && savedSpecial) setAgencyLetters({power:String(savedPower),special:String(savedSpecial)});
+  },[savedPower,savedSpecial]);
   const [balancedRandomColors,setBalancedRandomColors] = useState(true);
   const [wordFilters, setWordFilters] = useState<WordFilters>({});
   const lobbyPreview = useMemo(() => {
@@ -1210,10 +1216,10 @@ function HostSessionPage() {
             <Button
               variant="contained"
               startIcon={<PlayArrowIcon />}
-              disabled={busy || Number.isNaN(selectedTimeLimit) || session.status !== "setup" || (session.mode === "proportional" && !filteredWordCount(wordFilters))}
+              disabled={busy || Number.isNaN(selectedTimeLimit) || session.status !== "setup" || (session.mode === "proportional" && (!filteredWordCount(wordFilters) || (agency && !validAgencyCharge(agencyCharge))))}
               onClick={() =>
                 runHostAction(() =>
-                  startTypingBossSession(normalizedSessionId, hostToken, hpMultiplier, wordFilters.gradeMask === undefined ? undefined : Array.from({length:13}, (_, i) => i).filter(i => wordFilters.gradeMask! & (1 << i)), wordFilters.sentimentMask === undefined ? undefined : SENTIMENTS.filter((_, i) => wordFilters.sentimentMask! & (1 << i)), balanced, balancedRandomColors, teamMode, selectedTimeLimit, networkMode, ['kraken','giantSandWyrm'].includes(session.boss.id)?bossFormStage:session.boss.id==='emberWhelp'?0:session.boss.id==='cindermaw'?1:2, session.mode==='proportional' ? agency : undefined)
+                  startTypingBossSession(normalizedSessionId, hostToken, hpMultiplier, wordFilters.gradeMask === undefined ? undefined : Array.from({length:13}, (_, i) => i).filter(i => wordFilters.gradeMask! & (1 << i)), wordFilters.sentimentMask === undefined ? undefined : SENTIMENTS.filter((_, i) => wordFilters.sentimentMask! & (1 << i)), balanced, balancedRandomColors, teamMode, selectedTimeLimit, networkMode, ['kraken','giantSandWyrm'].includes(session.boss.id)?bossFormStage:session.boss.id==='emberWhelp'?0:session.boss.id==='cindermaw'?1:2, session.mode==='proportional' ? agency : undefined, session.mode==='proportional' && agency ? agencyCharge : undefined)
                 )
               }
             >
@@ -1250,7 +1256,19 @@ function HostSessionPage() {
             <FormControlLabel label="Team mode" control={<Switch checked={teamMode} onChange={(_event,checked)=>setTeamMode(checked)} disabled={busy} inputProps={{'aria-label':'Team mode'}}/>}/>
             <Typography variant="body2">{teamMode ? 'One shared team HP bar, equal to the boss’s starting HP. Both HP totals scale with the number of players: three players means ×3 HP for each side. Each hero deals normal damage divided by the number of players. Each hero also has individual HP. Fallen heroes kneel and keep typing; three recovery words restore them to their feet. The round ends when either side runs out of HP.' : 'Second Wind replaces knockouts: keep typing at 75% damage, complete three words to recover to 40% HP, then gain five seconds of protection.'}</Typography>
             <FormControlLabel label="Agency" control={<Switch checked={agency} onChange={(_event,checked)=>setAgency(checked)} disabled={busy} inputProps={{'aria-label':'Agency'}}/>}/>
-            {agency ? <Typography variant="body2">Players choose their move and support targets. The boss aims each attack area, and heroes can move between typing runs. A Power attack takes {AGENCY_CHARGE.power} red letters and a Special takes {AGENCY_CHARGE.special} yellow letters.</Typography> : <>
+            {agency ? <>
+              <Typography variant="body2">Players choose their move and support targets. The boss aims each attack area, and heroes can move between typing runs.</Typography>
+              <Stack direction={{xs:'column',sm:'row'}} spacing={2} sx={{mt:2,mb:1}}>
+                {(['power','special'] as const).map(key=>{
+                  const invalid=!Number.isSafeInteger(agencyCharge[key]) || agencyCharge[key]<1;
+                  return <TextField key={key} type="number" label={key==='power'?'Power attack (red letters)':'Special (yellow letters)'}
+                    inputProps={{min:1,step:1}} value={agencyLetters[key]} disabled={busy} error={invalid}
+                    helperText={invalid?'Enter a whole number of at least 1.':undefined} sx={{minWidth:240}}
+                    onChange={event=>setAgencyLetters({...agencyLetters,[key]:event.target.value})}/>;
+                })}
+              </Stack>
+              <Typography variant="body2" color="text.secondary">These counts apply to the boss and all heroes. Each letter typed correctly on the first try counts.</Typography>
+            </> : <>
               <Typography variant="body2">Dragon moves are 50% Tail Whip, 40% Bite/Fireball combined and 10% all-player attack.</Typography>
               <FormControlLabel label="Balanced" control={<Switch checked={balanced} onChange={(_event, checked) => setBalanced(checked)} disabled={busy} inputProps={{ "aria-label": "Balanced" }} />} />
               {balanced && <FormControlLabel label="Random colors" control={<Switch checked={balancedRandomColors} onChange={(_event,checked)=>setBalancedRandomColors(checked)} disabled={busy} inputProps={{"aria-label":"Random colors"}}/>}/>}

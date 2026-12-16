@@ -5,7 +5,7 @@ const krakenCombat=require('./krakenCombat');
 const wyrmCombat=require('./wyrmCombat');
 const rotCombat=require('./rotCombat');
 const agency=require('./typingBossAgency');
-const {AGENCY_CHARGE,AGENCY_POSITION_SCALE,agencySupportKind}=require('../src/TypingBoss/agencyRules');
+const {AGENCY_POSITION_SCALE,agencySupportKind}=require('../src/TypingBoss/agencyRules');
 const {ROT_ACTIONS}=require('../src/TypingBoss/rotRules');
 const {ROTCAP_CLAW_IMPACT_MS,ROTCAP_SPAWN_MS}=require('../src/TypingBoss/rotcapRules');
 const {WYRM_ACTIONS}=require('../src/TypingBoss/wyrmRules');
@@ -158,7 +158,7 @@ function launchAttackNow(session, actor, attack, { schedule, broadcast, random =
       const target = session.players.get(attack.agencyTargetCode);
       const used = agency.canSupport(session,target,kind) && attack.power > 0 &&
         resolveGoldSupport(session, actor, attack.power, now, {schedule,broadcast}, target);
-      if (!used) actor.typing.agencySpecial += AGENCY_CHARGE.special;
+      if (!used) actor.typing.agencySpecial += session.agencyCharge.special;
       broadcast(session);
       return 0;
     }
@@ -526,7 +526,7 @@ function updateProgress(session, auth, wordIndex, characters, broadcast) {
 // Nested diffs preserve unchanged player objects on the client and avoid replaying logs/FX.
 function diffSnapshot(previous, current, packedPositions = false) {
   const delta = {};
-  for (const key of ["status", "battleView", "teamActivity", "countdownEndsAt", "timeLimitSeconds", "battleEndsAt", "endReason", "timedResult", "closedAt", "expiresAt", "startingPlayers", "hpMultiplier", "agency", "balanced", "balancedRandomColors", "clericHealingPool", "clericHealingAllowance", "necroHealingPool", "teamMode", "teamHealth", "leaderboard"]) {
+  for (const key of ["status", "battleView", "teamActivity", "countdownEndsAt", "timeLimitSeconds", "battleEndsAt", "endReason", "timedResult", "closedAt", "expiresAt", "startingPlayers", "hpMultiplier", "agency", "agencyCharge", "balanced", "balancedRandomColors", "clericHealingPool", "clericHealingAllowance", "necroHealingPool", "teamMode", "teamHealth", "leaderboard"]) {
     if (JSON.stringify(previous[key]) !== JSON.stringify(current[key])) delta[key] = current[key];
   }
   if (current.typing) {

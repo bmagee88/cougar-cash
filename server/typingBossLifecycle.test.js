@@ -135,6 +135,34 @@ function battleApi(server,session) {
   };
 }
 
+test('Agency validates room thresholds and shares them with the boss, heroes and countdown joins',async t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
+  const server=loadServer(),session=server.createTypingBossSession({mode:'proportional',bossId:'emberWhelp'});
+  const api=battleApi(server,session);
+  const hero=(await api('participants',{name:'Hero',classId:'cleric'})).body;
+  const start=agencyCharge=>api('start',{hostToken:session.hostToken,agency:true,agencyCharge});
+  for(const invalid of [{power:0,special:40},{power:25,special:1.5},{power:5},null]){
+    assert.equal((await start(invalid)).status,400);
+    assert.equal(session.status,'setup');
+  }
+  const costs={power:3,special:7};
+  const result=await start(costs);
+  assert.equal(result.status,200);
+  assert.deepEqual(result.body.session.agencyCharge,costs);
+  assert.deepEqual(result.body.session.boss.agency.agencyCharge,costs);
+  const late=(await api('participants',{name:'Late',classId:'rogue'})).body;
+  assert.deepEqual(late.session.typing.agencyCharge,costs);
+  t.mock.timers.tick(5100);
+  const player=session.players.get(hero.code);
+  player.typing.agencyPower=3;
+  assert.equal((await api('agency',{playerToken:hero.playerToken,kind:'select',move:'strong'})).status,200);
+  assert.equal(player.typing.agencyPower,0);
+  session.typingHost.agencySpecial=7;
+  assert.equal((await api('agency',{hostToken:session.hostToken,kind:'select',move:'special'})).status,200);
+  await api('agency',{hostToken:session.hostToken,kind:'confirm'});
+  assert.equal(session.typingHost.agencySpecial,0);
+});
+
 test('Classic quiz doubles boss and player damage after 100 battle seconds without boosting potions',async t=>{
   t.mock.timers.enable({apis:['Date','setTimeout','setInterval'],now:1000000});
   const server=loadServer(),session=server.createTypingBossSession({mode:'old',bossId:'emberWhelp'});

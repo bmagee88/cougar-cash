@@ -40,7 +40,7 @@ In every mode, both sides start at ×1.00 damage. Each full second after the cou
 
 ## Agency meters
 
-Heroes and bosses earn one Power attack for every 70 red letters and one Special for every 100 yellow (gold) letters. Each letter typed correctly on the first try counts independently. A mistake costs only that position, and spaces do not count. Extra letters and unused charges carry over between attacks. The portrait previews progress as you type, and the server credits each submitted word once.
+By default, heroes and bosses earn one Power attack for every 25 red letters and one Special for every 40 yellow (gold) letters. The host can edit both thresholds in the Agency lobby before starting. Each letter typed correctly on the first try counts independently. A mistake costs only that position, and spaces do not count. Extra letters and unused charges carry over between attacks. The portrait previews progress as you type, and the server credits each submitted word once.
 
 ## Proportional rules (Balanced off)
 

@@ -66,6 +66,7 @@ export interface TypingBossLeaderboardEntry {
 }
 export interface TypingBossTypingState {
   agency?: boolean;
+  agencyCharge?: AgencyCharge;
   agencyMove?: AgencyMove | null;
   agencyTargetCode?: string | null;
   agencyPower?: number;
@@ -159,7 +160,8 @@ export type AgencyMove = 'weak' | 'strong' | 'special';
 export type AgencyDirection = 'up' | 'left' | 'down' | 'right';
 export type AgencyPoint = { x: number; y: number };
 export type AgencyAim = AgencyPoint & { rx: number; ry: number; locked: boolean; move: AgencyMove };
-export type AgencyActor = { slot?: number; position?: AgencyPoint; stepsRemaining?: number; move: AgencyMove | null; power: number; special: number };
+export type AgencyCharge = { power:number; special:number };
+export type AgencyActor = { agencyCharge?: AgencyCharge; slot?: number; position?: AgencyPoint; stepsRemaining?: number; move: AgencyMove | null; power: number; special: number };
 export type AgencyCommand = {kind:'move';direction:AgencyDirection} | {kind:'select';move:AgencyMove;targetCode?:string} | {kind:'confirm'|'cancel'};
 export type TypingBossMoveId = "weak" | "strong" | "special" | "potion";
 export type TypingBossProjectileKind =
@@ -295,6 +297,7 @@ export interface TypingBossLogEntry {
 export interface TypingBossSessionSnapshot {
   inactivityRetreats?: boolean;
   agency?: boolean;
+  agencyCharge?: AgencyCharge;
   networkMode?: BattleNetworkMode;
   battleView?: 'personal' | 'full';
   teamActivity?: {damage:number;healing:number;revives:number};

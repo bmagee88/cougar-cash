@@ -125,8 +125,8 @@ for(const [move, distance] of [['weak',2],['special',3]]) {
   });
 }
 
-test('Agency unlocks at 70 red or 100 yellow letters and spends one charge per move',()=>{
-  for (const [move,field,cost] of [['strong','agencyPower',70],['special','agencySpecial',100]]) {
+test('Agency unlocks at 25 red or 40 yellow letters and spends one charge per move',()=>{
+  for (const [move,field,cost] of [['strong','agencyPower',25],['special','agencySpecial',40]]) {
     const s=agencyRoom(1), player=s.players.get('0'), auth={role:'player',actorCode:'0'};
     player.typing[field]=cost-1;
     assert.throws(()=>agency.command(s,auth,{kind:'select',move}),/Charge this move/);
