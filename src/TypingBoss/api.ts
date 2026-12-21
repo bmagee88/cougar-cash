@@ -1,6 +1,8 @@
 import {askPromotionPassword} from './promotionPassword';
 import {readDevicePromotion,promotionLevel as getPromotionLevel} from './promotion';
 import {
+  AgencyCommand,
+  AgencyCharge,
   CreateTypingBossSessionResponse,
   TypingBossActionResponse,
   TypingBossChallengeResponse,
@@ -144,6 +146,7 @@ export function getTypingBossEventSourceUrl(
     hostToken: credentials.hostToken,
     code: credentials.code,
     playerToken: credentials.playerToken,
+    agencyPositions: 'packed',
   });
 }
 
@@ -174,6 +177,12 @@ export function submitTypingBossWords(sessionId: string, credentials: TypingBoss
 export function submitTypingBossProgress(sessionId: string, credentials: TypingBossCredentials, wordIndex: number, characters: number) {
   return apiFetch<{ ok: boolean }>(`/api/typing-boss/sessions/${sessionId}/progress`, {
     method: "POST", json: { ...credentialsBody(credentials), wordIndex, characters },
+  });
+}
+
+export function sendAgencyCommand(sessionId:string, credentials:TypingBossCredentials, command:AgencyCommand) {
+  return apiFetch<{ok:boolean}>(`/api/typing-boss/sessions/${sessionId}/agency`, {
+    method:'POST', json:{ ...credentialsBody(credentials), ...command }, timeoutMs:5000,
   });
 }
 
@@ -221,7 +230,7 @@ export function submitTypingBossActivity(sessionId:string,credentials:TypingBoss
   return apiFetch(`/api/typing-boss/sessions/${sessionId}/activity`,{method:'POST',json:credentialsBody(credentials)});
 }
 
-export async function startTypingBossSession(sessionId: string, hostToken: string, hpMultiplier = 1, gradeLevels?: number[], sentiments?: string[], balanced = false, balancedRandomColors = true, teamMode = true, timeLimitSeconds: number | null = 300, networkMode: BattleNetworkMode = 'lan', formStage?:number) {
+export async function startTypingBossSession(sessionId: string, hostToken: string, hpMultiplier = 1, gradeLevels?: number[], sentiments?: string[], balanced = false, balancedRandomColors = true, teamMode = true, timeLimitSeconds: number | null = 300, networkMode: BattleNetworkMode = 'lan', formStage?:number, agency?:boolean, agencyCharge?:AgencyCharge) {
   const stage=formStage ?? 2;
   const promotionPassword=stage>0?await askPromotionPassword():undefined;
   if(stage>0 && promotionPassword===null)throw new Error('Start cancelled.');
@@ -229,10 +238,14 @@ export async function startTypingBossSession(sessionId: string, hostToken: strin
     `/api/typing-boss/sessions/${sessionId}/start`,
     {
       method: "POST",
-      json: { hostToken, hpMultiplier, gradeLevels, sentiments, balanced, balancedRandomColors, teamMode, timeLimitSeconds, networkMode, formStage, promotionPassword },
+      json: { hostToken, hpMultiplier, gradeLevels, sentiments, balanced, balancedRandomColors, teamMode, timeLimitSeconds, networkMode, formStage, promotionPassword, agency, agencyCharge },
     }
   );
-  if (Boolean(response.session.balanced) !== balanced) {
+  if (agency !== undefined && Boolean(response.session.agency) !== agency) throw new Error('The backend did not apply Agency mode.');
+  if (agency && agencyCharge && (response.session.agencyCharge?.power !== agencyCharge.power || response.session.agencyCharge?.special !== agencyCharge.special)) {
+    throw new Error('The backend did not apply the Agency letter counts. Restart or deploy the matching Typing Boss backend.');
+  }
+  if (Boolean(response.session.balanced) !== (!agency && balanced)) {
     throw new Error("The backend did not apply Balanced mode. Deploy the matching Typing Boss backend and create a fresh room.");
   }
   if ((response.session.networkMode || 'lan') !== networkMode) {
@@ -241,7 +254,7 @@ export async function startTypingBossSession(sessionId: string, hostToken: strin
   if(response.session.mode==='proportional' && response.session.teamMode!==teamMode) {
     throw new Error('The backend did not apply Team mode. Restart or deploy the matching Typing Boss backend.');
   }
-  if (balanced && Boolean(response.session.balancedRandomColors) !== balancedRandomColors) {
+  if (!agency && balanced && Boolean(response.session.balancedRandomColors) !== balancedRandomColors) {
     throw new Error("The backend did not apply Random colors. Restart or deploy the matching Typing Boss backend and create a fresh room.");
   }
   return response;
@@ -311,6 +324,12 @@ export async function setTypingBossPlayerPromotion(sessionId:string,hostToken:st
   const response=await apiFetch<TypingBossSessionResponse>(`/api/typing-boss/sessions/${sessionId}/player-promotion`,{method:'POST',json:{hostToken,playerCode,promotionLevel,password,promoted:promotionLevel===1}});
   if(getPromotionLevel(response.session.players.find(player=>player.code===playerCode))!==promotionLevel)throw new Error('The backend did not apply this promotion tier. Restart or deploy the matching Typing Boss backend.');
   return response;
+}
+export function renameTypingBossPlayer(sessionId: string, hostToken: string, playerCode: string, name: string) {
+  return apiFetch<TypingBossSessionResponse>(`/api/typing-boss/sessions/${sessionId}/player-name`, {
+    method: "POST",
+    json: { hostToken, playerCode, name },
+  });
 }
 export function changeTypingBoss(sessionId:string,hostToken:string,bossId:TypingBossId) {
   return apiFetch<TypingBossSessionResponse>(`/api/typing-boss/sessions/${sessionId}/boss`,{method:'POST',json:{hostToken,bossId}});

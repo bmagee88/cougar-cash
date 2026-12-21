@@ -1,4 +1,4 @@
-import { generateJoinName, shortJoinCode } from "./joinNames";
+import { generateJoinName, readDeviceNickname, saveDeviceNickname, shortJoinCode } from "./joinNames";
 
 declare const test: any, expect: any, jest: any;
 
@@ -22,4 +22,20 @@ test("display and copy codes omit the boss prefix and preserve leading zeros", (
   expect(shortJoinCode("boss0AF")).toBe("0AF");
   expect(shortJoinCode("BOSSabc")).toBe("ABC");
   expect(shortJoinCode("012")).toBe("012");
+});
+
+test("the device retains the most recent host nickname across rooms", () => {
+  window.localStorage.clear();
+  try {
+    expect(readDeviceNickname()).toBe("");
+    saveDeviceNickname("Generated alias");
+    expect(readDeviceNickname()).toBe("");
+    saveDeviceNickname("Mint Owl", 200);
+    saveDeviceNickname("Older room", 100);
+    expect(readDeviceNickname()).toBe("Mint Owl");
+    saveDeviceNickname("Wise Owl", 300);
+    expect(readDeviceNickname()).toBe("Wise Owl");
+  } finally {
+    window.localStorage.clear();
+  }
 });

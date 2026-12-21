@@ -36,6 +36,54 @@ function scheduledTrigger(state:any,color:string,position:number) {
 }
 const profilePlayer = { code: "hero1234", name: "CalmFox", classId: "cleric", color: "#facc15", maxHp: 100, hp: 100, defeated: false } as TypingBossPlayer;
 
+test('Agency flashes the word box and immediately counts only first-try orange letters',async()=>{
+  const state=createTypingState(123,'cleric');
+  Object.assign(state,{agency:true,agencyMove:'weak',agencyPower:0,agencySpecial:0,agencyOrange:0,wordProtocol:1});
+  state.issuedWords=[{index:0,text:'bob',color:'orange',ticket:'a'.repeat(32)}];
+  render(<ContinuousTyping sessionId="bossABC" credentials={{code:profilePlayer.code,playerToken:'c'.repeat(64)}} state={state} active profile={{player:profilePlayer,events:[]}}/>);
+  const input=screen.getByRole('textbox');
+  fireEvent.keyDown(input,{key:'r'});
+  expect(input.parentElement?.classList.contains('agency-typing-error')).toBe(true);
+  typeWord(input,'bo',false);
+  expect(screen.getByLabelText('Power bonus: +100')).toBeTruthy();
+  typeWord(input,'b',false);
+  expect(screen.getByLabelText('Power bonus: +200')).toBeTruthy();
+  fireEvent.keyDown(input,{key:' '});
+  await waitFor(()=>expect(submit.mock.calls[0][2][0][7]).toEqual({ticket:'a'.repeat(32),mistakes:1,mistyped:[0]}));
+});
+
+test('Agency shows each earned letter immediately and announces readiness even when a word crosses the threshold',()=>{
+  submit.mockImplementation(()=>new Promise(()=>{}));
+  const state=createTypingState(123,'cleric');
+  Object.assign(state,{agency:true,agencyMove:'weak',agencyCharge:{power:70,special:100},agencyPower:69,agencySpecial:95,agencyOrange:0,wordProtocol:1});
+  state.issuedWords=[
+    {index:0,text:'red',color:'red',ticket:'a'.repeat(32)},
+    {index:1,text:'sun',color:'gold',ticket:'b'.repeat(32)},
+    {index:2,text:'day',color:'gold',ticket:'c'.repeat(32)},
+  ];
+  render(<ContinuousTyping sessionId="bossABC" credentials={{code:profilePlayer.code,playerToken:'c'.repeat(64)}} state={state} active profile={{player:profilePlayer,events:[]}}/>);
+  const input=screen.getByRole('textbox');
+  const power=screen.getByRole('progressbar',{name:'Power meter'});
+  const special=screen.getByRole('progressbar',{name:'Special meter'});
+  expect(displayedWord(input)).toBe('red — charges Power');
+  typeWord(input,'r',false);
+  expect(power.getAttribute('aria-valuetext')).toBe('1 ready');
+  expect(special.getAttribute('aria-valuenow')).toBe('95');
+  expect(submit).not.toHaveBeenCalled();
+  typeWord(input,'ed');
+  expect(power.getAttribute('aria-valuetext')).toBe('1 ready, 2 of 70 toward next');
+  expect(screen.getByText('Power ready')).toBeTruthy();
+  expect(displayedWord(input)).toBe('sun — charges Special');
+  typeWord(input,'!su',false);
+  expect(special.getAttribute('aria-valuenow')).toBe('96');
+  typeWord(input,'n');
+  expect(special.getAttribute('aria-valuenow')).toBe('97');
+  expect(screen.getByText('Special charge +2')).toBeTruthy();
+  typeWord(input,'day');
+  expect(screen.getByText('Special ready')).toBeTruthy();
+  expect(special.getAttribute('aria-valuetext')).toBe('1 ready');
+});
+
 test('retreated player typing stays disabled and submits no words',()=>{
   const state=createTypingState(123);state.wordProtocol=1;
   state.issuedWords=[{index:0,text:'cat',color:null,ticket:'a'.repeat(32)}];
@@ -451,6 +499,19 @@ test("network patches preserve unchanged players and do not replay old projectil
   expect(next.projectiles[0].amount).toBe(10);
   expect(applySessionPatch(next, { revision: 1, boss: { hp: 1500 } })).toBe(next);
   expect(previous.boss.hp).toBe(1500);
+});
+
+test('packed position patches update by slot without replacing stationary players or dropping other Agency fields',()=>{
+  const mage={code:'mage',hp:100,agency:{slot:4,position:{x:32,y:73},move:null,power:1,special:2,stepsRemaining:3}};
+  const guard={code:'guard',hp:100,agency:{slot:0,position:{x:40,y:70},move:null,power:0,special:0,stepsRemaining:3}};
+  const prev={revision:1,boss:{},players:[mage,guard],projectiles:[]} as TypingBossSessionSnapshot;
+  const next=applySessionPatch(prev,{revision:2,positions:[[4,3500,7650,1]],players:[{code:'mage',agency:{power:2}}]});
+  expect(next.players[0].agency).toEqual({...mage.agency,position:{x:35,y:76.5},power:2,stepsRemaining:1});
+  expect(next.players[1]).toBe(guard);
+  expect(prev.players[0]).toBe(mage);
+  const refill=applySessionPatch(next,{revision:3,players:[{code:'mage',agency:{stepsRemaining:3}}]});
+  expect(refill.players[0].agency).toEqual({...next.players[0].agency,stepsRemaining:3});
+  expect(applySessionPatch(refill,{revision:2,positions:[[4,3800,7300,0]]})).toBe(refill);
 });
 
 test("a delayed HTTP snapshot cannot roll back a newer combat update", () => {

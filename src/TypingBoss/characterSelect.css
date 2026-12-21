@@ -1,5 +1,5 @@
 .tb-character-select { background:radial-gradient(ellipse at 10% 35%,#76401b12,transparent 55%),radial-gradient(ellipse at 90% 10%,#45242670,transparent 45%),#101317; }
-.tb-select-heading { padding:30px 0 26px; }
+.tb-select-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; padding:30px 0 26px; }
 .tb-select-heading .tb-menu-eyebrow { margin-bottom:12px; }
 .tb-character-select .tb-select-heading h1 { font-size:clamp(40px,4.8vw,62px); letter-spacing:-2px; margin-bottom:14px; }
 .tb-select-heading .tb-menu-intro { margin:0; font-size:14px; }
@@ -33,7 +33,10 @@
 .tb-select-preview p { color:#a6aaa3; font-size:11px; line-height:1.6; margin:0 auto; max-width:260px; }
 .tb-select-join-form { padding:20px 22px 16px; display:flex; flex-direction:column; gap:16px; }
 .tb-select-join-form > .tb-menu-card-label { margin-bottom:1px; }
-.tb-select-name-row { display:flex; align-items:center; gap:8px; }
+.tb-select-name-row { display:flex; align-items:center; gap:14px; max-width:100%; padding:10px 12px 10px 16px; border:1px solid #c8a16b80; border-radius:6px; background:#242726; }
+.tb-select-player-name { display:grid; gap:3px; min-width:0; }
+.tb-select-player-name span { color:#c6b49b; font-size:12px; }
+.tb-select-player-name strong { color:#fae4bc; font-size:clamp(18px,2.4vw,23px); overflow-wrap:anywhere; }
 .tb-select-name-row .MuiIconButton-root { border:1px solid #ffffff20; color:#d7bc95; border-radius:5px; padding:10px; }
 .tb-select-join-form .MuiOutlinedInput-root { border-radius:4px; background:#1115194f; font-size:14px; }
 .tb-select-join-form .MuiOutlinedInput-notchedOutline { border-color:#ffffff26; }
@@ -43,7 +46,6 @@
 .tb-select-join-form input[autocapitalize="characters"] { font:600 23px/1.3 monospace; letter-spacing:9px; padding-top:12px; padding-bottom:12px; }
 .tb-select-join-form .tb-menu-primary { width:100%; margin-top:1px; }
 .tb-select-join-form .tb-menu-primary:disabled { background:#343831; color:#8c9284; box-shadow:none; }
-.tb-select-private-note { margin:0; text-align:center; color:#7f8b82; font-size:9px; }
 @media (max-width:1000px) { .tb-select-layout {grid-template-columns:minmax(0,1fr) 300px;gap:20px;} .tb-select-cards {grid-template-columns:repeat(2,minmax(0,1fr));} }
 @media (max-width:700px) {
   .tb-select-heading {padding:28px 0 22px;} .tb-select-layout {grid-template-columns:1fr;gap:22px;}

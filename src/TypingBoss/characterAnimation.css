@@ -1,5 +1,9 @@
 .combat-actor { position:relative; display:inline-block; flex-shrink:0; overflow:visible; vertical-align:bottom; }
-.own-character-arrow { position:absolute; bottom:100%; left:50%; margin-left:-12px; margin-bottom:6px; z-index:10; line-height:0; pointer-events:none; filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #4ade80); animation:own-character-pointer 1100ms ease-in-out infinite; }
+.own-character-arrow { --arrow-fill:#22c55e; --arrow-stroke:#052e16; --arrow-light:#86efac; --arrow-shade:#16a34a; --arrow-glow:#4ade80; position:absolute; bottom:100%; left:50%; margin-left:-12px; margin-bottom:6px; z-index:10; line-height:0; pointer-events:none; filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px var(--arrow-glow)); animation:own-character-pointer 1100ms ease-in-out infinite; }
+.boss-target-arrow { --arrow-fill:#ef4444; --arrow-stroke:#450a0a; --arrow-light:#fca5a5; --arrow-shade:#dc2626; --arrow-glow:#f87171; }
+.agency-support-arrow { --arrow-fill:#facc15; --arrow-stroke:#422006; --arrow-light:#fef08a; --arrow-shade:#eab308; --arrow-glow:#fde047; }
+.boss-target-arrow.paired-character-arrow { margin-left:-24px; }
+.agency-support-arrow.paired-character-arrow { margin-left:0; }
 @keyframes own-character-pointer { 50% { transform:translateY(-5px); } }
 .actor-body { position:absolute; inset:0; transform-origin:50% 88%; filter:drop-shadow(0 3px 1px #0009); }
 .actor-viewport { position:absolute; display:block; overflow:hidden; contain:paint; }

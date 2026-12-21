@@ -9,6 +9,15 @@ function room(teamMode=true) {
   return {mode:'proportional',status:'active',teamMode,countdownEndsAt:10000,players,
     hpMultiplier:1,boss:{id:'infernalDragon',name:'Dragon',hp:180,maxHp:300},teamHealth:{hp:150,maxHp:300},typingHost:{...createTypingState(1),balancedGuard:60,balancedGuardMax:300},projectiles:[]};
 }
+test('dev rooms keep idle players in battle across sweeps and resumed typing',()=>{
+  const s=room();s.inactivityRetreats=false;
+  const player=s.players.get('0');
+  assert.deepEqual(timeoutInactivePlayers(s,100000),[]);
+  assert.equal(recordTypingActivity(s,player,100000),true);
+  assert.equal(player.timedOut,undefined);
+  assert.equal(s.status,'active');
+  assert.equal(s.teamHealth.hp,150);
+});
 test('timeout KO retains the player and HP, excludes their contribution, and adjusts active divisors',()=>{
   const s=room();assert.deepEqual(timeoutInactivePlayers(s,40000),[]);
   assert.deepEqual(timeoutInactivePlayers(s,40001),['0']);

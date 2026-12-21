@@ -34,7 +34,13 @@ Pressing Start sets a shared server `countdownEndsAt` five seconds ahead for bot
 
 Correct letters earn attack power. Mistakes no longer subtract base ATK, drain color banks, or create a debt against later words. Wrong letters earn nothing; imperfect words cannot activate perfect-word bonuses. Timing rewards are additive: standard Proportional rhythm bottoms out at 1x, and scheduled Balanced cadence starts at 1x. The portrait previews earned charge without deductions. Error counts remain available for observation, not damage penalties. Old mode retains its challenge scoring.
 
-The creation screen defaults to **Proportional**. **Old mode** retains the original quiz challenges, class HP, moves, damage calculations, and timed automatic boss attacks. Requests from older clients that omit `mode` still create old-mode sessions.
+The creation screen defaults to **Proportional**. **Old mode** retains the original quiz challenges, class HP, moves, and timed automatic boss attacks. Requests from older clients that omit `mode` still create old-mode sessions.
+
+In every mode, both sides start at ×1.00 damage. Each full second after the countdown adds 0.01 to the multiplier, reaching ×1.60 after one minute. Attacks use the multiplier at launch. Healing and shields are unchanged.
+
+## Agency meters
+
+By default, heroes and bosses earn one Power attack for every 25 red letters and one Special for every 40 yellow (gold) letters. The host can edit both thresholds in the Agency lobby before starting. Each letter typed correctly on the first try counts independently. A mistake costs only that position, and spaces do not count. Extra letters and unused charges carry over between attacks. The portrait previews progress as you type, and the server credits each submitted word once.
 
 ## Proportional rules (Balanced off)
 

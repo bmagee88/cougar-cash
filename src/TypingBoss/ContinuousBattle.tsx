@@ -2,7 +2,7 @@ import {combatNumber} from './combatNumbers';
 import React, { useEffect, useRef, useState } from "react";
 import { Alert, Box, Button, Chip, LinearProgress, Paper, Stack, Typography } from "@mui/material";
 import { submitTypingBossWords } from "./api";
-import { BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, goldWordExtension, attackWordLimit, consistencyMultiplier, effectiveDodgeChance, finishWord, requiresWordSpace, releaseAttack, typingAttackProgress, typingWord } from "./proportionalRules";
+import { BALANCED_COLOR_CHANCES, MONK_BALANCED_COLOR_CHANCES, addAgencyLetters, goldWordExtension, attackWordLimit, consistencyMultiplier, effectiveDodgeChance, finishWord, requiresWordSpace, releaseAttack, typingAttackProgress, typingWord } from "./proportionalRules";
 import {ROTCAP_SLOTS} from './rotcapRules';
 import { usePublishAttackProgress } from "./AttackProgress";
 import { TypingBossCredentials, TypingBossSessionSnapshot, TypingBossTypingState, TypingBossWordResult } from "./types";
@@ -16,6 +16,8 @@ import {useTypingActivity} from './InactivityWarning';
 import TeamActivityCue from './TeamActivityCue';
 import {promotionLevel,promotionDamageMultiplier} from './promotion';
 import useImpactShake from './useImpactShake';
+import {AgencyMenu} from './AgencyBattleUI';
+import {AGENCY_CHARGE,AGENCY_MOVES,agencySupportKind} from './agencyRules';
 
 const colors = { blue: "#7dd3fc", orange: "#fdba74", red: "#ff6b6b", green: "#86efac", gold: "#fde047" };
 const goldAbilityText = {
@@ -48,10 +50,15 @@ function WordRewardBurst({ reward, onDone }: { reward: WordReward; onDone: (id: 
   </div>;
 }
 
-export function ContinuousTyping({ sessionId, credentials, state, active, profile, dragonProfile, hostProfile, healingPool=0, countdownEndsAt, serverNow, teamActivity }: {
+export function ContinuousTyping({ sessionId, credentials, state, active, profile, dragonProfile, hostProfile, healingPool=0, countdownEndsAt, serverNow, teamActivity, agencySession, onTargetPreview }: {
   sessionId: string; credentials: TypingBossCredentials; state: TypingBossTypingState; active: boolean; profile?: TypingPortraitProps; dragonProfile?: DragonPortraitProps; hostProfile?: DragonPortraitProps; healingPool?:number; countdownEndsAt?:number|null; serverNow?:number;teamActivity?:TypingBossSessionSnapshot['teamActivity'];
+  agencySession?: TypingBossSessionSnapshot;
+  onTargetPreview?: (code?:string)=>void;
 }) {
-  const seconds=useBattleCountdown(countdownEndsAt,serverNow),proneSeconds=useBattleCountdown(profile?.player.proneUntil,serverNow),canType=active && !profile?.player.timedOut && seconds===0 && proneSeconds===0;
+  const [agencyFinishing,setAgencyFinishing]=useState(false);
+  const seconds=useBattleCountdown(countdownEndsAt,serverNow),proneSeconds=useBattleCountdown(profile?.player.proneUntil,serverNow);
+  const battleReady=active && !profile?.player.timedOut && seconds===0 && proneSeconds===0;
+  const canType=battleReady && (!state.agency || (Boolean(state.agencyMove) && !agencyFinishing));
   const shake = useImpactShake(hostProfile?.events || profile?.events, serverNow, Boolean(hostProfile));
   const model = useRef({ ...state });
   const queue = useRef<TypingBossWordResult[]>([]);
@@ -65,6 +72,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
   const awaitingSpace = useRef(false);
   const completedText = useRef<Record<number, string>>({});
   const timing = useRef({ count: 0, sum: 0, squares: 0, mistakes:0, last: null as number | null, transitionMs: undefined as number | undefined, gaps: [] as number[] });
+  const mistyped = useRef<number[]>([]);
   const publishProgress = usePublishAttackProgress(sessionId, credentials, canType);
   const recordActivity=useTypingActivity(sessionId,credentials,canType);
   const [, redraw] = useState(0);
@@ -76,12 +84,14 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
   const credentialsRef = useRef(credentials);
   credentialsRef.current = credentials;
   const activeRef = useRef(canType);
-  activeRef.current = canType && !profile?.player.timedOut;
+  activeRef.current = battleReady;
   const rotcapCount = hostProfile?.boss.rotcaps?.filter(summon=>summon.alive).length || 0;
 
   useEffect(() => {
     if (canType) input.current?.focus({ preventScroll: true });
   }, [canType]);
+
+  useEffect(()=>{if (!state.agencyMove) setAgencyFinishing(false);},[state.agencyMove]);
 
   useEffect(() => {
     mounted.current = true;
@@ -96,7 +106,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
     const next = { ...state,previewWords,issuedWords:mergeWordWindows(model.current.issuedWords,state.issuedWords,attackStart) };
     queue.current = queue.current.filter(record => record[0] >= state.nextWord);
     for (const [, text, count, sum, squares, transitionMs, gaps,proof] of queue.current) {
-      finishWord(next, text, count, sum, squares, transitionMs ?? undefined, gaps,proof?.mistakes || 0);
+      finishWord(next, text, count, sum, squares, transitionMs ?? undefined, gaps,proof?.mistakes || 0,proof?.mistyped);
       if (next.wordsInAttack === attackWordLimit(next)) releaseAttack(next, () => 1);
     }
     acknowledged.current = Math.max(acknowledged.current, state.nextWord);
@@ -128,9 +138,9 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
         if(timing.current.last!==null)timing.current.last+=performance.now()-pauseStarted.current;
         pauseStarted.current=null;
       }
-      if(canType && queue.current.length)void flushAfterPause.current();
+      if(battleReady && queue.current.length)void flushAfterPause.current();
     }
-  },[proneSeconds,canType]);
+  },[proneSeconds,battleReady]);
 
   async function flush() {
     if (inFlight.current || !queue.current.length || !activeRef.current || !mounted.current) return;
@@ -194,6 +204,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
     if(expectedWord.pending)return;
     if(current.wordProtocol===1 && event.key!==(expectedWord.text+' ')[typed.current.length]) {
       timing.current.mistakes++;
+      if (current.agency && !mistyped.current.includes(typed.current.length)) mistyped.current.push(typed.current.length);
       setWrongLetter({word:current.nextWord,position:typed.current.length});
       return;
     }
@@ -223,11 +234,11 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
       else if (currentTiming.transitionMs !== undefined) record[5] = currentTiming.transitionMs;
       if(current.wordProtocol===1) {
         record[5]=currentTiming.transitionMs ?? null;record[6]=current.balanced?[...currentTiming.gaps]:null;
-        record[7]={ticket:expectedWord.ticket!,mistakes:currentTiming.mistakes};
+        record[7]={ticket:expectedWord.ticket!,mistakes:currentTiming.mistakes,...(current.agency?{mistyped:mistyped.current}:{})};
       }
       const previousDodge = effectiveDodgeChance(current);
       const before = { ...current };
-      const result = finishWord(current, typed.current, currentTiming.count, currentTiming.sum, currentTiming.squares, record[5] ?? undefined, record[6],record[7]?.mistakes || 0);
+      const result = finishWord(current, typed.current, currentTiming.count, currentTiming.sum, currentTiming.squares, record[5] ?? undefined, record[6],record[7]?.mistakes || 0,record[7]?.mistyped);
       const reward = wordReward(before, current, expectedWord.text, result.correct, result.color);
       const summons=current.ability==='rot' ? hostProfile?.boss.rotcaps : profile?.player.summons;
       if(result.summonSlot!==undefined && summons?.some(summon=>summon.slot===result.summonSlot && !summon.alive)) {
@@ -240,12 +251,14 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
       released = current.wordsInAttack === attackWordLimit(current);
       if (released) {
         releaseAttack(current, () => 1);
+        if (current.agency) setAgencyFinishing(true);
         completedText.current = {};
         // Rest between attacks is free; the first key starts a new clock.
         currentTiming.last = null;
       }
       if(scheduled)awaitingSpace.current=!released;
       typed.current = "";
+      mistyped.current = [];
       currentTiming.count = 0; currentTiming.sum = 0; currentTiming.squares = 0; currentTiming.mistakes=0; currentTiming.transitionMs = undefined; currentTiming.gaps = [];
       if ((profile?.player.secondWindWordsRemaining || 0)>0 || current.wordProtocol===1 || scheduled || released || (result.correct && result.summonSlot!==undefined) || effectiveDodgeChance(current) !== previousDodge || (result.correct && result.color === "gold") || (current.balanced && result.correct && (result.color === "red" || result.color === "blue" || (result.color==='orange' && current.ability==='cleric'))) || (!current.balanced && result.correct && result.color === "blue") || queue.current.length >= 20) flush();
     }
@@ -262,14 +275,18 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
   const live = current.balanced && word.summonSlot===undefined ? previewBalancedWord(current,typed.current,word.text+" ",timing.current.gaps,word.color) : current;
   const multiplier = scheduled ? 1+(live.balancedCadenceBonus || 0) : current.balanced ? current.characters ? Math.max(0,current.balancedPower || 0) * Math.max(1,current.combatDivisor || 1) / current.characters : current.balancedQuality || 1.25 : consistencyMultiplier(current.intervalCount + timing.current.count,
     current.intervalSum + timing.current.sum, current.intervalSquares + timing.current.squares);
-  const profileState=current;
+  const costs=current.agencyCharge ?? AGENCY_CHARGE;
+  const profileState=current.agency ? {...current} : current;
+  if (current.agency) addAgencyLetters(profileState,word,typed.current,mistyped.current);
   const cycleStart = current.nextWord - current.wordsInAttack;
   // Reveal the extension on the gold word's last correct letter. The separator
   // still commits the word normally; finishWord then owns the same extra slots.
   // This is display-only, so snapshots/retries cannot award the ability twice.
-  const previewExtension = (current.ability === "barbarian" || current.ability === "dragon") && word.color === "gold" && typed.current === word.text && timing.current.mistakes===0;
+  const previewExtension = !current.agency && (current.ability === "barbarian" || current.ability === "dragon") && word.color === "gold" && typed.current === word.text && timing.current.mistakes===0;
   const rowWords = Array.from({ length: attackWordLimit(current) + (previewExtension ? goldWordExtension(current) : 0) }, (_, offset) => typingWord(current, cycleStart + offset));
   const cursor = rowWords.slice(0, current.wordsInAttack).reduce((total, item) => total + item.text.length + 1, 0) + typed.current.length - (awaitingSpace.current ? 1 : 0);
+  const agencyTarget=state.agencyTargetCode && agencySession?.players.find(player=>player.code===state.agencyTargetCode);
+  const support=agencyTarget && agencySupportKind(profile?.player.classId,agencySession?.teamMode);
 
   return <Paper className={`continuous-typing${sleeping?' sleep-typing':''}`} elevation={0} sx={{ p: { xs: 2, md: 2.5 }, border: "1px solid #50627a", borderRadius: 2 }}>
     <Stack direction="row" flexWrap="wrap" gap={1}>
@@ -299,16 +316,28 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
     <div {...shake} className={`battle-impact-shake${profile || hostProfile ? ` typing-input-deck${dragonProfile ? " typing-input-deck-dual" : ""}` : ''}`}>
     {hostProfile && <DragonPortrait {...hostProfile} state={profileState} letters={(current.balanced ? live.balancedPower || 0 : chargedLetters(current,typed.current))*damageScale}/>}
     {profile && <TypingPortrait {...profile} state={profileState} letters={(current.balanced ? live.balancedPower || 0 : chargedLetters(current, typed.current))*damageScale} />}
-    <Box className="typing-word-input" onClick={() => input.current?.focus()} sx={{ mt: 2, position: "relative", cursor: active ? "text" : "default", border: `2px solid ${focused ? "#7dd3fc" : "#344256"}`, borderRadius: 2, p: 2, bgcolor: "#0b1220" }}>
+    {current.agency && agencySession && (!state.agencyMove || agencyFinishing) ? <AgencyMenu session={agencySession} credentials={credentials}
+      actor={{power:state.agencyPower || 0,special:state.agencySpecial || 0}} player={profile?.player} enabled={battleReady} settling={agencyFinishing} onTargetPreview={onTargetPreview}/> :
+    <Box className={`typing-word-input${current.agency && wrongLetter ? ' agency-typing-error':''}`} onClick={() => input.current?.focus()} sx={{ mt: 2, position: "relative", cursor: active ? "text" : "default", border: `2px solid ${focused ? "#7dd3fc" : "#344256"}`, borderRadius: 2, p: 2, bgcolor: "#0b1220" }}>
+      {state.agencyMove && <Typography component="div" variant="caption" sx={{color:'#dce7ff',fontWeight:800}}>
+        {agencyTarget && support ? `${support==='heal'?'Heal':support==='buff'?'Shield':'Revive'} ${agencyTarget.name}` : AGENCY_MOVES[state.agencyMove].release}
+        {profile?.player.agency?.stepsRemaining!==undefined && ` · Steps left ${profile.player.agency.stepsRemaining}`}
+      </Typography>}
       <div className="typing-word-rewards" aria-hidden="true">{rewards.map(reward => <WordRewardBurst key={reward.id} reward={reward} onDone={clearReward} />)}</div>
-      <span id={wordDescriptionId} hidden>{word.text}{sleeping?' — sleep word; letters are stored':<>{word.summonSlot!==undefined && ` — ${rot?'Rotcap claw':'zombie summon'} word`}{word.color === "gold" && " — golden ability word"}{rot && word.color==='blue' && (!scheduled || word.trigger) ? ' — summon a Rotcap' : word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}{!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}</>}</span>
+      <span id={wordDescriptionId} hidden>{word.text}{sleeping?' — sleep word; letters are stored':<>
+        {word.summonSlot!==undefined && ` — ${rot?'Rotcap claw':'zombie summon'} word`}
+        {current.agency && word.color==='red' && ' — charges Power'}
+        {word.color === "gold" && (current.agency?' — charges Special':" — golden ability word")}
+        {rot && !current.agency && word.color==='blue' && (!scheduled || word.trigger) ? ' — summon a Rotcap' : word.trigger && word.color!=="gold" && ` — ${word.color} bonus trigger word`}
+        {!scheduled && current.balanced && word.color === "red" && " — critical attack trigger word"}
+      </>}</span>
       <Box className="typing-word-window" sx={{ overflow: "hidden", my: 1, fontSize: { xs: 28, md: 36 }, fontFamily: "monospace", lineHeight: 1.5 }}>
         <Box key={cycleStart} data-testid="ten-word-row" aria-hidden="true" sx={{ whiteSpace: "pre", letterSpacing: 0, width: "max-content", transform: `translate3d(-${cursor}ch, 0, 0)`, transition: "transform 60ms linear", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
           {rowWords.map((item, offset) => {
             const index = cycleStart + offset;
             const prayerWord=current.balanced && current.ability==="cleric" && item.color==="orange";
             const text = index === current.nextWord ? typed.current : completedText.current[index] || "";
-            const glowing=!sleeping && (scheduled ? item.trigger : item.color==='gold' || item.color==='red');
+            const glowing=!sleeping && !current.agency && (scheduled ? item.trigger : item.color==='gold' || item.color==='red');
             return <span key={index} data-testid="typing-word" data-word-index={index} data-summon-slot={item.summonSlot} data-trigger={Boolean(glowing)} aria-label={item.summonSlot!==undefined?`${rot?'Rotcap':'Zombie'} ${item.summonSlot+1}: ${item.text}`:undefined}>{item.text.split("").map((letter, position) => {
               const done = index < current.nextWord || position < text.length;
               const wrong = (position < text.length && text[position] !== letter) || (wrongLetter?.word===index && wrongLetter.position===position);
@@ -321,12 +350,13 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
         onKeyDown={keyDown} onPaste={event => event.preventDefault()} onDrop={event => event.preventDefault()}
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
         style={{ position: "absolute", inset: 0, opacity: 0, cursor: "text", width: "100%" }} />
-    </Box>
+    </Box>}
     {dragonProfile && <DragonPortrait {...dragonProfile} />}
     </div>
-    {rot && <Chip size="small" label={`Rotcaps ${rotcapCount} / ${ROTCAP_SLOTS} · Blue summons or reinforces`} sx={{mt:1,color:'#a3e635'}}/>}
+    {rot && !current.agency && <Chip size="small" label={`Rotcaps ${rotcapCount} / ${ROTCAP_SLOTS} · Blue summons or reinforces`} sx={{mt:1,color:'#a3e635'}}/>}
     <Box component="details" sx={{ mt: 1, color: "text.secondary", fontSize: 13 }}>
       <Box component="summary" sx={{ cursor: "pointer", width: "fit-content" }}>Help</Box>
+      {current.agency ? <Typography variant="body2">Type {costs.power} red letters for a Power attack or {costs.special} yellow letters for a Special. Each letter you get right on the first try counts. Spaces don’t count. Extra letters carry over. Orange letters add immediate power. Accuracy and rhythm determine attack strength. Finish your words before moving. The boss hits the heroes inside the locked oval when the final word is finished.</Typography> : <>
       <Typography variant="body2">Correct letters earn attack power. Mistakes earn nothing and never subtract earned ATK or drain saved color banks. A bonus trigger still requires a fully correct word. Cadence and rhythm can add power, never reduce base damage.</Typography>
       {current.balanced && current.balancedRandomColors && <Typography variant="body2">Random colors: {Object.entries(current.ability==='monk'?MONK_BALANCED_COLOR_CHANCES:BALANCED_COLOR_CHANCES).map(([color,chance])=>`${color==='red'?'crit':color==='gold'?'special':color} ${Number(chance.toFixed(2))}%`).join(', ')}. Quality adds up to 25% to white-letter power and orange, blue, and red bank earnings when the gap is within twice your recent median plus 100 ms, with at least 300 ms allowed. Charge and crit banks still accumulate; perfect colored words activate bonuses. Colors are fixed for each generated word.</Typography>}
       {current.balanced && !scheduled && <Typography variant="body2" sx={{mt:1}}>White words build ATK. Orange words build Charge (yellow Prayer for Clerics); blue {rot?'builds HP for Rotcaps':'builds Block'}; red builds crit; green earns Dodge from smooth word transitions. Each character builds only its color category. Perfect colored words confirm their bonus immediately. Special words activate class abilities. Mistakes never drain saved power.</Typography>}
@@ -347,6 +377,7 @@ export function ContinuousTyping({ sessionId, credentials, state, active, profil
       {current.ability && <Typography variant="body2" sx={{ mt: 1 }}>
         {current.balanced ? "Master earned gold words to activate your class ability." : `Gold words appear ${current.ability==='monk'?10:5}% of the time. Type them perfectly to earn your ability.`} {!rot && current.summonPrefix ? "Each special raises one zombie, up to three. Perfect rancid-green summon words attack before your ten words without adding to your ATK or color bonuses. Taking damage knocks out one zombie; later specials resurrect fallen summons. More living zombies draw more boss attention." : current.balanced && current.ability==='cleric' ? "Prayer replaces Charge. Yellow words build Prayer and ATK in scheduled mode; mistakes preserve saved Prayer. Perfect yellow triggers deposit the saved amount into the shared Prayer pool. On attack release, a gold special turns ATK including bonuses into shared healing, divided by all Clerics in the battle. It heals one random wounded living player from the accumulated pool, spending only their missing HP and saving the rest. That special deals no damage to the dragon." : current.balanced && ["paladin","necromancer","rogue"].includes(current.ability) ? "Necromancer gold picks a random player: a downed target is revived using full ATK divided by the Necromancer count, with leftover healing saved. A standing target means normal boss damage, with no saved revive charge. Paladin gives an ally Block using the 20% support budget. Rogue specials add extra dodge rolls." : goldAbilityText[current.ability]} {scheduled ? "Gold extensions commit on the last letter." : "A gold word extending a run needs Space even if it was previously the last word."}
       </Typography>}
+      </>}
     </Box>
     {error && <Alert severity="warning" sx={{ mt: 1 }}>{error} Your completed words will retry automatically. <Button onClick={flush}>Retry</Button></Alert>}
   </Paper>;

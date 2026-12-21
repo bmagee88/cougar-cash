@@ -66,12 +66,15 @@ export function CombatEffects({pose,clock}:{pose:CombatAnimation;clock:React.Mut
   </>;
 }
 
-export default function CombatCharacter({classId,color,size=62,highlight=false,pose,clock:providedClock,inspectFrame,kneeling=false,meleeTravel}:{
+export default function CombatCharacter({classId,color,size=62,highlight=false,pose,clock:providedClock,inspectFrame,kneeling=false,meleeTravel,typing=false}:{
   classId:TypingBossClassId;color:string;size?:number;highlight?:boolean;pose?:CombatAnimation;clock?:React.MutableRefObject<number>;inspectFrame?:number;kneeling?:boolean;
   meleeTravel?:{x:number;y:number};
+  typing?:boolean;
 }) {
   const localClock=useRef(0),clock=providedClock || localClock;
-  const state=pose?.state || "idle";
+  const combatState=pose?.state || 'idle';
+  const ready=typing && combatState==='idle' && !kneeling;
+  const state=ready?'weakAttack':combatState;
   const melee=pose?.melee;
   const weaponAtlas=MELEE_ATLASES[classId];
   const weapon=melee ? weaponAtlas : undefined;
@@ -109,18 +112,18 @@ export default function CombatCharacter({classId,color,size=62,highlight=false,p
   // Leave space for the registration shift without clipping the moving weapon.
   const framePadding=Math.ceil(frameWidth/3);
   // Inspect "Dying" to scrub the fall; "Knocked out" always holds its down pose.
-  const frozen=inspectFrame===undefined?undefined:held?5:Math.min(5,Math.max(0,Math.trunc(inspectFrame)));
+  const frozen=ready && !isIdle ? 1 : inspectFrame===undefined?undefined:held?5:Math.min(5,Math.max(0,Math.trunc(inspectFrame)));
   if(kneeling && !melee && !['death','defeated','victory'].includes(state))return <KneelingCharacter classId={classId} size={size} pose={pose} clock={clock} inspectFrame={inspectFrame}/>;
   const moving = travel && meleeTravel;
   const swinging = melee && !isIdle;
-  return <span data-testid="combat-character" data-character={classId} data-animation={state}
+  return <span data-testid="combat-character" data-character={classId} data-animation={ready?'typing':state}
     data-action={pose?.action?.state} data-reaction={pose?.reaction?.state} data-sprite-state={spriteState}
     className={`combat-actor actor-pose-${state}${frozen===undefined?"":" combat-actor-inspecting"}`} aria-hidden="true"
     style={{width:size*.85,height:size,"--actor-color":color,"--actor-glow":`${highlight?18:8}px`,"--pose-ms":`${pose?.duration || 900}ms`,
       '--victory-cycle':`${motion.cycleMs}ms`,'--victory-lift':`${motion.lift}%`,'--victory-lean':`${motion.lean}deg`} as React.CSSProperties}>
     {state==='victory' && <span key={`shadow:${spriteState}:${poseId}`} className="actor-victory-shadow" style={{animationDelay:`-${delay}ms`}}/>}
     <span key={`${melee ? "melee" : spriteState}:${poseId || "idle"}`}
-      className={`actor-body actor-body-${state}${moving?" actor-melee-travel":""}`}
+      className={`actor-body actor-body-${ready?'typing':state}${moving?" actor-melee-travel":""}`}
       style={moving ? {
         "--melee-x":`${meleeTravel.x}px`, "--melee-y":`${meleeTravel.y}px`,
         "--melee-lift":`${size*travel.lift}px`, "--melee-lean":`${travel.lean}deg`,

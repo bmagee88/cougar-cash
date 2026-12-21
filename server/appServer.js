@@ -12,6 +12,7 @@ const {
 const { closePawPassPool, handlePawPassRequest } = require("./pawPass");
 const { handleDictionaryLookup } = require("./wordWeb");
 const proportionalBoss = require("./proportionalBoss");
+const { damageMultiplier } = require("../src/TypingBoss/battleRules");
 const { requestDragonAttack, recordDragonHurt } = require("./dragonCombat");
 const { DRAGON_FLAME, dragonAttackDuration } = require("../src/TypingBoss/dragonHurtRules");
 const typingBossLifecycle = require("./typingBossLifecycle");
@@ -19,6 +20,8 @@ const {recordTypingActivity,timeoutInactivePlayers}=require('./typingBossInactiv
 const { queueBattleBroadcast } = require('./typingBossBroadcast');
 const { issuePlayerToken, playerForToken, checkCreationPassword } = require('./typingBossAuth');
 const { publicTypingState } = require('./typingBossIntegrity');
+const typingBossAgency = require('./typingBossAgency');
+const { AGENCY_CHARGE, validAgencyCharge } = require('../src/TypingBoss/agencyRules');
 const { studentView } = require('./typingBossAudience');
 
 const PORT = Number(
@@ -1280,6 +1283,7 @@ function createTypingBossSession(body) {
     id,
     mode,
     revision: 0,
+    inactivityRetreats: process.env.NODE_ENV !== 'development',
     typingHost: mode === "proportional" ? proportionalBoss.newState(bossProfile.id==='ladyOfRot'?'rot':bossProfile.id==='giantSandWyrm'?'wyrm':bossProfile.id==='kraken'?'kraken':body.goldWords === true ? "dragon" : undefined) : null,
     hostToken: randomHex(32),
     name: normalizeBoardName(body.name || body.gameName, "Typing Boss Battle"),
@@ -1331,6 +1335,7 @@ function getTypingBossPlayerSnapshot(player) {
   return {
     code: player.code,
     name: player.name,
+    ...(player.nicknameUpdatedAt ? { nicknameUpdatedAt: player.nicknameUpdatedAt } : {}),
     classId: player.classId,
     classLabel: TYPING_BOSS_CLASSES[player.classId]?.label || "Hero",
     color: TYPING_BOSS_CLASSES[player.classId]?.color || "#7dd3fc",
@@ -1364,7 +1369,6 @@ function getTypingBossPlayerSnapshot(player) {
     timedOut: Boolean(player.timedOut),
     secondWindWordsRemaining: player.secondWindWordsRemaining || 0,
     protectedUntil: player.protectedUntil || null,
-    lastTypingAt: player.lastTypingAt || null,
     proneUntil:player.hp>0 ? player.proneUntil || null : null,
     curseUntil:player.hp>0 ? player.curseUntil || null : null,
     curseKey:player.hp>0 ? player.curseKey || null : null,
@@ -1372,6 +1376,8 @@ function getTypingBossPlayerSnapshot(player) {
     recoverAt: player.hp <= 0 ? player.recoverAt || null : null,
     recoverDurationMs: player.hp <= 0 ? player.recoverDurationMs || null : null,
     ...(player.typing ? { attackProgress: player.attackProgress || 0 } : {}),
+    ...(player.typing ? { paladinShielded: player.typing.paladinShield > 0 } : {}),
+    ...(player.typing?.agency ? { agency: typingBossAgency.actorView(player.typing, player.agencyPosition, player.agencySteps, player.agencySlot) } : {}),
     ...(player.typing ? { hp: Math.round(player.hp * 100) / 100,
       totalDamage: Math.round(player.totalDamage * 100) / 100,
       totalHealing: Math.round(player.totalHealing * 100) / 100,
@@ -1452,6 +1458,15 @@ function getTypingBossSnapshot(session, options = {}) {
 
   snapshot.mode = session.mode || "old";
   if (session.mode === "proportional") {
+    snapshot.boss.attackTargetCodes = proportionalBoss.bossAttackTargetCodes(session, now);
+    if (session.inactivityRetreats === false) snapshot.inactivityRetreats = false;
+    snapshot.agency = Boolean(session.agency);
+    if (session.agency) {
+      snapshot.agencyCharge = session.agencyCharge;
+      snapshot.boss.agency = typingBossAgency.actorView(session.typingHost);
+      snapshot.boss.agencyAim = session.agencyAim;
+      snapshot.boss.agencyCarry = Math.round(session.agencyCarry * 100) / 100;
+    }
     snapshot.battleView='full';
     snapshot.revision = session.revision;
     // Battle summaries travel in the ending leaderboard, not every live patch.
@@ -1495,7 +1510,9 @@ function getTypingBossSnapshot(session, options = {}) {
       .map((challenge) => challenge.id);
   }
 
-  return session.mode==='proportional' && includeChallengesFor ? studentView(snapshot,includeChallengesFor).snapshot : snapshot;
+  return session.mode==='proportional' && includeChallengesFor
+    ? studentView(snapshot,includeChallengesFor,session.players.get(includeChallengesFor)?.lastTypingAt).snapshot
+    : snapshot;
 }
 
 function isTypingBossHostToken(session, token) {
@@ -1561,7 +1578,7 @@ function writeTypingBossEvent(subscriber, session, snapshotCache = null) {
   }
   if (session.mode === "proportional") {
     // Build the public roster/projectiles/profile once per room flush, then
-    // attach only this subscriber's private typing state. Cache never holds it.
+    // attach this subscriber's private typing state and activity. Cache never holds either.
     let publicState = snapshotCache?.get('proportional-public');
     if (!publicState) {
       publicState = getTypingBossSnapshot(session);
@@ -1569,10 +1586,11 @@ function writeTypingBossEvent(subscriber, session, snapshotCache = null) {
       snapshotCache?.set('proportional-public', publicState);
     }
     const playerCode = subscriber.auth?.role === 'player' ? subscriber.auth.actorCode : null;
-    let current = { ...publicState, typing: playerCode && !session.players.has(playerCode) ? undefined : publicTypingState(session,playerCode ? session.players.get(playerCode)?.typing : session.typingHost),
+    const player = playerCode ? session.players.get(playerCode) : null;
+    let current = { ...publicState, typing: playerCode && !player ? undefined : publicTypingState(session,playerCode ? player.typing : session.typingHost),
       ...(playerCode ? { activeChallengeIds: [] } : {}) };
-    if(playerCode)current=studentView(current,playerCode).snapshot;
-    const delta = subscriber.previous ? proportionalBoss.diffSnapshot(subscriber.previous, current) : null;
+    if(playerCode)current=studentView(current,playerCode,player?.lastTypingAt).snapshot;
+    const delta = subscriber.previous ? proportionalBoss.diffSnapshot(subscriber.previous, current, subscriber.packedPositions) : null;
     if (!subscriber.previous) {
       subscriber.res.write(`event: session\ndata: ${JSON.stringify(current)}\n\n`);
     } else if (delta) {
@@ -1925,6 +1943,7 @@ function performTypingBossAttack(session) {
   session.boss.currentMoveLabel = move.label;
   session.boss.lastAttackAt = now;
   session.boss.nextAttackAt = now + session.boss.attackIntervalMs;
+  const ramp = damageMultiplier(session.countdownEndsAt, now);
 
   alivePlayers.forEach((player) => {
     const accuracy = typingBossAccuracy(player);
@@ -1939,7 +1958,7 @@ function performTypingBossAttack(session) {
       !willHit && player.classId === "rogue" && player.evadeReady && roll < baseHitChance
         ? "special"
         : "regular";
-    const amount = randomInt(move.damageMin, move.damageMax);
+    const amount = Math.round(randomInt(move.damageMin, move.damageMax) * ramp);
 
     const projectile = createTypingBossProjectile(session, {
       source: "boss",
@@ -2040,6 +2059,7 @@ function handleTypingBossEvents(req, res, session, url) {
   const subscriber = {
     res,
     auth,
+    packedPositions: url.searchParams.get('agencyPositions') === 'packed',
     pingTimer: setInterval(() => {
       if (res.writableNeedDrain || res.destroyed || res.writableEnded) {
         typingBossLifecycle.detachSubscriber(session, subscriber);
@@ -2196,21 +2216,34 @@ async function handleStartTypingBossSession(req, res, session, url) {
     sendError(res, 400, 'Choose Unlimited or a time limit from 1 to 120 minutes.');
     return;
   }
+  if (body.agency !== undefined && (typeof body.agency !== 'boolean' || (body.agency && session.mode !== 'proportional'))) {
+    sendError(res, 400, 'Agency is available in Host vs. Players battles.');
+    return;
+  }
   if (session.mode === "proportional") {
+    const agency = body.agency ?? Boolean(session.agency);
+    const charge = body.agencyCharge === undefined ? session.agencyCharge || AGENCY_CHARGE : body.agencyCharge;
+    if (agency && !validAgencyCharge(charge)) {
+      sendError(res,400,'Power and Special require positive whole numbers of letters.');
+      return;
+    }
     if(body.teamMode !== undefined && typeof body.teamMode !== 'boolean') {sendError(res,400,'Team mode must be true or false.');return;}
     session.teamMode=body.teamMode !== false;
     if (body.balanced !== undefined && typeof body.balanced !== "boolean") { sendError(res,400,"Balanced must be true or false."); return; }
     if (body.balancedRandomColors !== undefined && typeof body.balancedRandomColors !== "boolean") { sendError(res,400,"Random colors must be true or false."); return; }
     proportionalBoss.applyWordFilters(session, body.gradeLevels, body.sentiments);
     proportionalBoss.applyHpMultiplier(session, body.hpMultiplier === undefined ? 1 : body.hpMultiplier);
-    proportionalBoss.applyBalanced(session, body.balanced, body.balancedRandomColors);
+    session.agency = agency;
+    session.agencyCharge = agency ? {power:charge.power, special:charge.special} : undefined;
+    proportionalBoss.applyBalanced(session, !session.agency && body.balanced, body.balancedRandomColors);
+    if (session.agency) typingBossAgency.initializeAgency(session);
     session.startingPlayers = session.players.size;
     session.startedAt = now + 5000;
   }
   session.status = "active";
   session.networkMode = body.networkMode || session.networkMode || 'lan';
   session.countdownEndsAt = now + 5000;
-  if(session.mode==='proportional') {
+  if(session.mode==='proportional' && session.inactivityRetreats!==false) {
     session.inactivityTimer=setInterval(()=>{
       if(timeoutInactivePlayers(session).length)broadcastTypingBossSession(session);
     },1000);
@@ -2299,6 +2332,24 @@ async function handleHostPlayerPromotion(req,res,session,url) {
   setPlayerPromotion(session,player,level);
   broadcastTypingBossSession(session);
   sendJson(res,200,{session:getTypingBossSnapshotForAuth(session,auth)});
+}
+
+async function handleHostPlayerRename(req, res, session, url) {
+  const body = await readJson(req);
+  const auth = authenticateTypingBoss(session, url, body);
+  if (!requireTypingBossHost(res, session, auth)) return;
+  if (session.status === "closed") { sendError(res, 409, "This boss game is closed."); return; }
+  const player = session.players.get(body.playerCode);
+  if (!player) { sendError(res, 404, "Player not found."); return; }
+  const name = normalizeTypingBossPlayerName(body.name, "");
+  if (!name) { sendError(res, 400, "Enter a player name."); return; }
+
+  if (name !== player.name || !player.nicknameUpdatedAt) {
+    player.name = name;
+    player.nicknameUpdatedAt = Math.max(Date.now(), (player.nicknameUpdatedAt || 0) + 1);
+    broadcastTypingBossSession(session);
+  }
+  sendJson(res, 200, { session: getTypingBossSnapshotForAuth(session, auth) });
 }
 
 async function handleChangeTypingBoss(req,res,session,url) {
@@ -2446,6 +2497,7 @@ async function handleSubmitTypingBossAction(req, res, session, url) {
   const streakMultiplier = isCorrect ? 1 + nextStreak * 0.05 : 1;
   const buffMultiplier =
     move.kind === "damage" ? player.nextAttackMultiplier || 1 : 1;
+  const ramp = move.kind === "damage" ? damageMultiplier(session.countdownEndsAt) : 1;
   const typedCharBase = Math.max(
     challenge.questionText.length + answerText.length,
     challenge.questionText.length + challenge.correctAnswer.length
@@ -2458,7 +2510,8 @@ async function handleSubmitTypingBossAction(req, res, session, url) {
         speedMultiplier *
         accuracyMultiplier *
         streakMultiplier *
-        buffMultiplier
+        buffMultiplier *
+        ramp
     )
   );
   const targetCode = challenge.targetCode;
@@ -2610,6 +2663,7 @@ async function handleTypingBossRequest(req, res, url, parts) {
 
   if(req.method==='POST' && parts[4]==='promote'){await handlePromoteTypingBossPlayer(req,res,session,url);return;}
   if(req.method==='POST' && parts[4]==='player-promotion'){await handleHostPlayerPromotion(req,res,session,url);return;}
+  if(req.method==='POST' && parts[4]==='player-name'){await handleHostPlayerRename(req,res,session,url);return;}
   if(req.method==='POST' && parts[4]==='boss'){await handleChangeTypingBoss(req,res,session,url);return;}
 
   if (req.method === "POST" && parts[4] === "start") {
@@ -2644,6 +2698,16 @@ async function handleTypingBossRequest(req, res, url, parts) {
     if(!auth || auth.role!=='player'){sendError(res,401,'A private player token is required.');return;}
     if(session.mode==='proportional' && recordTypingActivity(session,session.players.get(auth.actorCode)))broadcastTypingBossSession(session,{progressOnly:true});
     sendJson(res,200,{ok:true});return;
+  }
+  if (req.method === 'POST' && parts[4] === 'agency') {
+    const body = await readJson(req), auth = authenticateTypingBoss(session,url,body);
+    if (!auth) { sendError(res,401,'A valid host or private player token is required.'); return; }
+    if (typingBossLifecycle.finishTimedBattle(session)) broadcastTypingBossSession(session);
+    try {
+      if (typingBossAgency.command(session,auth,body)) broadcastTypingBossSession(session);
+      sendJson(res,200,{ok:true});
+    } catch(error) { sendError(res,409,error.message); }
+    return;
   }
   if (req.method === "POST" && parts[4] === "progress") {
     const body = await readJson(req);
@@ -3410,7 +3474,7 @@ server.on("error", (error) => {
   process.exit(1);
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.APP_SERVER_HOST, () => {
   console.log(`Cougar classroom backend listening on http://localhost:${PORT}`);
 });
 

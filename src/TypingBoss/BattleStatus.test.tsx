@@ -13,8 +13,13 @@ test('shared team HP is shown once and damage increases after the opening countd
   expect(screen.getByText('Global damage ×1.00')).toBeTruthy();
   expect(screen.getAllByRole('progressbar',{name:'Shared team HP'})).toHaveLength(1);
   expect(screen.getByText('Team HP · 7,000 / 10,000')).toBeTruthy();
-  act(()=>jest.advanceTimersByTime(65000));
-  expect(screen.getByText('Global damage ×1.30')).toBeTruthy();
+  act(()=>jest.advanceTimersByTime(6000));
+  expect(screen.getByText('Global damage ×1.01')).toBeTruthy();
+  act(()=>jest.advanceTimersByTime(59000));
+  expect(screen.getByText('Global damage ×1.60')).toBeTruthy();
   view.rerender(<BattleStatus session={{...session,teamMode:false,teamHealth:null}}/>);
   expect(screen.queryByRole('progressbar')).toBeNull();
+  view.rerender(<BattleStatus session={{...session,mode:'old',teamMode:false,teamHealth:null}}/>);
+  act(()=>jest.advanceTimersByTime(1000));
+  expect(screen.getByText('Global damage ×1.61')).toBeTruthy();
 });

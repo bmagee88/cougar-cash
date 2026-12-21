@@ -1,11 +1,12 @@
 // Lightweight local preview of the checked production build, with the live API.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../build'),port=Number(process.env.TYPING_BOSS_PREVIEW_PORT || 3003);
+const apiPort=Number(process.env.TYPING_BOSS_PREVIEW_API_PORT || 4000);
 const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.mp3':'audio/mpeg','.woff2':'font/woff2','.woff':'font/woff','.ttf':'font/ttf','.ico':'image/x-icon'};
 http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(url.pathname.startsWith('/api/')){
-    const proxy=http.request({hostname:'127.0.0.1',port:4000,path:req.url,method:req.method,headers:{...req.headers,host:'localhost:4000'}},response=>{
+    const proxy=http.request({hostname:'127.0.0.1',port:apiPort,path:req.url,method:req.method,headers:{...req.headers,host:`localhost:${apiPort}`}},response=>{
       res.writeHead(response.statusCode,response.headers);response.pipe(res);
     });
     proxy.on('error',()=>{if(!res.headersSent)res.writeHead(502);res.end('The local backend is unavailable.');});

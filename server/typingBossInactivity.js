@@ -25,7 +25,7 @@ function adjustHealth(session,teamHp) {
   for(const player of active)player.typing.combatDivisor=count;
 }
 function timeoutInactivePlayers(session,now=Date.now()) {
-  if(session.mode!=='proportional' || session.status!=='active' || now<(session.countdownEndsAt || 0))return [];
+  if(session.inactivityRetreats===false || session.mode!=='proportional' || session.status!=='active' || now<(session.countdownEndsAt || 0))return [];
   const active=activePlayers(session);
   const timedOut=active.filter(player=>now-activitySince(session,player)>30000);
   if(!timedOut.length)return [];

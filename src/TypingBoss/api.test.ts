@@ -26,6 +26,19 @@ test.each(['lan','wan'])('Start carries the selected %s music policy and rejects
 });
 afterEach(()=>{global.fetch=originalFetch;jest.useRealTimers();});
 
+test('Agency sends the lobby counts even after switching from Balanced and checks the server applied them',async()=>{
+  const costs={power:12,special:18};
+  const start=()=>startTypingBossSession('bossABC','host',1,undefined,undefined,true,true,true,300,'lan',0,true,costs);
+  const fetch=jest.fn(async(_url:string,options:any)=>({ok:true,headers:{get:()=> 'application/json'},text:async()=>JSON.stringify({
+    session:{agency:true,agencyCharge:JSON.parse(options.body).agencyCharge,balanced:false}
+  })}));
+  global.fetch=fetch as any;
+  await start();
+  expect(JSON.parse(fetch.mock.calls[0][1].body).agencyCharge).toEqual(costs);
+  global.fetch=jest.fn(async()=>({ok:true,headers:{get:()=> 'application/json'},text:async()=>JSON.stringify({session:{agency:true}})})) as any;
+  await expect(start()).rejects.toThrow('Agency letter counts');
+});
+
 test('future joins send the remembered signed promotion without a stored password',async()=>{
   const key='typingBossDevicePromotion:v1',grant=`v1.${'a'.repeat(32)}.${'b'.repeat(64)}`;
   localStorage.setItem(key,grant);
@@ -55,6 +68,7 @@ test('private player tokens authenticate snapshots, events, words, verification 
   const credentials={code:'heroAAAA',playerToken:'a'.repeat(64)};
   const events=new URL(getTypingBossEventSourceUrl('bossABC',credentials),'http://localhost');
   expect(events.searchParams.get('playerToken')).toBe(credentials.playerToken);
+  expect(events.searchParams.get('agencyPositions')).toBe('packed');
   await getTypingBossSession('bossABC',credentials);
   expect(fetch.mock.calls[0][0]).toContain('playerToken=');
   await submitTypingBossWords('bossABC',credentials,[]);

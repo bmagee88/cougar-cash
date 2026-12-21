@@ -38,6 +38,19 @@ test('Burrow stays underground through the next full ten-word sequence before Co
   }
   assert.equal(s.boss.wyrmBurrowed,false);assert.equal(s.boss.wyrmAction.kind,'consume');
 });
+test('a queued Burrow signals the target of the following Consume before the Wyrm goes underground',t=>{
+  const {s,cb,advance}=room(t);
+  engine.launchAttack(s,s.typingHost,hit(),cb);
+  engine.launchAttack(s,s.typingHost,hit(30,1),cb);
+  assert.equal(s.dragonCombat.queue.length,1);
+  assert.ok(!s.boss.wyrmBurrowed);
+  engine.updateProgress(s,{role:'host'},0,1,cb.broadcast);
+  const targets=engine.bossAttackTargetCodes(s);
+  assert.equal(targets.length,1);
+  engine.launchAttack(s,s.typingHost,hit(),cb);
+  advance(5000);
+  assert.deepEqual(s.projectiles.filter(shot=>shot.bossAttack==='consume').map(shot=>shot.target),targets);
+});
 test('Consume lands without upfront damage, ticks precisely ten times, then spits out and stops',t=>{
   const {s,cb,advance,player}=room(t);s.boss.wyrmBurrowed=true;
   engine.launchAttack(s,s.typingHost,hit(100),cb);advance(1500);

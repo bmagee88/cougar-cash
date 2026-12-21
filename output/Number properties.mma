@@ -1,0 +1,9 @@
+{
+  "title": "Number properties",
+  "bank": ["2", "3", "4", "6", "9", "12"],
+  "buckets": [
+    { "name": "Even", "answers": ["2", "4", "6", "12"] },
+    { "name": "Multiple of 3", "answers": ["3", "6", "9", "12"] },
+    { "name": "Perfect square", "answers": ["4", "9"] }
+  ]
+}

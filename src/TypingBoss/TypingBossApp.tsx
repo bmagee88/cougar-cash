@@ -17,7 +17,7 @@ import SummonParty from './SummonSprites';
 import WordFilterChips, { WordFilters, filteredWordCount } from "../typingProject/components/WordFilterChips";
 import { SENTIMENTS } from "../typingProject/resources/homeRowWordBank";
 import { initializeBalanced, proportionalPlayerPoint } from "./proportionalRules";
-import { generateJoinName, shortJoinCode } from "./joinNames";
+import { generateJoinName, readDeviceNickname, saveDeviceNickname, shortJoinCode } from "./joinNames";
 import { VolcanicBackdrop, VolcanicForeground } from "./VolcanicScenery";
 import RotScenery from './RotScenery';
 import RotcapSprites, { rotcapPoint } from './RotcapSprites';
@@ -25,10 +25,12 @@ import BattleCountdown,{useBattleCountdown} from "./BattleCountdown";
 import BattleStatus from './BattleStatus';
 import {BATTLE_WIDTH,BATTLE_HEIGHT,battleScale} from './battleLayout';
 import InactivityWarning from './InactivityWarning';
-import {teamStartingHp} from './battleRules';
+import {damageMultiplier,teamStartingHp} from './battleRules';
 import TimeLimitSettings, {timeLimitSeconds} from './TimeLimitSettings';
 import BattleMusic from './BattleMusic';
 import BossAttackNameBar from './BossAttackNameBar';
+import {AgencyArea,AgencyMeters} from './AgencyBattleUI';
+import {AGENCY_CHARGE, validAgencyCharge} from './agencyRules';
 import {partyVictoryAt,playerVictoryPose} from './victoryAnimation';
 import useVictoryCelebration from './useVictoryCelebration';
 import useBossVictoryColor from './useBossVictoryColor';
@@ -616,7 +618,8 @@ function liveAttackStats(
   player: TypingBossPlayer,
   stats: TypingProgressStats,
   answerInput: string,
-  now: number
+  now: number,
+  battleStart?: number
 ) {
   const totalKeystrokes = Math.max(stats.accepted + stats.mistakes, 1);
   const accuracy = clamp(stats.accepted / totalKeystrokes, 0, 1);
@@ -630,12 +633,14 @@ function liveAttackStats(
   const baseCharacters = challenge.question.length + answerLength;
   const buffMultiplier =
     challenge.kind === "damage" ? player.nextAttackMultiplier || 1 : 1;
+  const ramp = challenge.kind === "damage" ? damageMultiplier(battleStart, now) : 1;
   const totalMultiplier =
     challenge.movePower *
     speedMultiplier *
     accuracyMultiplier *
     streakMultiplier *
-    buffMultiplier;
+    buffMultiplier *
+    ramp;
   const estimatedAmount = Math.max(1, Math.round(baseCharacters * totalMultiplier));
 
   return {
@@ -809,11 +814,16 @@ export function PageFrame({ children, wide=false, battle=false }: { children: Re
   );
 }
 
-export function BattleMenu({status,children}:{status:string;children:React.ReactNode}) {
+export function BattleMenu({status,children,playerName}:{status:string;children:React.ReactNode;playerName?:string}) {
   const [expanded,setExpanded]=useState(status==='setup');
   useEffect(()=>{setExpanded(status==='setup');},[status]);
   return <Accordion className="battle-menu" disableGutters expanded={expanded} onChange={(_event,value)=>setExpanded(value)}>
-    <AccordionSummary expandIcon={<ExpandMoreIcon/>}><Typography fontWeight={800}>Battle menu</Typography></AccordionSummary>
+    <AccordionSummary expandIcon={<ExpandMoreIcon/>}>
+      <Stack direction="row" alignItems="center" flexWrap="wrap" columnGap={2} rowGap={0}>
+        {playerName && <Typography component="span" sx={{fontSize:{xs:16,sm:18},fontWeight:900,color:'#a5f3fc',overflowWrap:'anywhere'}}><Box component="span" sx={{fontSize:'.8em',mr:0.75,color:'text.secondary'}}>You</Box>{playerName}</Typography>}
+        <Typography fontWeight={800}>Battle menu</Typography>
+      </Stack>
+    </AccordionSummary>
     <AccordionDetails><Button component={RouterLink} to="/typing-boss/animations" sx={{mb:1}}>Preview animations</Button>{children}</AccordionDetails>
   </Accordion>;
 }
@@ -1052,6 +1062,13 @@ function HostSessionPage() {
   const [customMinutes, setCustomMinutes] = useState('10');
   const selectedTimeLimit = timeLimitSeconds(timePreset, customMinutes);
   const [balanced, setBalanced] = useState(false);
+  const [agency, setAgency] = useState(false);
+  const [agencyLetters,setAgencyLetters] = useState({power:String(AGENCY_CHARGE.power),special:String(AGENCY_CHARGE.special)});
+  const agencyCharge = {power:Number(agencyLetters.power),special:Number(agencyLetters.special)};
+  const savedPower=session?.agencyCharge?.power, savedSpecial=session?.agencyCharge?.special;
+  useEffect(()=>{
+    if (savedPower && savedSpecial) setAgencyLetters({power:String(savedPower),special:String(savedSpecial)});
+  },[savedPower,savedSpecial]);
   const [balancedRandomColors,setBalancedRandomColors] = useState(true);
   const [wordFilters, setWordFilters] = useState<WordFilters>({});
   const lobbyPreview = useMemo(() => {
@@ -1069,6 +1086,7 @@ function HostSessionPage() {
   const [outcomeDismissed, setOutcomeDismissed] = useState(false);
 
   useEffect(()=>{if(session?.teamMode!==undefined)setTeamMode(session.teamMode);},[session?.teamMode]);
+  useEffect(()=>{if(session?.agency!==undefined)setAgency(session.agency);},[session?.agency]);
   useEffect(()=>{if(session?.networkMode)setNetworkMode(session.networkMode);},[session?.networkMode]);
   useEffect(()=>{if(session?.boss.formStage!==undefined)setBossFormStage(session.boss.formStage);},[session?.boss.formStage]);
 
@@ -1137,7 +1155,7 @@ function HostSessionPage() {
   return (
     <PageFrame wide battle={session.mode==='proportional' && session.status==='active'}>
       <ReconnectOverlay show={reconnecting} />
-      {session.mode==='proportional' && <HostPromotionMenu session={session} hostToken={hostToken} onUpdate={setSession}/>}
+      {session.mode==='proportional' && <HostPromotionMenu session={session} hostToken={hostToken} onUpdate={incoming=>setSession(previous=>acceptSessionSnapshot(previous,incoming))}/>}
       <Stack spacing={2} className="battle-session-stack">
         <BattleMenu status={session.status}>
           <TextField select label="Boss type" value={session.boss.id} disabled={session.status!=='setup' || busy} SelectProps={{native:true}} InputLabelProps={{shrink:true}}
@@ -1159,7 +1177,7 @@ function HostSessionPage() {
                 {session.name}
               </Typography>
               <StatusChip status={session.status} />
-              {session.mode === "proportional" && session.status !== "setup" && <Chip label={session.balanced ? "Balanced" : "Randomized"} size="small" />}
+              {session.mode === "proportional" && session.status !== "setup" && <Chip label={session.agency ? "Agency" : session.balanced ? "Balanced" : "Randomized"} size="small" />}
               <Chip
                 size="small"
                 label={connected ? "LIVE" : "OFFLINE"}
@@ -1198,10 +1216,10 @@ function HostSessionPage() {
             <Button
               variant="contained"
               startIcon={<PlayArrowIcon />}
-              disabled={busy || Number.isNaN(selectedTimeLimit) || session.status !== "setup" || (session.mode === "proportional" && !filteredWordCount(wordFilters))}
+              disabled={busy || Number.isNaN(selectedTimeLimit) || session.status !== "setup" || (session.mode === "proportional" && (!filteredWordCount(wordFilters) || (agency && !validAgencyCharge(agencyCharge))))}
               onClick={() =>
                 runHostAction(() =>
-                  startTypingBossSession(normalizedSessionId, hostToken, hpMultiplier, wordFilters.gradeMask === undefined ? undefined : Array.from({length:13}, (_, i) => i).filter(i => wordFilters.gradeMask! & (1 << i)), wordFilters.sentimentMask === undefined ? undefined : SENTIMENTS.filter((_, i) => wordFilters.sentimentMask! & (1 << i)), balanced, balancedRandomColors, teamMode, selectedTimeLimit, networkMode, ['kraken','giantSandWyrm'].includes(session.boss.id)?bossFormStage:session.boss.id==='emberWhelp'?0:session.boss.id==='cindermaw'?1:2)
+                  startTypingBossSession(normalizedSessionId, hostToken, hpMultiplier, wordFilters.gradeMask === undefined ? undefined : Array.from({length:13}, (_, i) => i).filter(i => wordFilters.gradeMask! & (1 << i)), wordFilters.sentimentMask === undefined ? undefined : SENTIMENTS.filter((_, i) => wordFilters.sentimentMask! & (1 << i)), balanced, balancedRandomColors, teamMode, selectedTimeLimit, networkMode, ['kraken','giantSandWyrm'].includes(session.boss.id)?bossFormStage:session.boss.id==='emberWhelp'?0:session.boss.id==='cindermaw'?1:2, session.mode==='proportional' ? agency : undefined, session.mode==='proportional' && agency ? agencyCharge : undefined)
                 )
               }
             >
@@ -1232,15 +1250,31 @@ function HostSessionPage() {
             <Typography variant="body2" sx={{mb:2}}>{networkMode==='lan'?'LAN: battle music plays on the host computer.':'WAN: battle music plays on every connected device.'} Music starts with the countdown.</Typography>
             <TimeLimitSettings preset={timePreset} customMinutes={customMinutes} onPresetChange={setTimePreset}
               onCustomChange={setCustomMinutes} disabled={busy} />
+            <Typography variant="body2">Damage for both sides starts at ×1.00 and increases by ×0.01 each second after the countdown.</Typography>
           </Paper>}
           {session.mode === "proportional" && session.status === "setup" && <Paper variant="outlined" sx={{ p: 2.5 }}>
             <FormControlLabel label="Team mode" control={<Switch checked={teamMode} onChange={(_event,checked)=>setTeamMode(checked)} disabled={busy} inputProps={{'aria-label':'Team mode'}}/>}/>
             <Typography variant="body2">{teamMode ? 'One shared team HP bar, equal to the boss’s starting HP. Both HP totals scale with the number of players: three players means ×3 HP for each side. Each hero deals normal damage divided by the number of players. Each hero also has individual HP. Fallen heroes kneel and keep typing; three recovery words restore them to their feet. The round ends when either side runs out of HP.' : 'Second Wind replaces knockouts: keep typing at 75% damage, complete three words to recover to 40% HP, then gain five seconds of protection.'}</Typography>
-            <Typography variant="body2">Both sides’ damage starts at ×1.00 and increases by ×0.01 every two battle seconds. Dragon moves: 50% Tail Whip, 40% Bite/Fireball combined, 10% all-player attack.</Typography>
-            <FormControlLabel label="Balanced" control={<Switch checked={balanced} onChange={(_event, checked) => setBalanced(checked)} disabled={busy} inputProps={{ "aria-label": "Balanced" }} />} />
-            {balanced && <FormControlLabel label="Random colors" control={<Switch checked={balancedRandomColors} onChange={(_event,checked)=>setBalancedRandomColors(checked)} disabled={busy} inputProps={{"aria-label":"Random colors"}}/>}/>}
-            {balanced && <Typography variant="body2">{balancedRandomColors ? "Color chances per word: white 40%, orange 20%, blue 18%, green 15%, crit 4%, special 3%. Monks get 6% specials; their other chances scale down to keep the total at 100%. Banking stays active." : "Glowing triggers: extra attack every 127 correct letters, crit 131, Block 137, special 139, Dodge 149. First triggers are staggered; a trigger appears by every third attack. Monk specials repeat twice as often. Ordinary colored words bank power until their trigger."}</Typography>}
-            <Typography variant="body2" sx={{ color:"text.secondary" }}>{balanced ? "Skill-earned power, shared words and banking. Color settings lock at Start." : "Randomized colors, critical hits, dodges, and boss patterns."}</Typography>
+            <FormControlLabel label="Agency" control={<Switch checked={agency} onChange={(_event,checked)=>setAgency(checked)} disabled={busy} inputProps={{'aria-label':'Agency'}}/>}/>
+            {agency ? <>
+              <Typography variant="body2">Players choose their move and support targets. The boss aims each attack area, and heroes can move between typing runs.</Typography>
+              <Stack direction={{xs:'column',sm:'row'}} spacing={2} sx={{mt:2,mb:1}}>
+                {(['power','special'] as const).map(key=>{
+                  const invalid=!Number.isSafeInteger(agencyCharge[key]) || agencyCharge[key]<1;
+                  return <TextField key={key} type="number" label={key==='power'?'Power attack (red letters)':'Special (yellow letters)'}
+                    inputProps={{min:1,step:1}} value={agencyLetters[key]} disabled={busy} error={invalid}
+                    helperText={invalid?'Enter a whole number of at least 1.':undefined} sx={{minWidth:240}}
+                    onChange={event=>setAgencyLetters({...agencyLetters,[key]:event.target.value})}/>;
+                })}
+              </Stack>
+              <Typography variant="body2" color="text.secondary">These counts apply to the boss and all heroes. Each letter typed correctly on the first try counts.</Typography>
+            </> : <>
+              <Typography variant="body2">Dragon moves are 50% Tail Whip, 40% Bite/Fireball combined and 10% all-player attack.</Typography>
+              <FormControlLabel label="Balanced" control={<Switch checked={balanced} onChange={(_event, checked) => setBalanced(checked)} disabled={busy} inputProps={{ "aria-label": "Balanced" }} />} />
+              {balanced && <FormControlLabel label="Random colors" control={<Switch checked={balancedRandomColors} onChange={(_event,checked)=>setBalancedRandomColors(checked)} disabled={busy} inputProps={{"aria-label":"Random colors"}}/>}/>}
+              {balanced && <Typography variant="body2">{balancedRandomColors ? "Color chances per word: white 40%, orange 20%, blue 18%, green 15%, crit 4%, special 3%. Monks get 6% specials; their other chances scale down to keep the total at 100%. Banking stays active." : "Glowing triggers: extra attack every 127 correct letters, crit 131, Block 137, special 139, Dodge 149. First triggers are staggered; a trigger appears by every third attack. Monk specials repeat twice as often. Ordinary colored words bank power until their trigger."}</Typography>}
+              <Typography variant="body2" sx={{ color:"text.secondary" }}>{balanced ? "Skill-earned power, shared words and banking. Color settings lock at Start." : "Randomized colors, critical hits, dodges, and boss patterns."}</Typography>
+            </>}
             <WordFilterChips value={wordFilters} onChange={setWordFilters} disabled={busy} />
             <Typography id="hp-multiplier-label" fontWeight={900}>HP multiplier: ×{hpMultiplier}</Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
@@ -1259,7 +1293,7 @@ function HostSessionPage() {
 
         {session.mode === "proportional" ? <>
           <HostBattlefield session={lobbyPreview!} />
-          {filteredWordCount(wordFilters) > 0 && <ContinuousTyping key={`${normalizedSessionId}:${session.status}:${lobbyPreview!.typing!.seed}:${lobbyPreview!.typing!.gradeMask}:${lobbyPreview!.typing!.sentimentMask}:${balanced}:${balancedRandomColors}`} sessionId={normalizedSessionId} countdownEndsAt={session.countdownEndsAt} serverNow={session.serverNow} healingPool={session.clericHealingPool} credentials={{ hostToken }} state={lobbyPreview!.typing!} active={session.status === "active" && connected}
+          {filteredWordCount(wordFilters) > 0 && <ContinuousTyping key={`${normalizedSessionId}:${session.status}:${lobbyPreview!.typing!.seed}:${lobbyPreview!.typing!.gradeMask}:${lobbyPreview!.typing!.sentimentMask}:${balanced}:${balancedRandomColors}`} sessionId={normalizedSessionId} countdownEndsAt={session.countdownEndsAt} serverNow={session.serverNow} healingPool={session.clericHealingPool} credentials={{ hostToken }} state={lobbyPreview!.typing!} active={session.status === "active" && connected} agencySession={session.agency?session:undefined}
             hostProfile={{boss:lobbyPreview!.boss,events:collectCombatAnimations(session.projectiles).get("boss") || NO_ANIMATION_EVENTS,serverNow:session.serverNow}} />}
         </> : <Grid container spacing={2}>
           <Grid item xs={12} lg={8}>
@@ -1294,10 +1328,7 @@ function HostSessionPage() {
         }
         session={session}
         onClose={() => setOutcomeDismissed(true)}
-        onStats={() => {
-          setOutcomeDismissed(true);
-          setStatsOpen(true);
-        }}
+        onStats={() => setStatsOpen(true)}
       />
     </PageFrame>
   );
@@ -1310,7 +1341,9 @@ function JoinPage() {
   const [sessionDigits, setSessionDigits] = useState(
     querySession.replace(/^boss/i, "")
   );
-  const [name, setName] = useState(() => generateJoinName());
+  const [nickname] = useState(readDeviceNickname);
+  const [generatedName, setGeneratedName] = useState(() => generateJoinName());
+  const name = nickname || generatedName;
   const [classId, setClassId] = useState<TypingBossClassId>("cleric");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -1340,7 +1373,7 @@ function JoinPage() {
   }
 
   return <CharacterSelect classId={classId} onClassChange={setClassId} name={name}
-    onShuffle={()=>setName(previous=>generateJoinName(previous))} code={sessionDigits}
+    onShuffle={nickname ? undefined : ()=>setGeneratedName(previous=>generateJoinName(previous))} code={sessionDigits}
     onCodeChange={value=>setSessionDigits(value.replace(/^boss/i,'').toUpperCase().replace(/[^0-9A-F]/g,'').slice(0,3))}
     onJoin={handleJoin} busy={busy} error={error} canJoin={SESSION_ID_PATTERN.test(normalizedSessionId)}/>;
 }
@@ -1367,6 +1400,9 @@ function PlayerSessionPage() {
     normalizedSessionId,
     verified && playerToken ? { playerToken, code:playerCode } : null
   );
+  const me = session?.id === normalizedSessionId ? session.players.find(player=>player.code===playerCode) : undefined;
+  const myName = me?.name;
+  const nicknameUpdatedAt = me?.nicknameUpdatedAt;
 
   useEffect(() => {
     if (!normalizedSessionId || !playerToken) return;
@@ -1378,6 +1414,8 @@ function PlayerSessionPage() {
       .then(response => {
         if (!cancelled) {
           saveCredential(normalizedSessionId, "player", playerToken, response.session.expiresAt);
+          const player = response.session.players.find(item=>item.code===response.code);
+          if (player) saveDeviceNickname(player.name, player.nicknameUpdatedAt);
           setPlayerCode(response.code);
           setVerified(true);
         }
@@ -1395,6 +1433,10 @@ function PlayerSessionPage() {
       cancelled = true;
     };
   }, [normalizedSessionId, playerToken]);
+
+  useEffect(() => {
+    if (verified && myName) saveDeviceNickname(myName, nicknameUpdatedAt);
+  }, [verified, myName, nicknameUpdatedAt]);
 
   useEffect(() => {
     if (session?.status === "active") {
@@ -1436,7 +1478,6 @@ function PlayerSessionPage() {
     );
   }
 
-  const me = session.players.find((player) => player.code === playerCode);
   if (!me) {
     return (
       <Navigate
@@ -1453,7 +1494,7 @@ function PlayerSessionPage() {
 
   return (
     <PageFrame wide battle={session.mode==='proportional' && session.status==='active'}>
-      <BattleMenu status={session.status}><Button component={RouterLink} to="/typing-boss" startIcon={<HomeIcon />} sx={{ mb: 2, alignSelf: "flex-start" }}>Main menu</Button>
+      <BattleMenu status={session.status} playerName={me.name}><Button component={RouterLink} to="/typing-boss" startIcon={<HomeIcon />} sx={{ mb: 2, alignSelf: "flex-start" }}>Main menu</Button>
         {session.mode==='proportional' && <PromotionButton sessionId={normalizedSessionId} playerToken={playerToken} promoted={me.promoted} promotionLevel={me.promotionLevel} disabled={!['setup','active'].includes(session.status)}/>}</BattleMenu>
       <ReconnectOverlay show={reconnecting} />
       <BattleStatus session={session} />
@@ -1635,6 +1676,8 @@ function PlayerBattlePanel({
   }, [me.classId, me.code, session.players]);
 
   const countdown=useBattleCountdown(session.countdownEndsAt,session.serverNow);
+  const clock=useCombatClock(session.serverNow);
+  const battleStart=session.countdownEndsAt == null ? undefined : session.countdownEndsAt-clock.current;
   const canAct = session.status === "active" && countdown===0 && !me.defeated && !busy;
 
   const startChallenge = useCallback(
@@ -1739,7 +1782,8 @@ function PlayerBattlePanel({
         meRef.current,
         finalTypingStats,
         answerText,
-        Date.now()
+        Date.now(),
+        battleStart
       );
       const steps: BonusStep[] = [
         {
@@ -1810,7 +1854,7 @@ function PlayerBattlePanel({
         setBusy(false);
       }
     },
-    [code, sessionId]
+    [battleStart, code, sessionId]
   );
 
   const processTypingKey = useCallback(
@@ -2058,6 +2102,7 @@ function PlayerBattlePanel({
               {mode === "typing" && challenge ? (
                 <TypingChallengeView
                   challenge={challenge}
+                  battleStart={battleStart}
                   player={me}
                   typingStats={typingStats}
                   typedQuestion={typedQuestion}
@@ -2246,6 +2291,7 @@ function TargetSelector({
 
 function TypingChallengeView({
   challenge,
+  battleStart,
   player,
   typingStats,
   typedQuestion,
@@ -2255,6 +2301,7 @@ function TypingChallengeView({
   busy,
 }: {
   challenge: TypingBossChallenge;
+  battleStart?: number;
   player: TypingBossPlayer;
   typingStats: TypingProgressStats;
   typedQuestion: string;
@@ -2275,7 +2322,8 @@ function TypingChallengeView({
     player,
     typingStats,
     answerInput,
-    now
+    now,
+    battleStart
   );
 
   return (
@@ -2764,11 +2812,12 @@ export function BattleOutcomeModal({
   const draw = session.status === 'draw';
   const ending = useDragonEnding(session);
   const celebrating = useVictoryCelebration(session);
+  const openPlayerStats = !host && session.status === 'victory';
   useEffect(()=>{
-    if(open && session.status==='victory' && !celebrating)onStats();
-  },[open,session.status,celebrating,onStats]);
+    if(open && openPlayerStats && !celebrating)onStats();
+  },[open,openPlayerStats,celebrating,onStats]);
   return (
-    <Dialog open={open && session.status!=='victory' && !ending.playing && !celebrating} onClose={onClose} maxWidth={session.mode === "proportional" ? "md" : "sm"} fullWidth>
+    <Dialog open={open && !openPlayerStats && !ending.playing && !celebrating} onClose={onClose} maxWidth={session.mode === "proportional" ? "md" : "sm"} fullWidth>
       <DialogTitle
         sx={{
           fontWeight: 950,
@@ -2959,13 +3008,13 @@ function playerHostPositions(players: Pick<TypingBossPlayer, 'code'>[], spawns: 
   return positions;
 }
 
-function useBattlePositions(players: TypingBossPlayer[], spawns: Point[], proportional = true) {
+function useBattlePositions(players: TypingBossPlayer[], spawns: Point[], proportional = true, agency = false) {
   // HP and charge updates replace roster objects, but never move formation slots.
-  const rosterKey = JSON.stringify(players.map(player => player.code));
+  const rosterKey = JSON.stringify(players.map(player => [player.code,agency ? player.agency?.position : null]));
   return useMemo(() => {
-    const codes: string[] = JSON.parse(rosterKey);
-    return proportional ? new Map(codes.map((code,index) => [code, proportionalPlayerPoint(index,codes.length)] as [string,Point])) :
-      playerHostPositions(codes.map(code => ({code})),spawns);
+    const roster: [string,Point|null][] = JSON.parse(rosterKey);
+    return proportional ? new Map(roster.map(([code,point],index) => [code, point || proportionalPlayerPoint(index,roster.length)])) :
+      playerHostPositions(roster.map(([code]) => ({code})),spawns);
   }, [rosterKey, spawns, proportional]);
 }
 
@@ -3044,9 +3093,10 @@ function PlayerBattlefield({ session, me }: { session: TypingBossSessionSnapshot
 export function PlayerTypingBattle({ session, me, code, playerToken, active }: {
   session: TypingBossSessionSnapshot; me: TypingBossPlayer; code: string; playerToken?:string; active: boolean;
 }) {
+  const [supportTarget,setSupportTarget]=useState<string>();
   const rootRef = useRef<HTMLDivElement>(null), sceneRef = useRef<HTMLDivElement>(null), profileRef = useRef<HTMLDivElement>(null), dragonRef = useRef<HTMLDivElement>(null);
   const arena = arenaForBoss(session.boss.id);
-  const positions = useBattlePositions(session.players, arena.hostSpawns);
+  const positions = useBattlePositions(session.players, arena.hostSpawns, true, session.agency);
   const layout = usePortraitProjectileLayout(rootRef, sceneRef, profileRef, positions, arena.hostBossPoint, me.code, dragonRef);
   const ownProjectiles = useMemo(()=>session.projectiles.filter(shot=>shot.source===me.code || shot.target===me.code),[session.projectiles,me.code]);
   const personalAnimations=useMemo(()=>collectCombatAnimations(ownProjectiles,new Map([[me.code,me.classId]])),[ownProjectiles,me.code,me.classId]);
@@ -3056,15 +3106,15 @@ export function PlayerTypingBattle({ session, me, code, playerToken, active }: {
   const personalBoss=useMemo(()=>({...session.boss,hurt:undefined,flameBreath:undefined,queuedStrongReactions:undefined,queuedAttacks:undefined}),[session.boss]);
   const personalPositions=useMemo(()=>layout ? new Map([[me.code,layout.positions.get(me.code)!]]) : new Map<string,Point>(),[layout,me.code]);
   return <Stack spacing={2} className="player-battle-stack">
-    <InactivityWarning sessionId={session.id} player={me} active={session.status==='active'} countdownEndsAt={session.countdownEndsAt} serverNow={session.serverNow}/>
+    {session.inactivityRetreats !== false && <InactivityWarning sessionId={session.id} player={me} active={session.status==='active'} countdownEndsAt={session.countdownEndsAt} serverNow={session.serverNow}/>}
     {session.boss.id==='giantSandWyrm' && <ConsumeNotice player={me} serverNow={session.serverNow} active={session.status==='active'}/>}
     <RecoveryNotice teamMode={session.teamMode} player={me} active={session.status==='active'} serverNow={session.serverNow}/>
     {me.classId==='necromancer' && <Chip label={session.teamMode ? `Zombies ${me.summons?.filter(summon=>summon.alive).length || 0} / 3 · Gold raises a summon` : `Revival healing bank ${combatNumber(session.necroHealingPool || 0)}`} />}
-    <BattleScene session={session} ownCode={me.code} sceneRef={sceneRef} />
+    <BattleScene session={session} ownCode={me.code} sceneRef={sceneRef} supportTarget={active ? supportTarget : undefined} />
     <Box ref={rootRef} data-testid="personal-typing-stage" className="personal-typing-stage" sx={{ position: "relative" }}>
-      <ContinuousTyping key={`${session.id}:${session.typing!.seed}:${session.typing!.balanced}`} sessionId={session.id} countdownEndsAt={session.countdownEndsAt} serverNow={session.serverNow} healingPool={session.clericHealingPool} teamActivity={session.teamActivity} credentials={{ code, playerToken }} state={session.typing!} active={active}
+      <ContinuousTyping key={`${session.id}:${session.typing!.seed}:${session.typing!.balanced}:${session.agency}`} sessionId={session.id} countdownEndsAt={session.countdownEndsAt} serverNow={session.serverNow} healingPool={session.clericHealingPool} teamActivity={session.teamActivity} credentials={{ code, playerToken }} state={session.typing!} active={active} agencySession={session.agency?session:undefined}
         profile={{ player: me, events, serverNow: session.serverNow, anchorRef: profileRef, teamMode:session.teamMode, victoryAt:partyVictoryAt(session), battleDefeatPose:partyDefeatPose(session,ending.now) }}
-        dragonProfile={{ boss: personalBoss, events: dragonEvents, serverNow: session.serverNow, anchorRef: dragonRef }} />
+        dragonProfile={{ boss: personalBoss, events: dragonEvents, serverNow: session.serverNow, anchorRef: dragonRef }} onTargetPreview={setSupportTarget} />
     {layout && <Box data-testid="portrait-projectile-layer" sx={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 8 }}>
       <ProjectileLayer projectiles={ownProjectiles} positions={personalPositions} bossPoint={layout.bossPoint} players={session.players} serverNow={session.serverNow} personal />
     </Box>}
@@ -3073,8 +3123,9 @@ export function PlayerTypingBattle({ session, me, code, playerToken, active }: {
 }
 
 // Every screen shares the same animated battlefield.
-export function BattleScene({ session, ownCode, sceneRef }: {
+export function BattleScene({ session, ownCode, sceneRef, supportTarget }: {
   session: TypingBossSessionSnapshot; ownCode?: string; sceneRef?: React.Ref<HTMLDivElement>;
+  supportTarget?: string;
 }) {
   const arena = arenaForBoss(session.boss.id);
   const bossPoint = arena.hostBossPoint;
@@ -3087,10 +3138,12 @@ export function BattleScene({ session, ownCode, sceneRef }: {
   const ending = useDragonEnding(session);
   const finisherAt = ending.ending?.kind==='blast' ? ending.ending.at : undefined;
   const victoryColor = useBossVictoryColor(session);
-  const playerClasses=useMemo(()=>new Map(session.players.map(player=>[player.code,player.classId])),[session.players]);
-  const animations = useMemo(() => quiet ? new Map<string,CombatAnimationEvent[]>() : collectCombatAnimations(session.projectiles,playerClasses), [session.projectiles,playerClasses,quiet]);
-  const basePositions = useBattlePositions(session.players, arena.hostSpawns, session.mode === 'proportional');
-  const positions=useMemo(()=>session.mode==='proportional'?new Map([...basePositions].map(([id,p])=>[id,{x:p.x-(session.boss.id==='kraken'?3.5:0),y:session.boss.id==='kraken'?64+(p.y-60)*.65:58+(p.y-60)*1.25}])):basePositions,[basePositions,session.boss.id,session.mode]);
+  const classRoster = JSON.stringify(session.players.map(({code,classId}) => [code,classId]));
+  const animations = useMemo(() => quiet ? new Map<string,CombatAnimationEvent[]>() :
+    collectCombatAnimations(session.projectiles,new Map<string,TypingBossClassId>(JSON.parse(classRoster))),
+  [session.projectiles,classRoster,quiet]);
+  const basePositions = useBattlePositions(session.players, arena.hostSpawns, session.mode === 'proportional', session.agency);
+  const positions=useMemo(()=>session.mode==='proportional'&&!session.agency?new Map([...basePositions].map(([id,p])=>[id,{x:p.x-(session.boss.id==='kraken'?3.5:0),y:session.boss.id==='kraken'?64+(p.y-60)*.65:58+(p.y-60)*1.25}])):basePositions,[basePositions,session.boss.id,session.mode,session.agency]);
   const stageRef=useRef<HTMLDivElement>(null),[stageWidth,setStageWidth]=useState(BATTLE_WIDTH),[stageHeight,setStageHeight]=useState(BATTLE_HEIGHT);
   useEffect(()=>{
     const node=stageRef.current;
@@ -3107,6 +3160,7 @@ export function BattleScene({ session, ownCode, sceneRef }: {
   const sceneWidth=proportional?BATTLE_WIDTH:stageWidth;
   const sceneHeight=proportional?BATTLE_HEIGHT:stageHeight;
   const rotcapOrigin=session.boss.id==='ladyOfRot'?bossPoint:undefined;
+  const attackTargets = session.status === 'active' ? session.boss.attackTargetCodes : undefined;
   const consumedSeconds=useBattleCountdown(session.status==='active'?session.players.find(p=>p.code===ownCode)?.consumedUntil:null,session.serverNow);
   const density = session.players.length > 20 && !quiet ? "minimal" : session.players.length > 10 ? "compact" : "normal";
 
@@ -3118,6 +3172,7 @@ export function BattleScene({ session, ownCode, sceneRef }: {
       <Box className={`${proportional?'battle-world ':''}${victoryColor.className}`} data-world-scale={proportional?worldScale:undefined}
         style={{...(proportional?{position:'absolute' as const,left:'50%',top:'50%',width:BATTLE_WIDTH,height:BATTLE_HEIGHT,transform:`translate(-50%, -50%) scale(${worldScale})`,transformOrigin:'center'}:{}),...victoryColor.style}}>
       <BattlefieldShell rot={session.boss.id==='ladyOfRot'} desert={session.boss.id==='giantSandWyrm'} kraken={session.boss.id==='kraken'} sceneRef={sceneRef} minHeight={proportional?BATTLE_HEIGHT:640}>
+        <AgencyArea session={session} host={!ownCode}/>
         <BossNode consumePoint={positions.get(session.boss.wyrmAction?.targetCode || '')} quiet={quiet} session={session} point={bossPoint} size="host" events={animations.get("boss") || NO_ANIMATION_EVENTS} clock={clock} />
         {session.boss.id==='ladyOfRot' && <RotcapSprites summons={session.boss.rotcaps} origin={bossPoint} clock={clock}
           defeatedAt={session.boss.hp<=0 && session.closedAt ? Date.parse(session.closedAt) : undefined}/>}
@@ -3142,6 +3197,9 @@ export function BattleScene({ session, ownCode, sceneRef }: {
             density={density}
             sessionId={session.id}
             highlight={player.code === ownCode}
+            targeted={!player.timedOut && attackTargets?.includes(player.code)}
+            supportSelected={session.status==='active' && !player.timedOut && player.code===supportTarget}
+            typingMove={session.status==='active' && !player.timedOut ? player.agency?.move : null}
             events={animations.get(player.code) || NO_ANIMATION_EVENTS}
             clock={clock}
           />
@@ -3248,6 +3306,7 @@ function BossNode({
           {session.boss.name.toUpperCase()}
         </Typography>
         {session.mode === "proportional" && !quiet && <AttackProgressBar sessionId={session.id} actor="boss" progress={session.boss.attackProgress} label="Dragon attack progress" />}
+        {session.boss.agency && <Box sx={{mx:1,mb:.5}}><AgencyMeters actor={session.boss.agency}/></Box>}
         <Box
           sx={{
             border: "2px solid #c08b32",
@@ -3298,7 +3357,10 @@ function BossNode({
           '--wyrm-target-x':`${consumePoint?(consumePoint.x-point.x)*BATTLE_WIDTH/100:0}px`,
           '--wyrm-target-y':`${consumePoint?(consumePoint.y+4-point.y)*BATTLE_HEIGHT/100-175*visualScale:0}px`} as React.CSSProperties}>
           <Box data-testid="boss-evolution-size" sx={session.mode==='proportional'?{'--boss-evolution-scale':{xs:evolutionSize.xs,md:evolutionSize.md},transform:'scale(var(--boss-evolution-scale))',transformOrigin:`50% ${evolutionSize.ground}`,'--wyrm-run-distance':'calc(-1500px / var(--boss-evolution-scale))','--wyrm-consume-x':'calc(var(--wyrm-target-x, 0px) / var(--boss-evolution-scale))','--wyrm-consume-y':'calc(var(--wyrm-target-y, 0px) / var(--boss-evolution-scale))','--wyrm-leap-height':'calc(250px / var(--boss-evolution-scale))','--wyrm-return-height':'calc(140px / var(--boss-evolution-scale))'}:{}}>
-          <DragonCombatSprite bossId={session.boss.id} bossState={session.boss} krakenCast={quiet?null:session.boss.krakenCast} width={session.boss.id==='kraken'?{xs:300*visualScale,md:420*visualScale}:session.boss.id==='giantSandWyrm'?400*visualScale:dragonWidth} glow={session.boss.color} pose={pose} clock={clock} inspectFrame={quiet ? 0 : undefined} />
+          {session.status==='active' && session.boss.agency?.move && <span className="agency-ground-cursor agency-boss-cursor" data-move={session.boss.agency.move} aria-hidden="true"/>}
+          <div className={session.status==='active' && session.boss.agency?.move && pose.state==='idle' ? 'agency-boss-ready' : undefined}>
+            <DragonCombatSprite bossId={session.boss.id} bossState={session.boss} krakenCast={quiet?null:session.boss.krakenCast} width={session.boss.id==='kraken'?{xs:300*visualScale,md:420*visualScale}:session.boss.id==='giantSandWyrm'?400*visualScale:dragonWidth} glow={session.boss.color} pose={pose} clock={clock} inspectFrame={quiet ? 0 : undefined} />
+          </div>
           </Box>
         </div>
       </Box>
@@ -3326,6 +3388,34 @@ function BossChargeBar({ session }: { session: TypingBossSessionSnapshot }) {
   );
 }
 
+type PlayerNodeProps = {
+  victoryAt?:number;
+  defeatPose?:CombatAnimation;
+  teamMode?: boolean;
+  player: TypingBossPlayer;
+  point: Point;
+  positions: ReadonlyMap<string, Point>;
+  bossPoint: Point;
+  rotcapOrigin?: Point;
+  sceneWidth: number;
+  sceneHeight: number;
+  compact?: boolean;
+  quiet?:boolean;
+  highlight?: boolean;
+  targeted?: boolean;
+  supportSelected?: boolean;
+  typingMove?: TypingBossPlayer['agency']['move'];
+  events?: readonly CombatAnimationEvent[];
+  clock: React.MutableRefObject<number>;
+  proportional?: boolean;
+  sessionId?: string;
+  density?: "normal" | "compact" | "minimal";
+};
+
+function sameBattlePoint(previous?: Point, next?: Point) {
+  return previous?.x === next?.x && previous?.y === next?.y;
+}
+
 const PlayerNode = React.memo(function PlayerNode({
   victoryAt,
   defeatPose,
@@ -3340,31 +3430,15 @@ const PlayerNode = React.memo(function PlayerNode({
   compact = false,
   quiet = false,
   highlight = false,
+  targeted = false,
+  supportSelected = false,
+  typingMove,
   events = NO_ANIMATION_EVENTS,
   clock,
   proportional = false,
   sessionId = "",
   density = "normal",
-}: {
-  victoryAt?:number;
-  defeatPose?:CombatAnimation;
-  teamMode?: boolean;
-  player: TypingBossPlayer;
-  point: Point;
-  positions: ReadonlyMap<string, Point>;
-  bossPoint: Point;
-  rotcapOrigin?: Point;
-  sceneWidth: number;
-  sceneHeight: number;
-  compact?: boolean;
-  quiet?:boolean;
-  highlight?: boolean;
-  events?: readonly CombatAnimationEvent[];
-  clock: React.MutableRefObject<number>;
-  proportional?: boolean;
-  sessionId?: string;
-  density?: "normal" | "compact" | "minimal";
-}) {
+}: PlayerNodeProps) {
   const consumed=useBattleCountdown(player.consumedUntil,Date.now()+clock.current)>0;
   const spatOut=useBattleCountdown(player.spitOutAt?player.spitOutAt+1800:null,Date.now()+clock.current)>0;
   const victoryPose=playerVictoryPose(player,victoryAt);
@@ -3411,11 +3485,12 @@ const PlayerNode = React.memo(function PlayerNode({
       sx={{
         position: "absolute",
         left: `${point.x}%`,
-        top: formation ? `calc(${point.y}% - 44px)` : `${point.y}%`,
+        top: formation ? `calc(${point.y}% - ${player.agency ? 64 : 44}px)` : `${point.y}%`,
         marginLeft: formation ? "-2.9%" : undefined,
         transform: formation ? undefined : "translate(-50%, -50%)",
         width,
         zIndex: formation ? undefined : meleeTravel ? 7 : 5,
+        transition: player.agency ? 'top 85ms linear, left 85ms linear' : undefined,
       }}
     >
       <Stack className={defeatPose?'dragon-finishing-party':consumed && !victoryPose?'wyrm-consumed-actor':spatOut && !victoryPose?'wyrm-spat-out':undefined} direction="column" spacing={0.5} alignItems="center" sx={player.timedOut?{animation:'tb-retreat 900ms ease-in forwards','@keyframes tb-retreat':{'0%':{transform:'translateX(0)',opacity:1},'100%':{transform:'translateX(-1200px)',opacity:0,visibility:'hidden'}}}:undefined}>
@@ -3427,15 +3502,26 @@ const PlayerNode = React.memo(function PlayerNode({
           sx={formation ? { position: "relative", zIndex: meleeTravel ? 7 : 5 } : undefined}
         >
           <Box data-prone={Boolean(prone)} className={promotionVisualClass(player)} sx={{ position: "relative", flexShrink: 0 }}>
+          {player.paladinShielded && !player.timedOut && <Box role="img" aria-label={`${player.name} has a Paladin shield`}
+            title="Paladin shield" sx={{position:'absolute',right:-3,bottom:3,zIndex:8,display:'grid',placeItems:'center',
+              width:18,height:18,borderRadius:'50%',bgcolor:'#173250',color:'#f7da82',border:'1px solid currentColor',boxShadow:'0 1px 5px #0009',pointerEvents:'none'}}>
+            <ShieldIcon aria-hidden="true" sx={{fontSize:13}}/>
+          </Box>}
+          {player.agency && !player.timedOut && <>
+            <div className="agency-meters-scene"><AgencyMeters actor={player.agency}/></div>
+            {typingMove && <span className="agency-ground-cursor" data-move={typingMove} aria-hidden="true"/>}
+          </>}
           <RecoveryBar player={player} clock={clock}/>
           {player.sleeping && !defeatPose && !victoryAt && <SleepStatus/>}
-          {highlight && <Box role="img" aria-label="Your character" className="own-character-arrow">
+          {[targeted ? 'boss' : highlight && !supportSelected ? 'own' : null,supportSelected ? 'support' : null].map(marker=>marker &&
+          <Box key={marker} role="img" aria-label={marker==='support' ? `${player.name} is selected for support` : marker==='boss' ? `${player.name} is targeted by the boss` : 'Your character'}
+            className={`own-character-arrow ${marker==='support' ? 'agency-support-arrow' : marker==='boss' ? 'boss-target-arrow' : ''}${targeted && supportSelected ? ' paired-character-arrow' : ''}`}>
             <svg width="24" height="30" viewBox="0 0 24 30" aria-hidden="true">
-              <path d="M2 2 L22 2 L12 28 Z" fill="#22c55e" stroke="#052e16" strokeWidth="2" strokeLinejoin="round" />
-              <path d="M3 3 L12 27 L12 3 Z" fill="#86efac" />
-              <path d="M12 3 L21 3 L12 27 Z" fill="#16a34a" />
+              <path d="M2 2 L22 2 L12 28 Z" fill="var(--arrow-fill)" stroke="var(--arrow-stroke)" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M3 3 L12 27 L12 3 Z" fill="var(--arrow-light)" />
+              <path d="M12 3 L21 3 L12 27 Z" fill="var(--arrow-shade)" />
             </svg>
-          </Box>}
+          </Box>)}
           {teamMode && <SummonParty summons={player.summons} clock={clock} defeatPose={defeatPose} victoryAt={victoryAt}/>}
           <CombatCharacter
             kneeling={Boolean(teamMode && (player.secondWindWordsRemaining || 0)>0)}
@@ -3445,6 +3531,7 @@ const PlayerNode = React.memo(function PlayerNode({
             highlight={highlight}
             inspectFrame={quiet ? (player.defeated && !player.timedOut ? 5 : 0) : undefined}
             pose={pose}
+            typing={Boolean(typingMove)}
             clock={clock}
             meleeTravel={meleeTravel}
           />
@@ -3538,6 +3625,14 @@ const PlayerNode = React.memo(function PlayerNode({
       </Stack>
     </Box>
   );
+}, (previous, next) => {
+  const keys = Object.keys(next) as (keyof PlayerNodeProps)[];
+  if (!sameBattlePoint(previous.point,next.point) || Object.keys(previous).length !== keys.length ||
+    keys.some(key => key !== 'point' && key !== 'positions' && !Object.is(previous[key],next[key]))) return false;
+
+  // A dodge changes the shared map. Only melee attacks aimed at another hero read its other points.
+  return previous.positions === next.positions || !next.events?.some(({melee}) =>
+    melee && melee.target !== 'boss' && !sameBattlePoint(previous.positions.get(melee.target),next.positions.get(melee.target)));
 });
 
 function ProjectileLayer({ projectiles, positions, bossPoint, players, serverNow, personal = false, rotcapOrigin }: {
