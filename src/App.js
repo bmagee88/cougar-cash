@@ -42,6 +42,7 @@ const FishingCardGame = lazy(() => import("./FishingCardGame/FishingCardGame"));
 const CrossyRoad = lazy(() => import("./CrossyRoad/CrossyRoad"));
 const CaptiveChess = lazy(() => import("./CaptiveChess/CaptiveChess"));
 const CricketClimb = lazy(() => import("./CricketClimb/CricketClimb"));
+const Refraction = lazy(() => import("./Refraction/Refraction"));
 const ShadowBoxingGame = lazy(() => import("./shadow-boxing/ShadowBoxingGame"));
 const SoccerTypingGame = lazy(() => import("./SoccerTypingGame/SoccerTypingGame"));
 const FishingTypingGame = lazy(() => import("./FishingTypingGame/FishingGame"));
@@ -126,6 +127,7 @@ function App() {
             <Route path="/crossy-road" element={<CrossyRoad />} />
             <Route path="/captive-chess" element={<CaptiveChess />} />
             <Route path="/cricket-climb" element={<CricketClimb />} />
+            <Route path="/refraction" element={<Refraction />} />
             <Route path="/word-web" element={<WordWeb />} />
             <Route
               path="/games/vocab/shadow-boxing"
