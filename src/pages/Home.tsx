@@ -3,6 +3,14 @@ import { Link as RouterLink } from "react-router-dom";
 
 const tiles = [
   {
+    path: "/refraction",
+    title: "Refraction",
+    subtitle: "Aim a laser through the solar system and see how far you can send it.",
+    emoji: "🪐",
+    gradient: "linear-gradient(135deg, #101532, #6541bb, #42ebf6)",
+    category: "game",
+  },
+  {
     path: "/multimatch",
     title: "Multimatch",
     subtitle: "Match file types to every program that opens them, or create your own word bank.",
